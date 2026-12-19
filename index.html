@@ -65,7 +65,7 @@ appFrame.addEventListener('load',()=>{
   }
   fixDisplayedContent();
   const observer=new MutationObserver(()=>{fixDisplayedContent();addClassResultsToCounters();});
-  observer.observe(d.body,{childList:true,subtree:true,characterData:true});
+  ['classWord','classFeedback','classScore'].forEach(id=>{const node=d.getElementById(id);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});});
   addClassResultsToCounters();
  }catch(e){}
 });
