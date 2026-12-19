@@ -1,10 +1,36 @@
-<!DOCTYPE html><html lang="fr">
+<!doctype html>
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=QCM_Kanji_v14_vocabulaire_corrige%20(1).html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Cours et exercices interactifs de japonais">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Site japonais</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#10131b;color:#f2f4fa;font:14px system-ui,sans-serif}
+#installbar{height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;background:#151d2c;border-bottom:1px solid #35415a}
+#installbar strong{font-size:14px}#installBtn{border:0;border-radius:10px;padding:9px 13px;background:#8b9cff;color:#101525;font-weight:750;font-size:13px}
+#help{display:none;position:absolute;z-index:4;right:10px;top:60px;max-width:290px;padding:13px;border:1px solid #526080;border-radius:12px;background:#222b3e;box-shadow:0 8px 30px #0008;line-height:1.5}
+#help button{float:right;background:transparent;color:#fff;border:0;font-size:18px}
+iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10131b}
+</style>
 </head>
 <body>
-Ouverture du site...
+<div id="installbar"><strong>日本語 — Site japonais</strong><button id="installBtn" type="button">＋ Installer l’application</button></div>
+<div id="help" role="status"><button type="button" aria-label="Fermer" id="closeHelp">×</button><b>Ajouter au tiroir d’applications</b><br>Dans Chrome, ouvre le menu ⋮ puis choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</div>
+<iframe title="Cours et exercices de japonais" src="./QCM_Kanji_v14_vocabulaire_corrige%20(1).html"></iframe>
+<script>
+let installPrompt=null;
+const btn=document.getElementById('installBtn'),help=document.getElementById('help');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;btn.textContent='＋ Installer l’application';});
+btn.addEventListener('click',async()=>{
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}
+ else{help.style.display='block';}
+});
+document.getElementById('closeHelp').addEventListener('click',()=>help.style.display='none');
+window.addEventListener('appinstalled',()=>{btn.textContent='Application installée';btn.disabled=true;});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
 </body>
 </html>
