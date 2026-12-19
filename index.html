@@ -30,6 +30,46 @@ btn.addEventListener('click',async()=>{
 });
 document.getElementById('closeHelp').addEventListener('click',()=>help.style.display='none');
 window.addEventListener('appinstalled',()=>{btn.textContent='Application installée';btn.disabled=true;});
+
+const appFrame=document.querySelector('iframe');
+appFrame.addEventListener('load',()=>{
+ try{
+  const w=appFrame.contentWindow,d=appFrame.contentDocument;
+  const fixDisplayedContent=()=>{
+   const word=d.getElementById('classWord');
+   if(word&&word.textContent.trim()==='それな')word.textContent='其れな';
+   const feedback=d.getElementById('classFeedback');
+   if(feedback&&feedback.textContent.includes('Il m’arrive aussi parfois d’obtenir.')){
+    const jp=feedback.querySelector('.jp'),romaji=feedback.querySelector('.n1-romaji'),fr=feedback.querySelector('.n1-fr');
+    if(jp)jp.textContent='私も時々、限定版の本を手に入れることがあります。';
+    if(romaji)romaji.textContent='Watashi mo tokidoki, genteiban no hon o te ni ireru koto ga arimasu.';
+    if(fr)fr.textContent='Il m’arrive aussi parfois de me procurer des livres en édition limitée.';
+   }
+  };
+  const addClassResultsToCounters=()=>{
+   try{
+    const saved=JSON.parse(w.localStorage.getItem('qcm_class_school_progress_v1')||'{}');
+    const vals=Object.values(saved.results||{});
+    const done=vals.length,right=vals.filter(v=>v===true).length,wrong=vals.filter(v=>v===false).length;
+    const base=w.__baseGlobalStats;
+    if(base){base();d.getElementById('done').textContent=Number(d.getElementById('done').textContent||0)+done;d.getElementById('right').textContent=Number(d.getElementById('right').textContent||0)+right;d.getElementById('wrong').textContent=Number(d.getElementById('wrong').textContent||0)+wrong;
+     const total=Number(d.getElementById('total').textContent||1),completed=Number(d.getElementById('done').textContent||0);
+     d.querySelector('.bar').style.width=(completed/Math.max(1,total)*100).toFixed(1)+'%';
+    }
+   }catch(e){}
+  };
+  if(typeof w.updateGlobalStats==='function'&&!w.__baseGlobalStats){
+   w.__baseGlobalStats=w.updateGlobalStats;
+   w.updateGlobalStats=function(){w.__baseGlobalStats();addClassResultsToCounters();};
+   w.updateStats=w.updateGlobalStats;
+  }
+  fixDisplayedContent();
+  const observer=new MutationObserver(()=>{fixDisplayedContent();addClassResultsToCounters();});
+  observer.observe(d.body,{childList:true,subtree:true,characterData:true});
+  addClassResultsToCounters();
+ }catch(e){}
+});
+
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
 </body>
