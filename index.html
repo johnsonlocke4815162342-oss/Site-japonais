@@ -217,6 +217,9 @@ appFrame.addEventListener('load',()=>{
     else if(value==='私も時々手に入れることがあります。')node.nodeValue=node.nodeValue.replace(value,'私も時々、限定版の本を手に入れることがあります。');
     else if(value==='Watashi mo tokidoki teniireru koto ga arimasu.')node.nodeValue=node.nodeValue.replace(value,'Watashi mo tokidoki, genteiban no hon o te ni ireru koto ga arimasu.');
     else if(value==='Il m’arrive aussi parfois d’obtenir.')node.nodeValue=node.nodeValue.replace(value,'Il m’arrive aussi parfois de me procurer des livres en édition limitée.');
+    else if(value==='姉妹のあいだで小さな争いが起きた。')node.nodeValue=node.nodeValue.replace(value,'兄弟の間で、遺産をめぐる争いが起きた。');
+    else if(value==='Shimai no aida de chiisana arasoi ga okita.')node.nodeValue=node.nodeValue.replace(value,'Kyōdai no aida de, isan o meguru arasoi ga okita.');
+    else if(value==='« Une petite dispute a éclaté entre les deux sœurs. »')node.nodeValue=node.nodeValue.replace(value,'Un conflit au sujet de l’héritage a éclaté entre frères et sœurs.');
    }
   };
   const addClassResultsToCounters=()=>{
@@ -238,7 +241,7 @@ appFrame.addEventListener('load',()=>{
   }
   fixDisplayedContent();
   refreshProfileStats();
-  const statsObserver=new MutationObserver(refreshProfileStats);statsObserver.observe(d.body,{childList:true,subtree:true,characterData:true});
+  const statsObserver=new MutationObserver(()=>{fixDisplayedContent();refreshProfileStats();});statsObserver.observe(d.body,{childList:true,subtree:true,characterData:true});
   const observer=new MutationObserver(()=>{fixDisplayedContent();addClassResultsToCounters();});
   ['classWord','classFeedback','classScore'].forEach(id=>{const node=d.getElementById(id);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});});
   addClassResultsToCounters();
