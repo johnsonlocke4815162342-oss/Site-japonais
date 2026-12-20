@@ -14,12 +14,105 @@
 #help{display:none;position:absolute;z-index:4;right:10px;top:60px;max-width:290px;padding:13px;border:1px solid #526080;border-radius:12px;background:#222b3e;box-shadow:0 8px 30px #0008;line-height:1.5}
 #help button{float:right;background:transparent;color:#fff;border:0;font-size:18px}
 iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10131b}
+
+#profileBtn{display:flex;align-items:center;gap:7px;border:1px solid #526080;border-radius:12px;padding:5px 10px;background:#222b3e;color:#f2f4fa;font-weight:700;font-size:13px}
+#profileAvatar{font-size:22px;line-height:1}
+#profileOverlay{display:none;position:fixed;inset:0;z-index:20;background:#050811c9;align-items:center;justify-content:center;padding:16px}
+#profileOverlay.open{display:flex}
+#profilePanel{width:min(100%,420px);max-height:90dvh;overflow:auto;background:#192235;border:1px solid #526080;border-radius:20px;padding:20px;box-shadow:0 18px 60px #0009}
+.profileHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.profileHead h2{font-size:20px;margin:0}
+#profileClose{border:0;background:#2a3852;color:white;border-radius:10px;width:36px;height:36px;font-size:22px}
+.profileHero{display:flex;align-items:center;gap:14px;padding:15px;background:#222f47;border-radius:16px;margin-bottom:14px}
+#profileBigAvatar{font-size:42px;width:64px;height:64px;display:grid;place-items:center;background:#334461;border-radius:18px}
+#profileName{font-size:18px;font-weight:800}
+#profileTitle{color:#aebde1;font-size:12px;margin-top:3px}
+.profileStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.profileStat{background:#222f47;border-radius:13px;padding:11px 7px;text-align:center}
+.profileStat strong{display:block;font-size:19px}
+.profileStat span{display:block;color:#aebde1;font-size:11px;margin-top:3px}
+.profileSection{margin-top:16px}
+.profileSection h3{font-size:13px;margin:0 0 9px;color:#cbd5ed}
+#profilePseudo{width:100%;border:1px solid #526080;background:#101827;color:white;border-radius:11px;padding:12px;font:inherit}
+#avatarChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.avatarChoice{border:1px solid #526080;background:#222f47;color:white;border-radius:13px;padding:9px;font-size:27px}
+.avatarChoice.selected{border:2px solid #a6b5ff;background:#35466b}
+#profileProgress{height:9px;background:#0e1522;border-radius:20px;overflow:hidden;margin-top:8px}
+#profileProgressFill{height:100%;width:0;background:#91a5ff;transition:width .2s}
+.profileHint{color:#9eabc5;font-size:11px;line-height:1.5;margin-top:10px}
+@media(max-width:420px){#installbar{padding:7px 9px}#installbar strong{font-size:12px}#installBtn{padding:8px 9px;font-size:11px}#profileBtn{padding:5px 8px;font-size:12px}}
+
+/* Accueil et première connexion */
+#onboarding,#homeScreen{min-height:calc(100dvh - 54px);padding:clamp(18px,5vw,42px);background:radial-gradient(ellipse at 50% 0%,#26385b 0%,#141d30 48%,#10131b 100%)}
+.screenWrap{width:min(100%,760px);margin:0 auto}
+.welcomeBrand{text-align:center;color:#aebde1;font-size:13px;letter-spacing:.16em;margin:8px 0 24px}
+.welcomeCard{background:#192235;border:1px solid #526080;border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 18px 55px #0005}
+.welcomeCard h1{font-size:clamp(25px,6vw,36px);text-align:center;margin:0 0 8px}
+.welcomeLead{text-align:center;color:#aebde1;line-height:1.6;margin:0 auto 24px;max-width:470px}
+#onboardingName{display:block;width:100%;border:1px solid #526080;background:#101827;color:white;border-radius:13px;padding:14px;font:inherit;font-size:16px;margin:8px 0 20px}
+#onboardingAvatars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 22px}
+.onboardAvatar{border:1px solid #526080;background:#222f47;color:white;border-radius:15px;padding:12px 4px;font-size:clamp(27px,8vw,36px)}
+.onboardAvatar.selected{border:2px solid #a6b5ff;background:#35466b;box-shadow:0 0 0 2px #a6b5ff33}
+.primaryAction{width:100%;border:0;border-radius:13px;padding:15px;background:#9cafff;color:#101525;font-weight:800;font-size:15px}
+#onboardingError{min-height:18px;color:#ffb5b5;font-size:12px;margin:8px 0;text-align:center}
+.homeTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.homeBrand{font-weight:800;font-size:17px}.homeBrand small{display:block;color:#aebde1;font-size:11px;font-weight:500;letter-spacing:.12em;margin-top:3px}
+#homeProfileBtn{display:flex;align-items:center;gap:8px;background:#222f47;border:1px solid #526080;color:white;border-radius:14px;padding:7px 11px;font-weight:700}
+#homeProfileAvatar{font-size:24px}
+.homeWelcome{margin:0 0 8px;font-size:clamp(25px,6vw,34px)}
+.homeSubtitle{color:#aebde1;margin:0 0 24px;line-height:1.6}
+.homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.homeMenu{min-height:126px;text-align:left;border:1px solid #435371;border-radius:18px;padding:17px;background:linear-gradient(145deg,#253552,#192438);color:#f2f4fa}
+.homeMenu:active{transform:scale(.985)}.homeMenu .menuEmoji{font-size:30px;display:block;margin-bottom:12px}
+.homeMenu strong{font-size:15px;display:block}.homeMenu small{display:block;color:#aebde1;margin-top:5px;line-height:1.4}
+.homeFooter{text-align:center;color:#8190ad;font-size:11px;margin-top:25px}
+#learningScreen{height:calc(100dvh - 54px);background:#10131b}
+#learningToolbar{height:48px;display:flex;align-items:center;padding:6px 10px;background:#151d2c;border-bottom:1px solid #35415a}
+#backHome{border:1px solid #526080;border-radius:10px;background:#222f47;color:white;padding:8px 12px;font-weight:700}
+#learningScreen iframe{height:calc(100% - 48px)}
+@media(max-width:420px){#onboarding,#homeScreen{padding:16px 13px}.homeGrid{gap:9px}.homeMenu{min-height:116px;padding:13px}.homeMenu .menuEmoji{font-size:27px}}
 </style>
 </head>
 <body>
-<div id="installbar"><strong>日本語 — Site japonais</strong><button id="installBtn" type="button">＋ Installer l’application</button></div>
+<div id="installbar"><strong>日本語 — Site japonais</strong><div style="display:flex;align-items:center;gap:7px"><button id="profileBtn" type="button" aria-label="Ouvrir mon profil"><span id="profileAvatar">🦊</span><span id="profileShortName">Profil</span></button><button id="installBtn" type="button">＋ Installer l’application</button></div></div>
 <div id="help" role="status"><button type="button" aria-label="Fermer" id="closeHelp">×</button><b>Ajouter au tiroir d’applications</b><br>Dans Chrome, ouvre le menu ⋮ puis choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</div>
-<iframe title="Cours et exercices de japonais" src="./QCM_Kanji_v14_vocabulaire_corrige%20(1).html"></iframe>
+<div id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
+ <section id="profilePanel">
+  <div class="profileHead"><h2 id="profileHeading">Mon profil</h2><button id="profileClose" type="button" aria-label="Fermer">×</button></div>
+  <div class="profileHero"><div id="profileBigAvatar">🦊</div><div><div id="profileName">Élève</div><div id="profileTitle">Débutant · Niveau 1</div></div></div>
+  <div class="profileStats">
+   <div class="profileStat"><strong id="profileXp">0</strong><span>XP</span></div>
+   <div class="profileStat"><strong id="profileCorrect">0</strong><span>Bonnes réponses</span></div>
+   <div class="profileStat"><strong id="profileRate">—</strong><span>Réussite</span></div>
+  </div>
+  <div class="profileSection"><div style="display:flex;justify-content:space-between;font-size:12px"><b id="profileLevelLabel">Niveau 1</b><span id="profileNextXp">0 / 100 XP</span></div><div id="profileProgress"><div id="profileProgressFill"></div></div></div>
+  <div class="profileSection"><h3>Mon pseudo</h3><input id="profilePseudo" maxlength="20" autocomplete="nickname" placeholder="Choisis ton pseudo"></div>
+  <div class="profileSection"><h3>Choisir mon avatar</h3><div id="avatarChoices">
+   <button class="avatarChoice" type="button" data-avatar="🦊">🦊</button><button class="avatarChoice" type="button" data-avatar="🐼">🐼</button><button class="avatarChoice" type="button" data-avatar="🐱">🐱</button><button class="avatarChoice" type="button" data-avatar="🐸">🐸</button><button class="avatarChoice" type="button" data-avatar="🐯">🐯</button><button class="avatarChoice" type="button" data-avatar="🐰">🐰</button><button class="avatarChoice" type="button" data-avatar="🐻">🐻</button><button class="avatarChoice" type="button" data-avatar="🐲">🐲</button>
+  </div></div>
+  <p class="profileHint">Ton pseudo et ton avatar sont enregistrés automatiquement sur cet appareil. Les XP sont calculés à partir des bonnes réponses enregistrées dans les exercices.</p>
+ </section>
+</div>
+<section id="onboarding" hidden>
+ <div class="screenWrap"><div class="welcomeBrand">日本語 · SITE JAPONAIS</div><div class="welcomeCard">
+  <h1>Bienvenue !</h1><p class="welcomeLead">Crée ton personnage pour commencer ton parcours d’apprentissage du japonais.</p>
+  <label for="onboardingName"><b>Ton nom de joueur</b></label><input id="onboardingName" maxlength="20" autocomplete="nickname" placeholder="Choisis ton pseudo">
+  <b>Choisis ton avatar</b><div id="onboardingAvatars">
+   <button class="onboardAvatar selected" type="button" data-avatar="🦊">🦊</button><button class="onboardAvatar" type="button" data-avatar="🐼">🐼</button><button class="onboardAvatar" type="button" data-avatar="🐱">🐱</button><button class="onboardAvatar" type="button" data-avatar="🐸">🐸</button><button class="onboardAvatar" type="button" data-avatar="🐯">🐯</button><button class="onboardAvatar" type="button" data-avatar="🐰">🐰</button><button class="onboardAvatar" type="button" data-avatar="🐻">🐻</button><button class="onboardAvatar" type="button" data-avatar="🐲">🐲</button>
+  </div><div id="onboardingError" aria-live="polite"></div><button id="createCharacter" class="primaryAction" type="button">Créer mon personnage →</button>
+ </div></div>
+</section>
+<section id="homeScreen" hidden><div class="screenWrap">
+ <header class="homeTop"><div class="homeBrand">日本語 <small>ESPACE D’APPRENTISSAGE</small></div><button id="homeProfileBtn" type="button"><span id="homeProfileAvatar">🦊</span><span>Ma fiche joueur</span></button></header>
+ <h1 class="homeWelcome">こんにちは, <span id="homePlayerName">Élève</span> !</h1><p class="homeSubtitle">Prêt à progresser en japonais ? Choisis ton espace de travail.</p>
+ <div class="homeGrid">
+  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🎯</span><strong>Exercices</strong><small>Teste tes connaissances avec les QCM.</small></button>
+  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">📚</span><strong>Apprentissage</strong><small>Retrouve tes cours et notions.</small></button>
+  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🔁</span><strong>Révisions</strong><small>Revois les notions déjà étudiées.</small></button>
+  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🈶</span><strong>Kanji</strong><small>Entraîne-toi à reconnaître les kanji.</small></button>
+ </div><p class="homeFooter">続けて頑張ろう · Continue tes efforts !</p>
+ </div></section>
+<section id="learningScreen" hidden><div id="learningToolbar"><button id="backHome" type="button">← Accueil</button></div><iframe title="Cours et exercices de japonais" src="./QCM_Kanji_v14_vocabulaire_corrige%20(1).html"></iframe></section>
 <script>
 let installPrompt=null;
 const btn=document.getElementById('installBtn'),help=document.getElementById('help');
@@ -32,6 +125,71 @@ document.getElementById('closeHelp').addEventListener('click',()=>help.style.dis
 window.addEventListener('appinstalled',()=>{btn.textContent='Application installée';btn.disabled=true;});
 
 const appFrame=document.querySelector('iframe');
+
+const profileStoreKey='japanese_site_profile_v1';
+const defaultProfile={pseudo:'Élève',avatar:'🦊'};
+let profile={...defaultProfile};
+try{profile={...defaultProfile,...JSON.parse(localStorage.getItem(profileStoreKey)||'{}')};}catch(e){}
+const profileOverlay=document.getElementById('profileOverlay');
+const saveProfile=()=>{try{localStorage.setItem(profileStoreKey,JSON.stringify(profile));}catch(e){};renderProfile();if(typeof renderHome==='function')renderHome();};
+const renderProfile=()=>{
+ const pseudo=(profile.pseudo||'Élève').trim()||'Élève';
+ document.getElementById('profileAvatar').textContent=profile.avatar;
+ document.getElementById('profileShortName').textContent=pseudo.length>10?pseudo.slice(0,9)+'…':pseudo;
+ document.getElementById('profileBigAvatar').textContent=profile.avatar;
+ document.getElementById('profileName').textContent=pseudo;
+ document.getElementById('profilePseudo').value=profile.pseudo;
+ document.querySelectorAll('.avatarChoice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===profile.avatar));
+};
+const openProfile=()=>{refreshProfileStats();renderProfile();profileOverlay.classList.add('open');};
+document.getElementById('profileBtn').addEventListener('click',openProfile);
+document.getElementById('profileClose').addEventListener('click',()=>profileOverlay.classList.remove('open'));
+profileOverlay.addEventListener('click',e=>{if(e.target===profileOverlay)profileOverlay.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')profileOverlay.classList.remove('open');});
+document.getElementById('profilePseudo').addEventListener('input',e=>{profile.pseudo=e.target.value.slice(0,20);saveProfile();});
+document.querySelectorAll('.avatarChoice').forEach(b=>b.addEventListener('click',()=>{profile.avatar=b.dataset.avatar;saveProfile();}));
+let lastStatsSignature='';
+function refreshProfileStats(){
+ try{
+  const d=appFrame.contentDocument;
+  if(!d)return;
+  const done=Math.max(0,Number(d.getElementById('done')?.textContent||0));
+  const right=Math.max(0,Number(d.getElementById('right')?.textContent||0));
+  const wrong=Math.max(0,Number(d.getElementById('wrong')?.textContent||0));
+  const total=Math.max(done,right+wrong);
+  const xp=right*10,level=Math.floor(xp/100)+1,within=xp%100;
+  const rate=total?Math.round(right/total*100)+'%':'—';
+  const title=level>=20?'Maître du japonais':level>=10?'Expert en japonais':level>=5?'Élève confirmé':'Apprenti japonais';
+  document.getElementById('profileXp').textContent=xp.toLocaleString('fr-FR');
+  document.getElementById('profileCorrect').textContent=right.toLocaleString('fr-FR');
+  document.getElementById('profileRate').textContent=rate;
+  document.getElementById('profileTitle').textContent=title+' · Niveau '+level;
+  document.getElementById('profileLevelLabel').textContent='Niveau '+level;
+  document.getElementById('profileNextXp').textContent=within+' / 100 XP';
+  document.getElementById('profileProgressFill').style.width=within+'%';
+  const sig=[done,right,wrong].join(':');
+  if(sig!==lastStatsSignature){lastStatsSignature=sig;try{localStorage.setItem('japanese_site_profile_stats_v1',JSON.stringify({done,right,wrong,xp,level}));}catch(e){}}
+ }catch(e){}
+}
+renderProfile();
+
+// Navigation : création du personnage à la première visite, puis accueil.
+const onboarding=document.getElementById('onboarding');
+const homeScreen=document.getElementById('homeScreen');
+const learningScreen=document.getElementById('learningScreen');
+const onboardingName=document.getElementById('onboardingName');
+let chosenAvatar='🦊';
+function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('profileBtn').hidden=screen!=='learning';}
+function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').textContent=profile.avatar||'🦊';}
+function enterHome(){renderHome();showScreen('home');}
+document.querySelectorAll('.onboardAvatar').forEach(button=>button.addEventListener('click',()=>{chosenAvatar=button.dataset.avatar;document.querySelectorAll('.onboardAvatar').forEach(b=>b.classList.toggle('selected',b===button));}));
+document.getElementById('createCharacter').addEventListener('click',()=>{const name=onboardingName.value.trim();if(!name){document.getElementById('onboardingError').textContent='Entre un pseudo pour créer ton personnage.';onboardingName.focus();return;}profile.pseudo=name.slice(0,20);profile.avatar=chosenAvatar;try{localStorage.setItem('japanese_site_character_created_v1','1');}catch(e){}saveProfile();enterHome();});
+document.getElementById('homeProfileBtn').addEventListener('click',()=>{openProfile();});
+document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>showScreen('learning')));
+document.getElementById('backHome').addEventListener('click',enterHome);
+let characterCreated=false;try{characterCreated=localStorage.getItem('japanese_site_character_created_v1')==='1';}catch(e){}
+if(characterCreated){enterHome();}else{onboardingName.value=profile.pseudo==='Élève'?'':profile.pseudo;showScreen('onboarding');}
+
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
@@ -64,6 +222,8 @@ appFrame.addEventListener('load',()=>{
    w.updateStats=w.updateGlobalStats;
   }
   fixDisplayedContent();
+  refreshProfileStats();
+  const statsObserver=new MutationObserver(refreshProfileStats);statsObserver.observe(d.body,{childList:true,subtree:true,characterData:true});
   const observer=new MutationObserver(()=>{fixDisplayedContent();addClassResultsToCounters();});
   ['classWord','classFeedback','classScore'].forEach(id=>{const node=d.getElementById(id);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});});
   addClassResultsToCounters();
