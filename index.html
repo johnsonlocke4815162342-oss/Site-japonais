@@ -24,7 +24,7 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
 .profileHead h2{font-size:20px;margin:0}
 #profileClose{border:0;background:#2a3852;color:white;border-radius:10px;width:36px;height:36px;font-size:22px}
 .profileHero{display:flex;align-items:center;gap:14px;padding:15px;background:#222f47;border-radius:16px;margin-bottom:14px}#profileRankBadge{display:inline-flex;margin-top:7px;padding:5px 9px;border-radius:999px;background:#34476b;color:#dce5ff;font-size:11px;font-weight:800;letter-spacing:.04em}
-#profileBigAvatar{font-size:42px;width:64px;height:64px;display:grid;place-items:center;background:#334461;border-radius:18px}
+#profileBigAvatar{font-size:42px;width:100%;height:100%;display:grid;place-items:center;background:transparent;border-radius:0;overflow:hidden}
 #profileName{font-size:18px;font-weight:800}
 #profileTitle{color:#aebde1;font-size:12px;margin-top:3px}
 .profileStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
@@ -175,7 +175,7 @@ const saveProfile=()=>{try{localStorage.setItem(profileStoreKey,JSON.stringify(p
 const rankData=[{name:"Rookie",xp:0,rate:0,color:"#aebde1"},{name:"Bronze",xp:100,rate:50,color:"#c58b5a"},{name:"Silver",xp:300,rate:55,color:"#c4cedb"},{name:"Gold",xp:600,rate:60,color:"#e5bd57"},{name:"Platine",xp:1000,rate:65,color:"#8ccbd8"},{name:"Émeraude",xp:1500,rate:70,color:"#58c7a2"},{name:"Diamant",xp:2200,rate:75,color:"#78baff"},{name:"Master",xp:3200,rate:80,color:"#b58cff"},{name:"Grand Master",xp:4500,rate:85,color:"#f08caa"},{name:"God",xp:6000,rate:90,color:"#ffdf7b"}];
 let currentStats={xp:0,level:1,within:0,rate:0,correct:0,total:0};
 function getRank(s){let r=rankData[0];for(const x of rankData){if(s.xp>=x.xp&&s.rate>=x.rate)r=x;}return r;}
-function applyAccent(){const a=profile.theme||"#91a5ff";document.documentElement.style.setProperty("--profile-accent",a);document.getElementById("profileProgressFill").style.background=a;document.getElementById("profileHudFill").style.background=a;document.querySelectorAll(".themeChoice").forEach(b=>b.classList.toggle("selected",b.dataset.theme===a));}
+function applyAccent(){const a=profile.theme||"#91a5ff";document.documentElement.style.setProperty("--profile-accent",a);document.getElementById("profileProgressFill").style.background=a;document.getElementById("profileHudFill").style.background=a;document.querySelectorAll("#themeChoices .themeChoice").forEach(b=>b.classList.toggle("selected",b.dataset.theme===a));}
 const renderProfile=()=>{
  const pseudo=(profile.pseudo||'Élève').trim()||'Élève';
  document.getElementById('profileAvatar').innerHTML=avatarMarkup(profile.avatar);
@@ -238,11 +238,11 @@ let chosenAvatar=profile.avatar||'jp-01';
 const avatarNames=Array.from({length:36},(_,i)=>'jp-'+String(i+1).padStart(2,'0'));
 function buildAvatarGrid(containerId,className){
  const root=document.getElementById(containerId);root.innerHTML='';
- avatarNames.forEach(id=>{const b=document.createElement('button');b.type='button';b.className=className;b.dataset.avatar=id;b.innerHTML=avatarMarkup(id);b.setAttribute('aria-label','Personnage '+id.slice(3));b.addEventListener('click',()=>{chosenAvatar=id;if(containerId==='avatarChoices'){profile.avatar=id;saveProfile();}else{root.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));}});root.appendChild(b);});
+ avatarNames.forEach(id=>{const b=document.createElement('button');b.type='button';b.className=className+(id===chosenAvatar?' selected':'');b.dataset.avatar=id;b.innerHTML=avatarMarkup(id);b.setAttribute('aria-label','Personnage '+id.slice(3));b.addEventListener('click',()=>{chosenAvatar=id;if(containerId==='avatarChoices'){profile.avatar=id;saveProfile();}else{root.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));}});root.appendChild(b);});
 }
 function buildOptionButtons(id,items,active,onPick,kind){
  const root=document.getElementById(id);if(!root)return;root.innerHTML='';
- items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className=(kind==='color'?'themeChoice':'customChoice')+(item.value===active?' selected':'');b.dataset.value=item.value;if(kind==='color'){b.style.background=item.value;b.setAttribute('aria-label',item.label);}else b.textContent=item.label;b.addEventListener('click',()=>onPick(item.value));root.appendChild(b);});
+ items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className=(kind==='color'?'themeChoice':'customChoice')+(item.value===active?' selected':'');b.dataset.value=item.value;if(kind==='color'){b.style.background=item.value;b.setAttribute('aria-label',item.label);}else b.textContent=item.label;b.addEventListener('click',()=>{root.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));onPick(item.value);});root.appendChild(b);});
 }
 function buildProfileOptions(){
  buildOptionButtons('frameChoices',[{value:'rounded',label:'Arrondi'},{value:'circle',label:'Cercle'},{value:'square',label:'Carré'},{value:'hex',label:'Hexagone'},{value:'kamon',label:'Kamon'}],profile.frame||'rounded',v=>{profile.frame=v;saveProfile();});
