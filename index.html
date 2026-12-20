@@ -9,13 +9,13 @@
 <title>Site japonais</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#10131b;color:#f2f4fa;font:14px system-ui,sans-serif}
-#installbar{height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;background:#151d2c;border-bottom:1px solid #35415a}
+#installbar{height:54px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#151d2c;border-bottom:1px solid #35415a;box-shadow:0 4px 18px #0004}
 #installbar strong{font-size:14px}#installBtn{border:0;border-radius:10px;padding:9px 13px;background:#8b9cff;color:#101525;font-weight:750;font-size:13px}
 #help{display:none;position:absolute;z-index:4;right:10px;top:60px;max-width:290px;padding:13px;border:1px solid #526080;border-radius:12px;background:#222b3e;box-shadow:0 8px 30px #0008;line-height:1.5}
 #help button{float:right;background:transparent;color:#fff;border:0;font-size:18px}
 iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10131b}
 
-#profileBtn{display:flex;align-items:center;gap:7px;border:1px solid #526080;border-radius:12px;padding:5px 10px;background:#222b3e;color:#f2f4fa;font-weight:700;font-size:13px}
+#profileBtn{display:flex;align-items:center;gap:7px;border:1px solid #526080;border-radius:12px;padding:4px 8px;background:#222b3e;color:#f2f4fa;font-weight:700;font-size:12px;min-width:112px}#profileHudText{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}#profileHudRank{font-size:11px;color:#b9c8ff}#profileHudMeta{font-size:10px;color:#aebde1;font-weight:600}#profileHudTrack{position:absolute;left:0;right:0;bottom:0;height:3px;background:#0b1220}#profileHudFill{height:100%;width:0;background:#9cafff;transition:width .2s}
 #profileAvatar{font-size:22px;line-height:1}
 #profileOverlay{display:none;position:fixed;inset:0;z-index:20;background:#050811c9;align-items:center;justify-content:center;padding:16px}
 #profileOverlay.open{display:flex}
@@ -23,7 +23,7 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
 .profileHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .profileHead h2{font-size:20px;margin:0}
 #profileClose{border:0;background:#2a3852;color:white;border-radius:10px;width:36px;height:36px;font-size:22px}
-.profileHero{display:flex;align-items:center;gap:14px;padding:15px;background:#222f47;border-radius:16px;margin-bottom:14px}
+.profileHero{display:flex;align-items:center;gap:14px;padding:15px;background:#222f47;border-radius:16px;margin-bottom:14px}#profileRankBadge{display:inline-flex;margin-top:7px;padding:5px 9px;border-radius:999px;background:#34476b;color:#dce5ff;font-size:11px;font-weight:800;letter-spacing:.04em}
 #profileBigAvatar{font-size:42px;width:64px;height:64px;display:grid;place-items:center;background:#334461;border-radius:18px}
 #profileName{font-size:18px;font-weight:800}
 #profileTitle{color:#aebde1;font-size:12px;margin-top:3px}
@@ -39,7 +39,7 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
 .avatarChoice.selected{border:2px solid #a6b5ff;background:#35466b}
 #profileProgress{height:9px;background:#0e1522;border-radius:20px;overflow:hidden;margin-top:8px}
 #profileProgressFill{height:100%;width:0;background:#91a5ff;transition:width .2s}
-.profileHint{color:#9eabc5;font-size:11px;line-height:1.5;margin-top:10px}
+.profileHint{color:#9eabc5;font-size:11px;line-height:1.5;margin-top:10px}.themeChoices{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.themeChoice{height:34px;border:2px solid #526080;border-radius:10px}.themeChoice.selected{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:420px){#installbar{padding:7px 9px}#installbar strong{font-size:12px}#installBtn{padding:8px 9px;font-size:11px}#profileBtn{padding:5px 8px;font-size:12px}}
 
 /* Accueil et première connexion */
@@ -74,12 +74,12 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
 </style>
 </head>
 <body>
-<div id="installbar"><strong>日本語 — Site japonais</strong><div style="display:flex;align-items:center;gap:7px"><button id="profileBtn" type="button" aria-label="Ouvrir mon profil"><span id="profileAvatar">🦊</span><span id="profileShortName">Profil</span></button><button id="installBtn" type="button">＋ Installer l’application</button></div></div>
+<div id="installbar"><strong>日本語 — Site japonais</strong><div style="display:flex;align-items:center;gap:7px"><button id="profileBtn" type="button" aria-label="Ouvrir mon profil"><span id="profileAvatar">🦊</span><span id="profileHudText"><span id="profileHudRank">Rookie</span><span id="profileHudMeta">Niv. 1 · 0 XP</span></span></button><button id="installBtn" type="button">＋ Installer</button></div><div id="profileHudTrack"><div id="profileHudFill"></div></div></div>
 <div id="help" role="status"><button type="button" aria-label="Fermer" id="closeHelp">×</button><b>Ajouter au tiroir d’applications</b><br>Dans Chrome, ouvre le menu ⋮ puis choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</div>
 <div id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
  <section id="profilePanel">
   <div class="profileHead"><h2 id="profileHeading">Mon profil</h2><button id="profileClose" type="button" aria-label="Fermer">×</button></div>
-  <div class="profileHero"><div id="profileBigAvatar">🦊</div><div><div id="profileName">Élève</div><div id="profileTitle">Débutant · Niveau 1</div></div></div>
+  <div class="profileHero"><div id="profileBigAvatar">🦊</div><div><div id="profileName">Élève</div><div id="profileTitle">Débutant · Niveau 1</div><span id="profileRankBadge">ROOKIE</span></div></div>
   <div class="profileStats">
    <div class="profileStat"><strong id="profileXp">0</strong><span>XP</span></div>
    <div class="profileStat"><strong id="profileCorrect">0</strong><span>Bonnes réponses</span></div>
@@ -90,7 +90,7 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
   <div class="profileSection"><h3>Choisir mon avatar</h3><div id="avatarChoices">
    <button class="avatarChoice" type="button" data-avatar="🦊">🦊</button><button class="avatarChoice" type="button" data-avatar="🐼">🐼</button><button class="avatarChoice" type="button" data-avatar="🐱">🐱</button><button class="avatarChoice" type="button" data-avatar="🐸">🐸</button><button class="avatarChoice" type="button" data-avatar="🐯">🐯</button><button class="avatarChoice" type="button" data-avatar="🐰">🐰</button><button class="avatarChoice" type="button" data-avatar="🐻">🐻</button><button class="avatarChoice" type="button" data-avatar="🐲">🐲</button>
   </div></div>
-  <p class="profileHint">Ton pseudo et ton avatar sont enregistrés automatiquement sur cet appareil. Les XP sont calculés à partir des bonnes réponses enregistrées dans les exercices.</p>
+  <div class="profileSection"><h3>Couleur de profil</h3><div class="themeChoices" id="themeChoices"><button class="themeChoice" type="button" data-theme="#91a5ff" style="background:#91a5ff" aria-label="Bleu"></button><button class="themeChoice" type="button" data-theme="#58c7b5" style="background:#58c7b5" aria-label="Émeraude"></button><button class="themeChoice" type="button" data-theme="#e5b85c" style="background:#e5b85c" aria-label="Or"></button><button class="themeChoice" type="button" data-theme="#d58be8" style="background:#d58be8" aria-label="Violet"></button><button class="themeChoice" type="button" data-theme="#f08c8c" style="background:#f08c8c" aria-label="Corail"></button></div></div><p class="profileHint">Ton pseudo, ton avatar et ta couleur sont sauvegardés automatiquement sur cet appareil. Tu gagnes 10 XP par bonne réponse. Les rangs demandent à la fois un seuil d’XP et un taux de réussite minimum.</p>
  </section>
 </div>
 <section id="onboarding" hidden>
@@ -132,6 +132,10 @@ let profile={...defaultProfile};
 try{profile={...defaultProfile,...JSON.parse(localStorage.getItem(profileStoreKey)||'{}')};}catch(e){}
 const profileOverlay=document.getElementById('profileOverlay');
 const saveProfile=()=>{try{localStorage.setItem(profileStoreKey,JSON.stringify(profile));}catch(e){};renderProfile();if(typeof renderHome==='function')renderHome();};
+const rankData=[{name:"Rookie",xp:0,rate:0,color:"#aebde1"},{name:"Bronze",xp:100,rate:50,color:"#c58b5a"},{name:"Silver",xp:300,rate:55,color:"#c4cedb"},{name:"Gold",xp:600,rate:60,color:"#e5bd57"},{name:"Platine",xp:1000,rate:65,color:"#8ccbd8"},{name:"Émeraude",xp:1500,rate:70,color:"#58c7a2"},{name:"Diamant",xp:2200,rate:75,color:"#78baff"},{name:"Master",xp:3200,rate:80,color:"#b58cff"},{name:"Grand Master",xp:4500,rate:85,color:"#f08caa"},{name:"God",xp:6000,rate:90,color:"#ffdf7b"}];
+let currentStats={xp:0,level:1,within:0,rate:0,correct:0,total:0};
+function getRank(s){let r=rankData[0];for(const x of rankData){if(s.xp>=x.xp&&s.rate>=x.rate)r=x;}return r;}
+function applyAccent(){const a=profile.theme||"#91a5ff";document.documentElement.style.setProperty("--profile-accent",a);document.getElementById("profileProgressFill").style.background=a;document.getElementById("profileHudFill").style.background=a;document.querySelectorAll(".themeChoice").forEach(b=>b.classList.toggle("selected",b.dataset.theme===a));}
 const renderProfile=()=>{
  const pseudo=(profile.pseudo||'Élève').trim()||'Élève';
  document.getElementById('profileAvatar').textContent=profile.avatar;
@@ -139,6 +143,7 @@ const renderProfile=()=>{
  document.getElementById('profileBigAvatar').textContent=profile.avatar;
  document.getElementById('profileName').textContent=pseudo;
  document.getElementById('profilePseudo').value=profile.pseudo;
+ applyAccent();
  document.querySelectorAll('.avatarChoice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===profile.avatar));
 };
 const openProfile=()=>{refreshProfileStats();renderProfile();profileOverlay.classList.add('open');};
@@ -148,6 +153,7 @@ profileOverlay.addEventListener('click',e=>{if(e.target===profileOverlay)profile
 document.addEventListener('keydown',e=>{if(e.key==='Escape')profileOverlay.classList.remove('open');});
 document.getElementById('profilePseudo').addEventListener('input',e=>{profile.pseudo=e.target.value.slice(0,20);saveProfile();});
 document.querySelectorAll('.avatarChoice').forEach(b=>b.addEventListener('click',()=>{profile.avatar=b.dataset.avatar;saveProfile();}));
+document.querySelectorAll(".themeChoice").forEach(b=>b.addEventListener("click",()=>{profile.theme=b.dataset.theme;saveProfile();}));
 let lastStatsSignature='';
 function refreshProfileStats(){
  try{
@@ -158,9 +164,17 @@ function refreshProfileStats(){
   const wrong=Math.max(0,Number(d.getElementById('wrong')?.textContent||0));
   const total=Math.max(done,right+wrong);
   const xp=right*10,level=Math.floor(xp/100)+1,within=xp%100;
-  const rate=total?Math.round(right/total*100)+'%':'—';
+  const rateValue=total?Math.round(right/total*100):0;
+  const rate=total?rateValue+'%':'—';
+  currentStats={xp,level,within,rate:rateValue,correct:right,total};
+  const rank=getRank(currentStats);
   const title=level>=20?'Maître du japonais':level>=10?'Expert en japonais':level>=5?'Élève confirmé':'Apprenti japonais';
   document.getElementById('profileXp').textContent=xp.toLocaleString('fr-FR');
+  document.getElementById("profileHudRank").textContent=rank.name;
+  document.getElementById("profileHudMeta").textContent="Niv. "+level+" · "+xp.toLocaleString("fr-FR")+" XP";
+  document.getElementById("profileRankBadge").textContent=rank.name.toUpperCase();
+  document.getElementById("profileRankBadge").style.color=rank.color;
+  document.getElementById("profileHudFill").style.width=within+"%";
   document.getElementById('profileCorrect').textContent=right.toLocaleString('fr-FR');
   document.getElementById('profileRate').textContent=rate;
   document.getElementById('profileTitle').textContent=title+' · Niveau '+level;
@@ -179,7 +193,7 @@ const homeScreen=document.getElementById('homeScreen');
 const learningScreen=document.getElementById('learningScreen');
 const onboardingName=document.getElementById('onboardingName');
 let chosenAvatar='🦊';
-function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('profileBtn').hidden=screen!=='learning';}
+function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('profileBtn').hidden=screen==='onboarding';}
 function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').textContent=profile.avatar||'🦊';}
 function enterHome(){renderHome();showScreen('home');}
 document.querySelectorAll('.onboardAvatar').forEach(button=>button.addEventListener('click',()=>{chosenAvatar=button.dataset.avatar;document.querySelectorAll('.onboardAvatar').forEach(b=>b.classList.toggle('selected',b===button));}));
@@ -190,6 +204,7 @@ document.getElementById('backHome').addEventListener('click',enterHome);
 let characterCreated=false;try{characterCreated=localStorage.getItem('japanese_site_character_created_v1')==='1';}catch(e){}
 if(characterCreated){enterHome();}else{onboardingName.value=profile.pseudo==='Élève'?'':profile.pseudo;showScreen('onboarding');}
 
+setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
