@@ -91,6 +91,36 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
 .patternChoice{height:42px;border:1px solid #71809c;border-radius:10px}
 @media(max-width:360px){#avatarChoices,#onboardingAvatars{grid-template-columns:repeat(3,minmax(0,1fr))}.customChoiceGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* Galerie d'avatars horizontale : défilement tactile et aperçu immédiat */
+#avatarChoices,#onboardingAvatars{
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ gap:10px!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+ padding:8px 4px 14px!important;
+ scroll-snap-type:x mandatory;
+ scroll-padding-inline:4px;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+ scrollbar-color:#91a5ff #172238;
+}
+#avatarChoices .avatarChoice,#onboardingAvatars .onboardAvatar{
+ flex:0 0 76px!important;
+ width:76px!important;
+ min-width:76px!important;
+ min-height:82px!important;
+ scroll-snap-align:start;
+}
+#avatarChoices .avatarChoice:focus-visible,#onboardingAvatars .onboardAvatar:focus-visible{
+ outline:2px solid #d9e1ff;
+ outline-offset:2px;
+}
+#profileBanner,#profileHeroAvatar,#profileBigAvatar{
+ transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease;
+}
+.customChoiceGrid,.themeChoices{scroll-margin-top:12px}
+
 </style>
 </head>
 <body>
