@@ -131,7 +131,7 @@ const defaultProfile={pseudo:'Élève',avatar:'🦊'};
 let profile={...defaultProfile};
 try{profile={...defaultProfile,...JSON.parse(localStorage.getItem(profileStoreKey)||'{}')};}catch(e){}
 const profileOverlay=document.getElementById('profileOverlay');
-const saveProfile=()=>{try{localStorage.setItem(profileStoreKey,JSON.stringify(profile));}catch(e){};renderProfile();};
+const saveProfile=()=>{try{localStorage.setItem(profileStoreKey,JSON.stringify(profile));}catch(e){};renderProfile();if(typeof renderHome==='function')renderHome();};
 const renderProfile=()=>{
  const pseudo=(profile.pseudo||'Élève').trim()||'Élève';
  document.getElementById('profileAvatar').textContent=profile.avatar;
@@ -179,7 +179,7 @@ const homeScreen=document.getElementById('homeScreen');
 const learningScreen=document.getElementById('learningScreen');
 const onboardingName=document.getElementById('onboardingName');
 let chosenAvatar='🦊';
-function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';}
+function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('profileBtn').hidden=screen!=='learning';}
 function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').textContent=profile.avatar||'🦊';}
 function enterHome(){renderHome();showScreen('home');}
 document.querySelectorAll('.onboardAvatar').forEach(button=>button.addEventListener('click',()=>{chosenAvatar=button.dataset.avatar;document.querySelectorAll('.onboardAvatar').forEach(b=>b.classList.toggle('selected',b===button));}));
