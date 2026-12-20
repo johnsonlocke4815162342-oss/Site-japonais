@@ -139,7 +139,7 @@ function applyAccent(){const a=profile.theme||"#91a5ff";document.documentElement
 const renderProfile=()=>{
  const pseudo=(profile.pseudo||'Élève').trim()||'Élève';
  document.getElementById('profileAvatar').textContent=profile.avatar;
- document.getElementById('profileShortName').textContent=pseudo.length>10?pseudo.slice(0,9)+'…':pseudo;
+ const shortNameEl=document.getElementById('profileShortName');if(shortNameEl)shortNameEl.textContent=pseudo.length>10?pseudo.slice(0,9)+'…':pseudo;
  document.getElementById('profileBigAvatar').textContent=profile.avatar;
  document.getElementById('profileName').textContent=pseudo;
  document.getElementById('profilePseudo').value=profile.pseudo;
