@@ -11,11 +11,9 @@
     if(window.__siteJapaneseAuditFixV3)return;
     window.__siteJapaneseAuditFixV3=true;
 
-    const oldFrench={};
     data.forEach((q,i)=>{
      if(!Array.isArray(q.fOptions)||!q.fOptions.length)return;
      const previous=q.fOptions[0];
-     oldFrench[i]=previous;
      const exact=q.fOptions.indexOf(q.meaning);
      if(exact>0){[q.fOptions[0],q.fOptions[exact]]=[q.fOptions[exact],q.fOptions[0]];}
      else if(exact<0){q.fOptions[0]=q.meaning;}
@@ -25,7 +23,14 @@
     });
 
     const comedy=data.find(q=>q.word==="喜劇映画");
-    if(comedy){comedy.meaning="film comique";comedy.fOptions[0]="film comique";comedy.exampleFr="Ce week-end, j'ai prévu d'aller voir un film comique au cinéma avec ma famille.";}
+    if(comedy){
+     const comedyIndex=data.indexOf(comedy),pick=picks[comedyIndex];
+     comedy.meaning="film comique";
+     comedy.fOptions[0]="film comique";
+     comedy.exampleFr="Ce week-end, j'ai prévu d'aller voir un film comique au cinéma avec ma famille.";
+     if(pick&&(pick.f==="comédie"||pick.f==="film comique, comédie"))pick.f="film comique";
+     if(results[comedyIndex]===false&&pick&&pick.r===comedy.reading&&pick.f==="film comique")results[comedyIndex]=true;
+    }
 
     const hand=CLASS_DATA.find(q=>q.word==="手に入れる");
     if(hand){hand.example="ずっと探していた本を、ようやく手に入れました。";hand.exampleRomaji="Zutto sagashite ita hon o, yōyaku te ni iremashita.";hand.exampleFr="J’ai enfin réussi à me procurer le livre que je cherchais depuis longtemps.";}
