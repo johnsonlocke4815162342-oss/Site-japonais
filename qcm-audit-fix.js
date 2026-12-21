@@ -66,21 +66,8 @@
     for(const q of CLASS_DATA)if(q.word==="それな")q.word="其れな";
     CLASS_DATA.splice(0,CLASS_DATA.length,...CLASS_DATA.filter(q=>!slangWords.includes(q.word)&&q.word!=="其れな"));
 
-    const baseStats=updateGlobalStats;
-    updateGlobalStats=function(){
-     baseStats();
-     const keys=Object.keys(classResults);
-     const right=keys.filter(k=>classResults[k]).length;
-     const wrong=keys.length-right;
-     $("done").textContent=Number($("done").textContent)+keys.length;
-     $("right").textContent=Number($("right").textContent)+right;
-     $("wrong").textContent=Number($("wrong").textContent)+wrong;
-     $("bar").style.width=(Number($("done").textContent)/Math.max(1,Number($("total").textContent))*100).toFixed(1)+"%";
-    };
-    updateStats=updateGlobalStats;
-    const baseRenderClass=renderClass;
-    renderClass=function(){baseRenderClass();updateGlobalStats();};
-
+    // Les compteurs globaux sont gérés une seule fois par index.html.
+    // Ne pas envelopper updateGlobalStats ici : cela comptait deux fois CLASS_DATA.
     const classTab=$("tabClass");
     if(classTab)classTab.textContent="クラス学校 ("+CLASS_DATA.length+")";
     document.querySelectorAll("p").forEach(p=>p.textContent=p.textContent.replace("クラス学校 (635)","クラス学校 ("+CLASS_DATA.length+")").replace("QCM Kanji & Particules (1452)","QCM Kanji & Particules ("+data.length+")"));
