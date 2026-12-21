@@ -160,9 +160,11 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
   <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">📚</span><strong>Apprentissage</strong><small>Retrouve tes cours et notions.</small></button>
   <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🔁</span><strong>Révisions</strong><small>Revois les notions déjà étudiées.</small></button>
   <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🈶</span><strong>Kanji</strong><small>Entraîne-toi à reconnaître les kanji.</small></button>
+  <button class="homeMenu" type="button" data-open-slang><span class="menuEmoji">💬</span><strong>Slang / スラング</strong><small>Argot et expressions familières japonaises.</small></button>
  </div><p class="homeFooter">続けて頑張ろう · Continue tes efforts !</p>
  </div></section>
 <section id="learningScreen" hidden><div id="learningToolbar"><button id="backHome" type="button">← Accueil</button></div><iframe title="Cours et exercices de japonais" src="./QCM_Kanji_v14_vocabulaire_corrige%20(1).html"></iframe></section>
+<section id="slangScreen" hidden><div class="screenWrap" style="padding:24px 0"><button id="backFromSlang" class="primaryAction" type="button" style="width:auto;padding:10px 16px">← Accueil</button><div class="welcomeCard" style="margin-top:18px"><h1>Slang / スラング</h1><p class="welcomeLead" style="margin-bottom:0">Une section dédiée à l’argot japonais et aux expressions familières, séparée du vocabulaire standard.</p></div></div></section>
 <script>
 let installPrompt=null;
 const btn=document.getElementById('installBtn'),help=document.getElementById('help');
@@ -310,13 +312,15 @@ function buildProfileOptions(){
  const bannerColors=['#263b5c','#793d4b','#315b4e','#59446e','#a16c3f'];
  buildOptionButtons('bannerColorChoices',bannerColors.map((v,i)=>({value:v,label:'Couleur '+(i+1)})),profile.bannerColor||bannerColors[0],v=>{profile.bannerColor=v;saveProfile();},'color');
 }
-function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('profileBtn').hidden=screen==='onboarding';}
+function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('slangScreen').hidden=screen!=='slang';document.getElementById('profileBtn').hidden=screen==='onboarding';}
 function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').innerHTML=avatarMarkup(profile.avatar||'jp-01');}
 function enterHome(){renderHome();showScreen('home');}
 buildAvatarGrid('avatarChoices','avatarChoice');buildAvatarGrid('onboardingAvatars','onboardAvatar');buildProfileOptions();renderProfile();
 document.getElementById('createCharacter').addEventListener('click',()=>{const name=onboardingName.value.trim();if(!name){document.getElementById('onboardingError').textContent='Entre un pseudo pour créer ton personnage.';onboardingName.focus();return;}profile.pseudo=name.slice(0,20);profile.avatar=chosenAvatar;try{localStorage.setItem('japanese_site_character_created_v1','1');}catch(e){}saveProfile();enterHome();});
 document.getElementById('homeProfileBtn').addEventListener('click',()=>{openProfile();});
 document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>showScreen('learning')));
+document.querySelector('[data-open-slang]').addEventListener('click',()=>showScreen('slang'));
+document.getElementById('backFromSlang').addEventListener('click',enterHome);
 document.getElementById('backHome').addEventListener('click',enterHome);
 let characterCreated=false;try{characterCreated=localStorage.getItem('japanese_site_character_created_v1')==='1';}catch(e){}
 if(characterCreated){enterHome();}else{onboardingName.value=profile.pseudo==='Élève'?'':profile.pseudo;showScreen('onboarding');}
