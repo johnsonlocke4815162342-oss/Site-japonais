@@ -32,6 +32,16 @@
      if(results[comedyIndex]===false&&pick&&pick.r===comedy.reading&&pick.f==="film comique")results[comedyIndex]=true;
     }
 
+    const hospital=data.find(q=>q.word==="病院を訪れる");
+    if(hospital){hospital.meaning="se rendre à l’hôpital";hospital.fOptions[0]=hospital.meaning;hospital.example="医者に診てもらうために、朝早く病院を訪れた。";hospital.exampleRomaji="Isha ni mite morau tame ni, asa hayaku byōin o otozureta.";hospital.exampleFr="Je me suis rendu à l'hôpital tôt le matin pour consulter un médecin.";}
+    const juniors=data.filter(q=>q.word==="後輩");
+    if(juniors[0]){juniors[0].example="先輩として、後輩に仕事の進め方を教えた。";juniors[0].exampleRomaji="Senpai to shite, kōhai ni shigoto no susumekata o oshieta.";juniors[0].exampleFr="En tant que senior, j'ai expliqué à mon junior comment organiser son travail.";}
+    if(juniors[1]){juniors[1].example="後輩が困っていたので、手伝ってあげた。";juniors[1].exampleRomaji="Kōhai ga komatte ita node, tetsudatte ageta.";juniors[1].exampleFr="Mon cadet était en difficulté, alors je l'ai aidé.";}
+    const respect=data.find(q=>q.word==="尊敬");
+    if(respect){respect.example="私は日本語の先生を心から尊敬しています。";respect.exampleRomaji="Watashi wa Nihongo no sensei o kokoro kara sonkei shite imasu.";respect.exampleFr="J'ai un profond respect pour mon professeur de japonais.";}
+    const verify=data.find(q=>q.word==="確かめる");
+    if(verify){verify.example="出かける前に、窓を閉めたかどうか確かめた。";verify.exampleRomaji="Dekakeru mae ni, mado o shimeta ka dō ka tashikameta.";verify.exampleFr="Avant de sortir, j'ai vérifié si j'avais bien fermé la fenêtre.";}
+
     const hand=CLASS_DATA.find(q=>q.word==="手に入れる");
     if(hand){hand.example="ずっと探していた本を、ようやく手に入れました。";hand.exampleRomaji="Zutto sagashite ita hon o, yōyaku te ni iremashita.";hand.exampleFr="J’ai enfin réussi à me procurer le livre que je cherchais depuis longtemps.";}
     const dispute=CLASS_DATA.find(q=>q.word==="争い");
