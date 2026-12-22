@@ -439,6 +439,36 @@
     };
     Object.entries(examples).forEach(([word,ex])=>data.filter(q=>q.word===word&&(!q.example||!q.exampleRomaji||!q.exampleFr)).forEach(q=>{[q.example,q.exampleRomaji,q.exampleFr]=ex;}));
 
+
+    // Lot 9 : distracteurs français contextualisés, indices 467 à 510.
+    const contextualOptions9={
+     467:["manque de sommeil","sommeil réparateur","excès de sommeil","rythme de sommeil régulier"],
+     468:["trémolo (musique)","vibrato","glissando","staccato"],
+     469:["ingratitude","reconnaissance","gratitude","bienveillance"],
+     471:["recherche de faveur, flagornerie","accueil chaleureux","hospitalité sincère","remerciement"],
+     474:["historique, dans l'histoire","géographique","préhistorique","contemporain"],
+     480:["vendre","acheter","emprunter","louer"],
+     483:["benjamin, dernier-né","aîné","enfant unique","enfant du milieu"],
+     488:["frères et sœurs","parents et enfants","cousins et cousines","grands-parents"],
+     489:["plus jeune sœur","sœur aînée","frère cadet","frère aîné"],
+     493:["nom et prénom","adresse postale","date de naissance","numéro de téléphone"],
+     495:["se vanter de, tirer orgueil de","avoir honte de","se méfier de","se souvenir de"],
+     496:["pirate","marin","pêcheur","explorateur"],
+     498:["roi des pirates","capitaine de navire","chef de port","chasseur de trésor"],
+     500:["passer par, transiter par","quitter, partir de","arriver à, atteindre","faire demi-tour"],
+     501:["banlieue, environs","centre-ville","zone industrielle","campagne éloignée"],
+     502:["campagne proche, champs périurbains","centre-ville animé","zone portuaire","quartier résidentiel dense"],
+     503:["à pied","en voiture","en train","à vélo"],
+     504:["marcher sur la pointe des pieds","marcher à grands pas","marcher pieds nus","marcher en arrière"],
+     507:["moyen de transport","itinéraire détaillé","titre de transport","horaire de départ"],
+     508:["agriculture périurbaine","agriculture de montagne","agriculture tropicale","agriculture itinérante"],
+     510:["étang, mare","rivière","cascade","source thermale"]
+    };
+    Object.entries(contextualOptions9).forEach(([key,options])=>{
+     const q=data[Number(key)];
+     if(q){q.fOptions=options.slice();q.fOptions[0]=q.meaning;delete optionOrders[Number(key)+"_f"];if(picks[Number(key)])delete picks[Number(key)].f;}
+    });
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem),oldMeaning=meaningItem.meaning,pick=picks[meaningIndex];
