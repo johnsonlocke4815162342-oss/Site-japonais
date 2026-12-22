@@ -8,8 +8,8 @@
   const patch=doc.createElement('script');
   patch.textContent=`
    (function(){
-    if(window.__siteJapaneseAuditFixV3)return;
-    window.__siteJapaneseAuditFixV3=true;
+    if(window.__siteJapaneseAuditFixV4)return;
+    window.__siteJapaneseAuditFixV4=true;
 
     data.forEach((q,i)=>{
      if(!Array.isArray(q.fOptions)||!q.fOptions.length)return;
@@ -238,6 +238,48 @@
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
      const pick=picks[i];if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
+
+
+    // Lot 5 : propositions contextuelles vérifiées à partir des exemples.
+    const contextualOptions5={
+     285:["amélioration","détérioration","suppression","retour à l’état initial"],
+     287:["croissance, développement d’un être vivant","vieillissement","reproduction artificielle","maladie"],
+     288:["seulement, rien que","presque, environ","déjà, auparavant","encore, toujours"],
+     295:["effort","repos","chance","résultat"],
+     297:["sagesse, ingéniosité","ignorance","maladresse","hasard"],
+     301:["Okinawa","Hokkaidō","Kyoto","Osaka"],
+     302:["dialecte d’Okinawa","dialecte du Kansai","japonais standard","dialecte de Tōhoku"],
+     305:["patronne d’auberge traditionnelle","cliente d’auberge","serveuse débutante","propriétaire d’un magasin"],
+     308:["petit coq dans sa basse-cour","personne très humble","chef respecté partout","personne sans ambition"],
+     309:["achèvement, finalisation","commencement","suspension temporaire","annulation"],
+     315:["préparation","rangement final","improvisation","annulation"],
+     317:["ignorance","connaissance approfondie","expérience pratique","sagesse"],
+     318:["domaine, secteur","frontière","région administrative uniquement","résultat"],
+     320:["livrer, remettre, déclarer","recevoir, accepter","emprunter","récupérer soi-même"],
+     322:["remplir un rôle, jouer son rôle","abandonner ses fonctions","changer de poste","prendre le contrôle"],
+     323:["rôle, fonction","objectif","résultat","règle"],
+     327:["dinosaure","mammifère préhistorique","reptile actuel","fossile végétal"],
+     328:["solution, réponse ; compréhension","question","erreur","hypothèse non vérifiée"],
+     329:["sophora du Japon (arbre)","cerisier","érable","pin"],
+     330:["fois, tour","jour","personne","lieu"],
+     331:["arbre, bois","herbe","fleur","graine"],
+     332:["pistachier de Chine","sophora du Japon","cerisier japonais","bambou"],
+     333:["confucianisme, lettré","bouddhisme","shintoïsme","taoïsme"],
+     335:["éducation et formation","punition","divertissement","évaluation"],
+     336:["établissement, fondation d’un système ou d’une théorie","destruction","révision temporaire","abandon"],
+     337:["cactus","orchidée","fougère","mousse"],
+     338:["forêt de feuillus caducs","forêt de conifères","prairie alpine","forêt tropicale"],
+     339:["accident","prévention","assurance","règlement"],
+     341:["médecine","biologie végétale","chimie industrielle","géographie"],
+     343:["acculer, pousser dans une situation difficile","accueillir chaleureusement","libérer d’une obligation","récompenser"],
+     344:["point de vue, perspective","conclusion","preuve","sujet de conversation"]
+    };
+    Object.entries(contextualOptions5).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];if(pick&&pick.f!==q.meaning)delete pick.f;
     });
 
     // Corrections lexicales ciblées validées pendant l'audit.
