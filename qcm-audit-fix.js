@@ -282,6 +282,62 @@
      const pick=picks[i];if(pick&&pick.f!==q.meaning)delete pick.f;
     });
 
+
+    // Lot 6 : distracteurs contextualisés et corrections de japonais vérifiées.
+    const contextualOptions6={
+     345:["région, province","ville, centre urbain","préfecture uniquement","pays étranger"],
+     347:["adaptation, conformité","opposition, résistance","improvisation","isolement"],
+     350:["résonner, retentir","se taire","s’éteindre","se rapprocher"],
+     351:["feuille (d’arbre ou de plante)","racine","branche","fleur"],
+     352:["plusieurs mois","quelques jours","plusieurs années","une semaine"],
+     355:["inverse, contraire","identique","similaire","simultané"],
+     358:["moyen, dans la moyenne","exceptionnel","extrême","insuffisant"],
+     359:["griller, torréfier (graines, feuilles)","bouillir","faire mijoter","cuire à la vapeur"],
+     360:["court","long","large","haut"],
+     362:["sommeil","éveil","rêve","fatigue"],
+     364:["campagne, région rurale","centre-ville","zone industrielle","quartier commercial"],
+     366:["multiple, pluriel","unique, singulier","vide","individuel"],
+     368:["de premier plan mondial, parmi les meilleurs au monde","local, peu connu","en déclin","ordinaire"],
+     369:["nombre de caractères","nombre de mots","nombre de pages","nombre de paragraphes"],
+     370:["de premier plan mondial, parmi les meilleurs au monde","de niveau débutant","sans importance","de portée locale"],
+     371:["érable","cerisier","pin","bambou"],
+     373:["dire la vérité","cacher la vérité","poser une question","raconter une fiction"],
+     374:["fruit, chair, contenu","écorce","graine","feuille"],
+     375:["porter des fruits, mûrir","fleurir","se faner","être récolté"],
+     376:["prétexte, excuse","raison véritable","preuve","promesse"],
+     377:["maison familiale, chez ses parents","maison de vacances","logement étudiant","auberge"],
+     381:["tourner, faire passer, faire circuler","couper, séparer","fixer, immobiliser","ranger, empiler"],
+     382:["bénédiction divine","punition divine","prière","offrande"],
+     383:["battement de cœur, bruit du cœur","bénédiction divine","respiration","pouls du poignet"],
+     384:["fondamentalement, en principe","exceptionnellement","accidentellement","sans règle"],
+     385:["esquiver, éviter","affronter directement","attraper","poursuivre"],
+     387:["centre de l’écran","coin supérieur de l’écran","bord inférieur de l’écran","arrière de l’appareil"],
+     388:["partage d’écran","capture d’écran","enregistrement audio","connexion réseau"],
+     389:["meurtre, homicide","vol","accident","disparition"],
+     391:["affaire de meurtre","affaire de vol","accident de la route","procès civil"],
+     392:["différence entre termes consécutifs","somme des termes","produit des termes","moyenne des termes"],
+     399:["montrer, présenter (poli)","cacher","emprunter","expliquer familièrement"],
+     403:["consommation","production","économie","distribution"],
+     405:["secret de la réussite, clé","obstacle","échec","résultat garanti"],
+     406:["intention meurtrière","intention de protéger","peur","regret"],
+     407:["avis, opinion","ordre","question","rumeur"],
+     408:["roi adverse (échecs/shōgi)","roi allié","pion","cavalier"],
+     410:["survivant","victime décédée","secouriste","témoin"],
+     411:["fuir, s’échapper","s’approcher","rester sur place","revenir"],
+     415:["lire l’ambiance, saisir la situation","ignorer les réactions","parler sans écouter","changer de sujet"],
+     416:["demande, commande, requête","réponse, confirmation","refus catégorique","remerciement"]
+    };
+    Object.entries(contextualOptions6).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];if(pick&&pick.f!==q.meaning)delete pick.f;
+    });
+    // Rectifie deux graphies japonaises incompatibles avec leur lecture et leur exemple.
+    if(data[383]){data[383].word="心音";data[383].reading="しんおん";data[383].meaning="battement de cœur";data[383].fOptions=["battement de cœur","bénédiction divine","respiration","pouls du poignet"];data[383].example="赤ちゃんの心音を聴診器で聞いた。";data[383].exampleRomaji="Akachan no shin'on o chōshinki de kiita.";data[383].exampleFr="J’ai écouté les battements de cœur du bébé avec un stéthoscope.";delete optionOrders["383_f"];if(picks[383])delete picks[383].f;}
+    if(data[386]){data[386].word="交わす";data[386].reading="かわす";data[386].meaning="échanger (des mots, des regards, des promesses)";data[386].fOptions=[data[386].meaning,"esquiver","ignorer","interrompre"];data[386].example="駅で友人と挨拶を交わした。";data[386].exampleRomaji="Eki de yūjin to aisatsu o kawashita.";data[386].exampleFr="J’ai échangé des salutations avec un ami à la gare.";delete optionOrders["386_f"];if(picks[386])delete picks[386].f;}
+    if(data[411]){data[411].example="犬が公園から逃げ出した。";data[411].exampleRomaji="Inu ga kōen kara nigedashita.";data[411].exampleFr="Le chien s’est échappé du parc.";}
+
     // Corrections lexicales ciblées validées pendant l'audit.
     const setFrench=(word,meaning,options)=>{
      data.filter(q=>q.word===word).forEach(q=>{
