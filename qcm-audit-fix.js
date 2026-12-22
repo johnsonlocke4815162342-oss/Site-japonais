@@ -145,6 +145,61 @@
      if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
     });
 
+
+    // Lot 3 : propositions contextualisées (suite de l’audit).
+    const contextualOptions3={
+     161:["hallebarde, lance","bouclier","arc","armure"],
+     164:["réflexe pupillaire","vision nocturne","acuité visuelle","pression oculaire"],
+     165:["dilatation pupillaire","contraction musculaire","baisse de vision","irritation des yeux"],
+     167:["ne pas être en forme, mal fonctionner","fonctionner normalement","être parfaitement réglé","être neuf"],
+     168:["se faire appeler, prétendre être, porter le nom de","renoncer à un titre","changer officiellement de métier","être choisi par quelqu’un"],
+     169:["nouilles, pâtes","bouillon","riz cuit","farine"],
+     171:["excusez-moi, pardon","merci beaucoup","bienvenue","au revoir"],
+     172:["durcir, se solidifier, se figer","fondre, se liquéfier","se disperser","s’évaporer"],
+     173:["enchevêtrement, embrouillement","alignement régulier","séparation nette","déroulement fluide"],
+     175:["douloureux, pénible, dur","agréable, confortable","facile, sans effort","amusant, divertissant"],
+     177:["continuer, se poursuivre, durer","s’arrêter brusquement","commencer à peine","disparaître rapidement"],
+     181:["cuirassé","voilier","navire marchand","sous-marin de recherche"],
+     182:["par hasard","exprès, volontairement","à l’avance","régulièrement"],
+     185:["se perdre, perdre son chemin","trouver un raccourci","suivre un itinéraire","indiquer le chemin"],
+     191:["ennemi, adversaire, rival","allié, partenaire","spectateur, témoin","médiateur"],
+     192:["ne pas être de taille, ne pas arriver à la cheville de","être supérieur à","être égal à","être préféré à"],
+     193:["envers, dos, arrière, dessous","face avant","centre, milieu","sommet, dessus"],
+     194:["résultat contraire à celui espéré, revers","succès inattendu","résultat prévu","amélioration progressive"],
+     196:["parvenir à, arriver (courrier, colis), atteindre","envoyer, expédier","retourner à l’expéditeur","rester en attente"],
+     197:["signal vidéo","signal audio","courant électrique","connexion sans fil"],
+     199:["confiance, foi, sincérité","méfiance, doute","mensonge, tromperie","indifférence"],
+     201:["sembler, paraître","être certain","être démontré","être décidé"],
+     203:["profond","superficiel","étroit","mince"],
+     205:["amour romantique","amitié","admiration professionnelle","rivalité"],
+     206:["vacances, congé","travail supplémentaire","rendez-vous","déménagement"],
+     207:["être différent, se tromper","être identique","être d’accord","être certain"],
+     209:["faire effet, être efficace","provoquer un effet contraire","être sans danger","être inefficace"],
+     210:["bizarre, étrange ; changement","normal, habituel","identique, inchangé","ordinaire, banal"],
+     211:["préparatifs","rangement après usage","annulation","retard"],
+     212:["danger, dangereux","sécurité, sans risque","confort, aisance","prudence excessive"],
+     214:["explication","question","réponse","traduction"],
+     217:["rendre visite à, interroger","éviter quelqu’un","attendre quelqu’un","accompagner quelqu’un"],
+     218:["fantastique, féerique","réaliste, quotidien","effrayant, sinistre","scientifique, précis"],
+     219:["art, talent artistique, numéro","science exacte","travail administratif","sport collectif"],
+     220:["art, beaux-arts","artisanat industriel","littérature classique","architecture uniquement"],
+     221:["art abstrait","peinture de paysage","portrait réaliste","photographie documentaire"],
+     226:["science","légende","croyance populaire","fiction"],
+     228:["phrase d’exemple","titre de chapitre","règle grammaticale","liste de vocabulaire"],
+     229:["surface, extérieur","profondeur","intérieur","volume"],
+     230:["volume (mesure)","poids","longueur","température"],
+     232:["rétrécir, se contracter","s’étirer","s’élargir","se déplier"]
+    };
+    Object.entries(contextualOptions3).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];
+     if(!q)return;
+     q.fOptions=options.slice();
+     q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];
+     if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
+
     // Corrections lexicales ciblées validées pendant l'audit.
     const setFrench=(word,meaning,options)=>{
      data.filter(q=>q.word===word).forEach(q=>{
