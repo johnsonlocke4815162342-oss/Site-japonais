@@ -375,7 +375,7 @@ appFrame.addEventListener('load',()=>{
    "61:['excusez-moi, pardon','merci beaucoup','bienvenue','félicitations'],\n"+
    "66:['lâche, poltron, peureux','courageux','téméraire','confiant']\n"+
    "};\n"+
-   "Object.keys(replacements).forEach(k=>{const i=Number(k),q=data[i];if(!q)return;const opts=replacements[k];if(opts[0]===q.meaning||opts[0]===q.fOptions?.[0])q.fOptions=opts;});\n"+
+   "Object.keys(replacements).forEach(k=>{const i=Number(k),q=data[i];if(!q)return;const opts=replacements[k];if([0,4,5,7,16,26,28,29,37,39,41,44,50,52,56,61,66].includes(i))q.fOptions=opts;});\n"+
    "saveState();render();\n"+
    "})()");
   const fixDisplayedContent=()=>{
