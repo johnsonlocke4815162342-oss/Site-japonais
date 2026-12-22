@@ -8,7 +8,7 @@
   const patch=doc.createElement('script');
   patch.textContent=`
    (function(){
-    if(window.__siteJapaneseAuditFixV2)return;
+    if(window.__siteJapaneseAuditFixV3)return;
     window.__siteJapaneseAuditFixV2=true;
 
     data.forEach((q,i)=>{
@@ -21,6 +21,49 @@
      if(pick&&pick.f===previous)pick.f=q.meaning;
      if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===q.meaning)results[i]=true;
     });
+
+
+    // Corrections lexicales ciblées validées pendant l'audit.
+    const setFrench=(word,meaning,options)=>{
+     data.filter(q=>q.word===word).forEach(q=>{
+      const i=data.indexOf(q),old=q.meaning,pick=picks[i];
+      q.meaning=meaning;q.fOptions=options.slice();
+      if(pick&&pick.f===old)pick.f=meaning;
+      delete optionOrders[i+"_f"];
+      if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===meaning)results[i]=true;
+     });
+    };
+    setFrench("文章","phrase, texte",["phrase, texte","paragraphe, section","conversation, dialogue","lettre, courrier"]);
+    setFrench("運","chance, destin, fortune",["chance, destin, fortune","malchance, infortune","habitude, coutume","occasion, opportunité"]);
+    setFrench("割と","plutôt, assez, relativement",["plutôt, assez, relativement","rarement","presque jamais","extrêmement"]);
+    setFrench("意地悪","méchanceté ; méchant(e)",["méchanceté","gentillesse","politesse","honnêteté"]);
+    setFrench("意地悪い","méchant(e), malveillant(e)",["méchant(e), malveillant(e)","bienveillant(e)","poli(e)","indifférent(e)"]);
+    setFrench("日本人","personne japonaise ; Japonais(e)",["personne japonaise / Japonais(e)","personne chinoise / Chinois(e)","personne coréenne / Coréen(ne)","personne vietnamienne / Vietnamien(ne)"]);
+    setFrench("日本語","langue japonaise",["langue japonaise","langue chinoise","langue coréenne","langue vietnamienne"]);
+    setFrench("愛する","aimer profondément",["aimer profondément","détester","ignorer","craindre"]);
+    data.filter(q=>q.word==="急").forEach(q=>{
+     const i=data.indexOf(q);
+     if((q.example||"").includes("急な坂道")){q.meaning="raide, abrupt";q.fOptions=["raide, abrupt","plat, horizontal","étroit, resserré","lisse, régulier"];}
+     else if((q.example||"").includes("急な用事")){q.meaning="urgent, pressant";q.fOptions=["urgent, pressant","facultatif","habituel, ordinaire","lointain, éloigné"];}
+     else {q.meaning="urgent, soudain, brusque";q.fOptions=["urgent, soudain, brusque","progressif, graduel","calme, tranquille","habituel, ordinaire"];}
+     delete optionOrders[i+"_f"];
+    });
+    setFrench("喜劇映画","film comique",["film comique","film dramatique","documentaire","film d’horreur"]);
+    data.filter(q=>q.word==="意味がある").forEach(q=>{
+     const i=data.indexOf(q),old=q.meaning,pick=picks[i];
+     q.meaning="avoir du sens, avoir une signification";
+     q.fOptions=[q.meaning,"être inutile","être sans importance","être ordinaire"];
+     if(pick&&pick.f===old)pick.f=q.meaning;
+     delete optionOrders[i+"_f"];
+    });
+    // Exemples complétés/corrigés : phrase, romaji et français restent alignés.
+    const examples={
+     "病院を訪れる":["医者に診てもらうために、朝早く病院を訪れた。","Isha ni mite morau tame ni, asa hayaku byōin o otozureta.","Je me suis rendu à l’hôpital tôt le matin pour consulter un médecin."],
+     "後輩":["先輩として、後輩に仕事の進め方を教えた。","Senpai to shite, kōhai ni shigoto no susumekata o oshieta.","En tant que senior, j’ai expliqué à mon junior comment organiser son travail."],
+     "尊敬":["私は日本語の先生を心から尊敬しています。","Watashi wa Nihongo no sensei o kokoro kara sonkei shite imasu.","J’ai un profond respect pour mon professeur de japonais."],
+     "確かめる":["出かける前に、窓を閉めたかどうか確かめた。","Dekakeru mae ni, mado o shimeta ka dō ka tashikameta.","Avant de sortir, j’ai vérifié si j’avais bien fermé la fenêtre."]
+    };
+    Object.entries(examples).forEach(([word,ex])=>data.filter(q=>q.word===word&&(!q.example||!q.exampleRomaji||!q.exampleFr)).forEach(q=>{[q.example,q.exampleRomaji,q.exampleFr]=ex;}));
 
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
