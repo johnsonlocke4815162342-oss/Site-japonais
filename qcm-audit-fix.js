@@ -22,6 +22,15 @@
      if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===q.meaning)results[i]=true;
     });
 
+    const meaningItem=data.find(q=>q.word==="意味がある");
+    if(meaningItem){
+     const meaningIndex=data.indexOf(meaningItem),oldMeaning=meaningItem.meaning,pick=picks[meaningIndex];
+     meaningItem.meaning="avoir du sens";
+     meaningItem.fOptions=["avoir du sens","être sans importance","être ordinaire","être inutile"];
+     if(pick&&pick.f===oldMeaning)pick.f=meaningItem.meaning;
+     if(results[meaningIndex]===false&&pick&&pick.r===meaningItem.reading&&pick.f===meaningItem.meaning)results[meaningIndex]=true;
+    }
+
     const comedy=data.find(q=>q.word==="喜劇映画");
     if(comedy){
      const comedyIndex=data.indexOf(comedy),pick=picks[comedyIndex];
@@ -74,6 +83,21 @@
     }
     for(const q of CLASS_DATA)if(q.word==="それな")q.word="其れな";
     CLASS_DATA.splice(0,CLASS_DATA.length,...CLASS_DATA.filter(q=>!slangWords.includes(q.word)&&q.word!=="其れな"));
+
+    // Delegation de clic robuste pour les choix japonais/francais du QCM principal.
+    ["readings","meanings"].forEach(id=>{
+     const host=$(id);if(!host||host.__reliableChoiceClick)return;
+     host.__reliableChoiceClick=true;
+     host.addEventListener("click",event=>{
+      const button=event.target.closest("button.choice");
+      if(!button||button.disabled)return;
+      event.preventDefault();event.stopImmediatePropagation();
+      const type=id==="readings"?"r":"f",value=button.textContent.replace(/^\\d+\\.\\s*/,"");
+      picks[index]=picks[index]||{};
+      picks[index][type]=value;
+      saveState();render();
+     },true);
+    });
 
     const baseStats=updateGlobalStats;
     updateGlobalStats=function(){
