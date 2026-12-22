@@ -29,7 +29,16 @@
      comedy.fOptions[0]="film comique";
      comedy.exampleFr="Ce week-end, j'ai prévu d'aller voir un film comique au cinéma avec ma famille.";
      if(pick&&(pick.f==="comédie"||pick.f==="film comique, comédie"))pick.f="film comique";
-     if(results[comedyIndex]===false&&pick&&pick.r===comedy.reading&&pick.f==="film comique")results[comedyIndex]=true;
+     if(results[comedyIndex]===false){
+      if(pick&&pick.r===comedy.reading&&pick.f==="film comique")results[comedyIndex]=true;
+      else{
+       delete results[comedyIndex];
+       if(pick){
+        if(pick.r!==comedy.reading)delete pick.r;
+        if(pick.f!==comedy.meaning)delete pick.f;
+       }
+      }
+     }
     }
 
     const hospital=data.find(q=>q.word==="病院を訪れる");
