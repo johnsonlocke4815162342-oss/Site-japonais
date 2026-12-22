@@ -341,6 +341,20 @@ appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
   w.eval("(function(){const meaningIndex=data.findIndex(q=>q.word==='意味がある');if(meaningIndex>=0){const q=data[meaningIndex],oldMeaning=q.meaning;q.meaning='avoir du sens';q.fOptions=['avoir du sens','être sans importance','être ordinaire','être inutile'];q.rOptions=[...new Set(q.rOptions||[q.reading])];const saved=picks[meaningIndex];if(saved&&saved.f===oldMeaning)saved.f=q.meaning;delete optionOrders[meaningIndex+'_r'];delete optionOrders[meaningIndex+'_f'];if(results[meaningIndex]===true&&saved&&saved.r===q.reading)saved.f=q.meaning;saveState();render();}})()");
+  w.eval("(function(){\n"+
+   "const findAll=(word)=>data.map((q,i)=>({q,i})).filter(x=>x.q.word===word);\n"+
+   "const setFrench=(word,meaning,opts)=>findAll(word).forEach(({q,i})=>{const old=q.meaning;q.meaning=meaning;q.fOptions=opts.slice();if(picks[i]&&picks[i].f===old)picks[i].f=meaning;delete optionOrders[i+'_f'];});\n"+
+   "setFrench('運','chance, destin, fortune',['chance, destin, fortune','malchance, infortune','habitude, coutume','occasion, opportunité']);\n"+
+   "setFrench('割と','plutôt, assez, relativement',['plutôt, assez, relativement','rarement','presque jamais','extrêmement']);\n"+
+   "setFrench('意地悪','méchanceté ; méchant(e)',['méchanceté','gentillesse','politesse','honnêteté']);\n"+
+   "setFrench('意地悪い','méchant(e), malveillant(e)',['méchant(e), malveillant(e)','bienveillant(e)','poli(e)','indifférent(e)']);\n"+
+   "setFrench('日本人','personne japonaise ; Japonais(e)',['personne japonaise / Japonais(e)','personne chinoise / Chinois(e)','personne coréenne / Coréen(ne)','personne vietnamienne / Vietnamien(ne)']);\n"+
+   "setFrench('日本語','langue japonaise',['langue japonaise','langue chinoise','langue coréenne','langue vietnamienne']);\n"+
+   "setFrench('愛する','aimer profondément',['aimer profondément','détester','ignorer','craindre']);\n"+
+   "const kyuu=findAll('急');kyuu.forEach(({q,i})=>{if(q.example&&q.example.includes('急な坂道')){q.meaning='raide, abrupt ; soudain';q.fOptions=['raide, abrupt','plat, horizontal','étroit, resserré','lisse, régulier'];}else if(q.example&&q.example.includes('急な用事')){q.meaning='urgent, pressant';q.fOptions=['urgent, pressant','facultatif, facultative','habituel, ordinaire','lointain, éloigné'];}else{q.meaning='urgent, soudain, brusque';q.fOptions=['urgent, soudain, brusque','progressif, graduel','calme, tranquille','habituel, ordinaire'];}delete optionOrders[i+'_f'];});\n"+
+   "findAll('意味がある').forEach(({q,i})=>{const old=q.meaning;q.meaning='avoir du sens, avoir une signification';q.fOptions=['avoir du sens, avoir une signification','être inutile','être sans importance','être ordinaire'];if(picks[i]&&picks[i].f===old)picks[i].f=q.meaning;delete optionOrders[i+'_f'];});\n"+
+   "saveState();render();\n"+
+   "})()");
   const fixDisplayedContent=()=>{
    const walker=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
    let node;
