@@ -355,6 +355,29 @@ appFrame.addEventListener('load',()=>{
    "findAll('意味がある').forEach(({q,i})=>{const old=q.meaning;q.meaning='avoir du sens, avoir une signification';q.fOptions=['avoir du sens, avoir une signification','être inutile','être sans importance','être ordinaire'];if(picks[i]&&picks[i].f===old)picks[i].f=q.meaning;delete optionOrders[i+'_f'];});\n"+
    "saveState();render();\n"+
    "})()");
+  w.eval("(function(){\n"+
+   "const replacements={\n"+
+   "0:['dormir suffisamment','ne pas dormir assez','dormir trop longtemps','faire une sieste'],\n"+
+   "4:['comédie','drame','documentaire','tragédie'],\n"+
+   "5:['indisposition','bonne santé','fatigue passagère','blessure'],\n"+
+   "7:['se rendre à l’hôpital','être hospitalisé','consulter un médecin','quitter l’hôpital'],\n"+
+   "16:['peu importe','cela me préoccupe beaucoup','c’est indispensable','cela m’intéresse particulièrement'],\n"+
+   "26:['chance, destin, fortune','malchance, infortune','habitude, coutume','occasion, opportunité'],\n"+
+   "28:['magasin, boutique (suffixe)','maison, habitation','toit, couverture','chambre, pièce'],\n"+
+   "29:['urgent, soudain, brusque','progressif, graduel','calme, tranquille','habituel, ordinaire'],\n"+
+   "37:['akébie (plante et fruit)','raisin','figue','kiwi'],\n"+
+   "39:['policier, agent de police','pompier','médecin','enseignant'],\n"+
+   "41:['solution, méthode de résolution','cause du problème','conséquence du problème','description du problème'],\n"+
+   "44:['usure, détérioration par frottement','réparation','assemblage','polissage'],\n"+
+   "50:['nature innée, don naturel','habitude acquise','expérience professionnelle','connaissance scolaire'],\n"+
+   "52:['certainement, à coup sûr','peut-être','rarement','parfois'],\n"+
+   "56:['pupille, prunelle, yeux','paupière','sourcil','cils'],\n"+
+   "61:['excusez-moi, pardon','merci beaucoup','bienvenue','félicitations'],\n"+
+   "66:['lâche, poltron, peureux','courageux','téméraire','confiant']\n"+
+   "};\n"+
+   "Object.keys(replacements).forEach(k=>{const i=Number(k),q=data[i];if(!q)return;const opts=replacements[k];if(opts[0]===q.meaning||opts[0]===q.fOptions?.[0])q.fOptions=opts;});\n"+
+   "saveState();render();\n"+
+   "})()");
   const fixDisplayedContent=()=>{
    const walker=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
    let node;
