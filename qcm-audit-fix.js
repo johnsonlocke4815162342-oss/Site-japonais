@@ -200,6 +200,46 @@
      if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
     });
 
+
+    // Lot 4A : propositions contextuelles supplémentaires.
+    const contextualOptions4={
+     235:["région, zone, quartier","pays, État souverain","continent","frontière"],
+     237:["rester, subsister","disparaître","être détruit","être remplacé"],
+     239:["ébullition","congélation","évaporation lente","condensation"],
+     240:["cuisson mijotée","cuisson au gril","friture","cuisson à la vapeur"],
+     242:["laver","sécher","repasser","plier"],
+     243:["quatre saisons","douze mois","jours de la semaine","phases de la lune"],
+     244:["demander, commander, confier","refuser catégoriquement","promettre spontanément","répondre à une question"],
+     247:["gaspillage","économie","investissement","épargne"],
+     250:["courbé, en forme d’arc","droit, rectiligne","vertical","parallèle"],
+     251:["mâle","femelle","petit","adulte"],
+     252:["faire tomber","ramasser","soulever","rattraper"],
+     253:["neige","pluie","grêle","brouillard"],
+     255:["courage","peur","hésitation","prudence"],
+     256:["courage","faiblesse","jalousie","impatience"],
+     257:["peu, faible quantité","beaucoup, grande quantité","ensemble, totalité","excès"],
+     261:["vêtements","chaussures uniquement","accessoires","uniforme scolaire uniquement"],
+     262:["dieu, divinité","humain","esprit malveillant","ancêtre humain"],
+     263:["instrument de musique","appareil ménager","outil de jardinage","instrument de mesure"],
+     264:["chanson populaire, chant","discours politique","poème épique","musique instrumentale"],
+     269:["brusquement, sans prévenir","progressivement","à l’avance","régulièrement"],
+     270:["naturellement, évidemment","exceptionnellement","peut-être","à contrecœur"],
+     272:["liquide","solide","gaz","poudre"],
+     273:["fuselage","aile","train d’atterrissage","cabine passagers"],
+     274:["anticorps","globule rouge","plaquette sanguine","hormone"],
+     275:["uniforme","vêtement de cérémonie","vêtement de sport","vêtement de nuit"],
+     276:["extérieur, dehors","intérieur","centre","sous-sol"],
+     281:["enviable, qui fait envie","décevant","inquiétant","indifférent"],
+     285:["amélioration","détérioration","suppression","remplacement"]
+    };
+    Object.entries(contextualOptions4).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];
+     if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
+
     // Corrections lexicales ciblées validées pendant l'audit.
     const setFrench=(word,meaning,options)=>{
      data.filter(q=>q.word===word).forEach(q=>{
