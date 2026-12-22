@@ -373,6 +373,30 @@
      if(picks[i]&&picks[i].f!==q.meaning)delete picks[i].f;
     });
 
+
+    // Lot 8 : distracteurs contextualisés (entrées 419–466).
+    const contextualOptions8={
+     419:["réalité","fiction","illusion","hypothèse"],
+     427:["parent biologique","parent adoptif","tuteur légal","frère ou sœur"],
+     430:["idéal","réalité","défaut","compromis"],
+     431:["vérité profonde, universelle","mensonge","opinion personnelle","apparence trompeuse"],
+     432:["physique (science)","chimie","biologie","géologie"],
+     434:["cuisine, plat","musique","peinture","danse"],
+     454:["mariage précoce","mariage tardif","mariage arrangé","divorce"],
+     457:["ici, cette région","à l’étranger","dans le passé","ailleurs"],
+     458:["métro","tramway","train à grande vitesse","bus"],
+     459:["horizon","profondeur","sommet","littoral"],
+     460:["cimetière","hôpital","temple","mairie"],
+     464:["déplacement, transfert","immobilité","retour à l’origine","attente"],
+     465:["déplacement, transfert","immobilité","stationnement","retard"],
+     466:["annexe, rattaché, inclus","indépendant, séparé","supprimé","facultatif"]
+    };
+    Object.entries(contextualOptions8).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];if(picks[i]&&picks[i].f!==q.meaning)delete picks[i].f;
+    });
+
     // Corrections lexicales ciblées validées pendant l'audit.
     const setFrench=(word,meaning,options)=>{
      data.filter(q=>q.word===word).forEach(q=>{
