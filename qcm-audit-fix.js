@@ -338,6 +338,41 @@
     if(data[386]){data[386].word="交わす";data[386].reading="かわす";data[386].meaning="échanger (des mots, des regards, des promesses)";data[386].fOptions=[data[386].meaning,"esquiver","ignorer","interrompre"];data[386].example="駅で友人と挨拶を交わした。";data[386].exampleRomaji="Eki de yūjin to aisatsu o kawashita.";data[386].exampleFr="J’ai échangé des salutations avec un ami à la gare.";delete optionOrders["386_f"];if(picks[386])delete picks[386].f;}
     if(data[411]){data[411].example="犬が公園から逃げ出した。";data[411].exampleRomaji="Inu ga kōen kara nigedashita.";data[411].exampleFr="Le chien s’est échappé du parc.";}
 
+
+    // Lot 7 : retrait des derniers distracteurs génériques des entrées ciblées.
+    const contextualOptions7={
+     53:["oiseau","feuille","poisson","insecte"],
+     55:["hallebarde, lance","épée","bouclier","arc"],
+     57:["faible nombre d’enfants, baisse de la natalité","hausse du nombre de naissances","vieillissement de la population","migration vers les villes"],
+     64:["gentillesse","cruauté","colère","jalousie"],
+     73:["fourmi","abeille","guêpe","papillon"],
+     195:["respect, estime","mépris","ignorance","indifférence"],
+     378:["participation","absence","refus","annulation"],
+     397:["lever la main, se porter volontaire","baisser la main","s’asseoir","prendre des notes"],
+     398:["à la base, avant tout, en premier lieu","finalement, en conclusion","par hasard","progressivement"],
+     417:["dans ce cas-là","en revanche","à l’avance","pour cette raison"],
+     418:["exécution, mise en pratique","planification","annulation","observation"],
+     420:["mise en œuvre, application","préparation","suspension","évaluation"],
+     421:["porter ses fruits, aboutir","échouer","être interrompu","être reporté"],
+     422:["irréaliste, détaché de la réalité","réaliste","pratique","concret"],
+     426:["innocence, absence de culpabilité","culpabilité","preuve","soupçon"],
+     429:["principe pratique, logique concrète","théorie abstraite","intuition","opinion personnelle"],
+     437:["faire l’aumône, donner de l’argent","emprunter de l’argent","rembourser une dette","gagner de l’argent"],
+     438:["les grands gaillards manquent parfois de finesse d’esprit","les personnes modestes sont toujours riches","l’argent résout tous les problèmes","la force physique garantit le succès"],
+     439:["bienfait du ciel, manne céleste","catastrophe naturelle","travail humain","cadeau commercial"],
+     442:["pendaison (peine capitale)","emprisonnement","amende","exil"],
+     443:["étrangler à mort","sauver quelqu’un","serrer un objet","retenir son souffle"],
+     446:["familier, bien connu","inconnu","exceptionnellement rare","nouveau et inédit"],
+     448:["symptôme","traitement","diagnostic","prévention"],
+     450:["hallucination","amnésie","insomnie","fièvre"]
+    };
+    Object.entries(contextualOptions7).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     if(picks[i]&&picks[i].f!==q.meaning)delete picks[i].f;
+    });
+
     // Corrections lexicales ciblées validées pendant l'audit.
     const setFrench=(word,meaning,options)=>{
      data.filter(q=>q.word===word).forEach(q=>{
