@@ -378,6 +378,10 @@ appFrame.addEventListener('load',()=>{
    "Object.keys(replacements).forEach(k=>{const i=Number(k),q=data[i];if(!q)return;const opts=replacements[k];if([0,4,5,7,16,26,28,29,37,39,41,44,50,52,56,61,66].includes(i))q.fOptions=opts;});\n"+
    "saveState();render();\n"+
    "})()");
+  w.eval("(function(){\n"+
+   "data.forEach((q,i)=>{if(q.word==='文章'){q.meaning='phrase, texte';q.fOptions=['phrase, texte','paragraphe, section','conversation, dialogue','lettre, courrier'];delete optionOrders[i+'_f'];if(picks[i]&&picks[i].f==='phrase, texte,')picks[i].f=q.meaning;}});\n"+
+   "saveState();render();\n"+
+   "})()");
   const fixDisplayedContent=()=>{
    const walker=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
    let node;
