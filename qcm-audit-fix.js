@@ -571,6 +571,132 @@
     if(data[601]&&data[601].reading==="さくる"){data[601].word="サクる";data[601].meaning="bâcler, faire à la légère (argot)";data[601].fOptions[0]=data[601].meaning;}
     if(data[647]&&data[647].reading==="あめとら"){data[647].word="アメトラ";data[647].meaning="style traditionnel américain (Ametora)";data[647].fOptions[0]=data[647].meaning;}
 
+
+    // Lot 12 : choix français contextualisés et incohérences mot/lecture/exemple (indices 645-730).
+    const contextualOptions12={
+     645:["résultat, conséquence","cause, origine","objectif, intention","méthode, procédure"],
+     646:["résolution, règlement","problème, difficulté","discussion, débat","prévention, précaution"],
+     648:["être attrapé, être arrêté / s'accrocher","attraper quelqu'un, arrêter","laisser partir, libérer","éviter, esquiver"],
+     649:["déclaration, prononcé (jugement ou diagnostic)","demande, requête","excuse, justification","promesse, engagement"],
+     650:["regret","soulagement","fierté","satisfaction"],
+     651:["vif, éclatant, brillant","terne, pâle","sombre, obscur","flou, indistinct"],
+     652:["refuser, décliner","accepter, consentir","proposer, inviter","hésiter, réfléchir"],
+     653:["partenaire, interlocuteur, adversaire","spectateur, observateur","professeur, enseignant","collègue, employé"],
+     654:["touriste","guide touristique","habitant local","employé d'hôtel"],
+     656:["quelques jours","plusieurs semaines","toute la journée","un instant"],
+     657:["amoureux, partenaire amoureux","ami d'enfance","collègue de travail","membre de la famille"],
+     658:["beaucoup de monde, foule","petit groupe","personne seule","couple"],
+     660:["atmosphère, air","océan, mer","sol, terrain","espace, univers"],
+     661:["continent","île","péninsule","archipel"],
+     662:["grande quantité","petite quantité","quantité exacte","absence de stock"],
+     663:["très, terrible, difficile","facile, simple","calme, tranquille","inutile, superflu"],
+     664:["mont Fuji","montagne en général","lac","volcan en activité"],
+     667:["école primaire","collège","lycée","université"],
+     668:["étudier l'histoire","enseigner les sciences","apprendre une langue","faire des recherches médicales"],
+     670:["employé de magasin, vendeur","client","directeur d'entreprise","livreur"],
+     671:["roman","poème","article de journal","manuel scolaire"],
+     672:["important, précieux","inutile, sans valeur","ordinaire, banal","dangereux, risqué"],
+     673:["ramasser, recueillir","jeter, abandonner","cacher, dissimuler","emprunter, louer"],
+     674:["promenade, balade","voyage d'affaires","déménagement","course à pied"],
+     675:["attendre","se dépêcher","partir immédiatement","accompagner"],
+     676:["attirer, séduire","repousser, éloigner","ignorer, négliger","effrayer"],
+     677:["nettoyage, ménage","cuisine","lessive","réparation"],
+     678:["lettre","journal","livre","carte géographique"],
+     679:["salle de classe","bibliothèque","bureau du professeur","gymnase"],
+     680:["cours, leçon","examen","vacances scolaires","réunion de parents"],
+     681:["chérir, prendre soin de, respecter","négliger, abandonner","critiquer sévèrement","oublier rapidement"],
+     682:["déménagement","voyage","rénovation","achat immobilier"],
+     684:["bon à rien, inutile","indispensable","compétent, efficace","expérimenté"],
+     687:["période, saison, moment","accident","lieu, endroit","personne concernée"],
+     688:["homicide volontaire, meurtre","accident de la route","vol, cambriolage","disparition"],
+     689:["ambulance","camion de pompiers","voiture de police","taxi"],
+     691:["j'ai tout mangé / j'ai fini mon assiette","j'ai été surpris","j'ai goûté un plat","j'ai ressenti quelque chose"],
+     693:["attraper, arrêter, saisir","relâcher, libérer","rater, manquer","s'échapper"],
+     694:["bonne fortune, chance","malchance","effort personnel","obligation"],
+     695:["nécessaire, indispensable","facultatif","inutile","interdit"],
+     697:["grande bataille de monstres","course de monstres","film documentaire","histoire d'amour"],
+     698:["aider, prêter main-forte","refuser d'aider","demander de l'argent","donner un ordre"],
+     700:["sens, signification","prononciation","orthographe","origine géographique"],
+     702:["relâcher, libérer, lâcher","attraper, saisir","attacher, retenir","cacher, enfermer"],
+     703:["rebrousser chemin, revenir sur ses pas","continuer tout droit","prendre un raccourci","s'arrêter pour se reposer"],
+     704:["trimestre, semestre scolaire","année civile","vacances d'été","jour férié"],
+     705:["lancer, jeter / baisser les bras","attraper, recevoir","porter, transporter","ramasser, recueillir"],
+     707:["urgent, soudain, escarpé","lent, progressif, doux","ordinaire, habituel","stable, régulier"],
+     709:["maladroit, peu habile, embarrassant","excellent, remarquable","rapide, efficace","précis, soigneux"],
+     710:["heurter, entrer en collision","éviter un obstacle","dépasser quelqu'un","se réconcilier"],
+     711:["sens de la vue, perception visuelle","sens de l'ouïe","sens du toucher","sens de l'odorat"],
+     712:["art","science","artisanat industriel","sport"],
+     713:["crime, délit","protection","prévention","jugement"],
+     716:["attendre","construire","se tenir debout","partir"],
+     717:["être construit, s'élever","démolir","être détruit","être déplacé"],
+     718:["fort, puissant, résistant","faible, fragile","léger, doux","instable"],
+     719:["après-midi","matin","soirée","minuit"],
+     720:["usine","magasin","bureau","entrepôt"],
+     721:["pupille (de l'œil)","paupière","iris uniquement","cornée"],
+     722:["est apparu, s'est montré","a disparu","a été caché","a été oublié"],
+     723:["anguille","saumon","thon","carpe"],
+     724:["pression, extraction, teinture shibori","cuisson à la vapeur","fermentation","congélation"],
+     725:["farce, mascarade","aventure","vérité","promesse"],
+     727:["congé payé","congé maladie","jour férié","heure supplémentaire"],
+     728:["courtiser, séduire, insister longuement","saluer poliment","se disputer","se réconcilier"],
+     730:["sous-titre (d'une œuvre)","titre principal","résumé","préface"]
+    };
+    Object.entries(contextualOptions12).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     if(picks[i])delete picks[i].f;
+    });
+    // Corrections certaines déduites conjointement de la lecture, du sens et de l'exemple.
+    const entryFixes12={
+     596:{word:"網羅",reading:"もうら",meaning:"couvrir ou recenser exhaustivement"},
+     597:{word:"征服する",reading:"せいふくする",meaning:"conquérir, soumettre"},
+     655:{word:"平日",reading:"へいじつ",meaning:"jour de semaine (ouvré)"},
+     659:{word:"大晦日",reading:"おおみそか",meaning:"réveillon du Nouvel An (31 décembre)"},
+     665:{word:"山の麓",reading:"やまのふもと",meaning:"au pied de la montagne"},
+     669:{word:"流水",reading:"りゅうすい",meaning:"eau courante"},
+     683:{word:"家族",reading:"かぞく",meaning:"famille"},
+     685:{word:"法医学者",reading:"ほういがくしゃ",meaning:"médecin légiste"},
+     686:{word:"研究者",reading:"けんきゅうしゃ",meaning:"chercheur"},
+     690:{word:"愚か",reading:"おろか",meaning:"insensé, sot, stupide"},
+     696:{word:"我慢",reading:"がまん",meaning:"patience, retenue, supporter"},
+     701:{word:"尻目",reading:"しりめ",meaning:"du coin de l'œil, avec dédain"},
+     708:{word:"押す",reading:"おす",meaning:"pousser, appuyer"},
+     714:{word:"兼務",reading:"けんむ",meaning:"cumuler des fonctions"},
+     715:{word:"小さい町",reading:"ちいさいまち",meaning:"petite ville, petit bourg"},
+     719:{word:"午後",reading:"ごご",meaning:"après-midi"},
+     726:{word:"冒険",reading:"ぼうけん",meaning:"aventure"},
+     730:{word:"副題",reading:"ふくだい",meaning:"sous-titre (d'une œuvre)"}
+    };
+    Object.entries(entryFixes12).forEach(([rawIndex,fix])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+     if(Array.isArray(q.fOptions))q.fOptions[0]=fix.meaning;
+     delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     if(picks[i]){delete picks[i].r;delete picks[i].f;}
+    });
+    if(data[596])data[596].example="この報告書は、関連資料を幅広く網羅している。";
+    if(data[596])data[596].exampleRomaji="Kono hōkokusho wa, kanren shiryō o habahiroku mōra shite iru.";
+    if(data[596])data[596].exampleFr="Ce rapport couvre un large éventail de documents pertinents.";
+    if(data[597])data[597].example="彼は長い戦いの末、その国を征服した。";
+    if(data[597])data[597].exampleRomaji="Kare wa nagai tatakai no sue, sono kuni o seifuku shita.";
+    if(data[597])data[597].exampleFr="Après une longue bataille, il a conquis ce pays.";
+    if(data[655]){data[655].example="平日は仕事で忙しいので、週末に買い物に行く。";data[655].exampleRomaji="Heijitsu wa shigoto de isogashii node, shūmatsu ni kaimono ni iku.";data[655].exampleFr="En semaine, je suis occupé par le travail, alors je fais les courses le week-end.";}
+    if(data[659]){data[659].example="大晦日は家族と一緒にそばを食べる。";data[659].exampleRomaji="Ōmisoka wa kazoku to issho ni soba o taberu.";data[659].exampleFr="Le soir du 31 décembre, je mange des soba avec ma famille.";}
+    if(data[665]){data[665].example="山の麓に小さな温泉宿がある。";data[665].exampleRomaji="Yama no fumoto ni chiisana onsen-yado ga aru.";data[665].exampleFr="Il y a une petite auberge thermale au pied de la montagne.";}
+    if(data[669]){data[669].example="冷たい流水で野菜をさっと洗った。";data[669].exampleRomaji="Tsumetai ryūsui de yasai o satto aratta.";data[669].exampleFr="J'ai rapidement lavé les légumes à l'eau courante froide.";}
+    if(data[683]){data[683].example="休日は家族と過ごすことが多い。";data[683].exampleRomaji="Kyūjitsu wa kazoku to sugosu koto ga ōi.";data[683].exampleFr="Je passe souvent mes jours de repos avec ma famille.";}
+    if(data[685]){data[685].example="法医学者が事件の原因を詳しく調べた。";data[685].exampleRomaji="Hōigakusha ga jiken no gen'in o kuwashiku shirabeta.";data[685].exampleFr="Le médecin légiste a examiné en détail les causes de l'affaire.";}
+    if(data[686]){data[686].example="多くの研究者が新しい方法を探っている。";data[686].exampleRomaji="Ōku no kenkyūsha ga atarashii hōhō o sagutte iru.";data[686].exampleFr="De nombreux chercheurs explorent de nouvelles méthodes.";}
+    if(data[690]){data[690].example="今思えば、とても愚かな判断だった。";data[690].exampleRomaji="Ima omoeba, totemo oroka na handan datta.";data[690].exampleFr="Avec le recul, c'était une décision vraiment stupide.";}
+    if(data[696]){data[696].example="もう少しだけ我慢すれば終わります。";data[696].exampleRomaji="Mō sukoshi dake gaman sureba owarimasu.";data[696].exampleFr="Si vous patientez encore un peu, ce sera terminé.";}
+    if(data[701]){data[701].example="彼は彼女を尻目にかけて通り過ぎた。";data[701].exampleRomaji="Kare wa kanojo o shirime ni kakete tōrisugita.";data[701].exampleFr="Il est passé devant elle sans lui accorder d'attention.";}
+    if(data[708]){data[708].example="ドアを押して中に入ってください。";data[708].exampleRomaji="Doa o oshite naka ni haitte kudasai.";data[708].exampleFr="Poussez la porte pour entrer.";}
+    if(data[714]){data[714].example="彼は営業と広報を兼務している。";data[714].exampleRomaji="Kare wa eigyō to kōhō o kenmu shite iru.";data[714].exampleFr="Il cumule les fonctions commerciales et de relations publiques.";}
+    if(data[715]){data[715].example="山あいの小さい町に静かな駅がある。";data[715].exampleRomaji="Yamaai no chiisai machi ni shizuka na eki ga aru.";data[715].exampleFr="Il y a une gare calme dans une petite ville de montagne.";}
+    if(data[726]){data[726].example="未知の世界へ飛び出すような冒険に憧れる。";data[726].exampleRomaji="Michi no sekai e tobidasu yō na bōken ni akogareru.";data[726].exampleFr="Je rêve d'une aventure qui me ferait partir vers un monde inconnu.";}
+    if(data[730]){data[730].example="その映画には長い副題がついている。";data[730].exampleRomaji="Sono eiga ni wa nagai fukudai ga tsuite iru.";data[730].exampleFr="Ce film possède un long sous-titre.";}
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem),oldMeaning=meaningItem.meaning,pick=picks[meaningIndex];
