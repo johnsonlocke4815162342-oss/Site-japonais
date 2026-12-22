@@ -9,7 +9,7 @@
   patch.textContent=`
    (function(){
     if(window.__siteJapaneseAuditFixV3)return;
-    window.__siteJapaneseAuditFixV2=true;
+    window.__siteJapaneseAuditFixV3=true;
 
     data.forEach((q,i)=>{
      if(!Array.isArray(q.fOptions)||!q.fOptions.length)return;
@@ -22,6 +22,55 @@
      if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===q.meaning)results[i]=true;
     });
 
+
+
+    // Lot 1 : remplacement contextuel des distracteurs génériques (indices du QCM source).
+    const contextualOptions={
+     0:["dormir suffisamment","dormir trop peu","faire une sieste","rester éveillé"],
+     2:["film comique","film dramatique","documentaire","film d’aventure"],
+     3:["comique, burlesque","tragique, dramatique","sérieux, solennel","réaliste, fidèle"],
+     4:["comédie","tragédie","drame","satire"],
+     5:["mauvais état de santé, indisposition","bonne santé","fatigue passagère","blessure physique"],
+     7:["se rendre à l’hôpital","quitter l’hôpital","consulter un médecin","être hospitalisé"],
+     12:["feuilles mortes qui tombent","feuilles qui bourgeonnent","branches cassées","fleurs fanées"],
+     13:["prendre une photo, filmer","dessiner un paysage","regarder une photo","imprimer un document"],
+     14:["guérir, être réparé","tomber malade","s’aggraver","se blesser"],
+     16:["peu importe, je m’en fiche pas mal","cela m’intéresse beaucoup","je suis absolument contre","je n’en ai aucune idée"],
+     19:["méchant, malveillant, mesquin","gentil et attentionné","honnête et franc","timide et réservé"],
+     23:["affection, amour","colère, irritation","jalousie, envie","mépris, dédain"],
+     24:["aimer profondément","détester profondément","éviter quelqu’un","respecter une règle"],
+     25:["aimer (forme littéraire)","haïr, détester","craindre, redouter","oublier, négliger"],
+     26:["chance, destin, fortune","effort, persévérance","habitude, coutume","talent, compétence"],
+     28:["magasin","école","hôpital","gare"],
+     29:["urgent, soudain, brusque","lent, progressif","calme, paisible","habituel, régulier"],
+     30:["sûrement, certainement","peut-être, éventuellement","rarement, parfois","immédiatement, sur-le-champ"],
+     32:["indemne, sain et sauf","blessé, atteint","absent, introuvable","en retard, tardif"],
+     33:["hier","demain","avant-hier","après-demain"],
+     34:["bilan médical","ordonnance médicale","traitement médical","hospitalisation"],
+     36:["assumer, prendre en charge","abandonner, renoncer","éviter, esquiver","confier à quelqu’un"],
+     37:["akébie (plante grimpante et fruit)","érable japonais","bambou nain","fougère sauvage"],
+     38:["autre, différent, distinct","identique, semblable","commun, partagé","principal, essentiel"],
+     39:["policier, agent de police","pompier","facteur","conducteur de train"],
+     40:["commissariat","tribunal","mairie","prison"],
+     41:["solution, méthode de résolution","cause du problème","conséquence du problème","question sans réponse"],
+     42:["immédiatement, sans attendre","progressivement, peu à peu","à l’avance, auparavant","finalement, en dernier lieu"],
+     44:["usure","réparation","fabrication","nettoyage"],
+     45:["douleur","guérison","démangeaison","fatigue"],
+     47:["horizon","profondeur","orbite","surface"],
+     49:["possession, détention","emprunt, prêt","vente, échange","perte, abandon"],
+     50:["nature innée, don naturel, tempérament","compétence acquise par l’étude","habitude prise avec le temps","objectif fixé à l’avance"],
+     51:["lame, tranchant","manche, poignée","fourreau, étui","garde, protection"],
+     52:["certainement, à coup sûr","rarement, de temps en temps","peut-être, sans certitude","accidentellement, par hasard"]
+    };
+    Object.entries(contextualOptions).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];
+     if(!q)return;
+     q.fOptions=options.slice();
+     q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];
+     if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
 
     // Corrections lexicales ciblées validées pendant l'audit.
     const setFrench=(word,meaning,options)=>{
