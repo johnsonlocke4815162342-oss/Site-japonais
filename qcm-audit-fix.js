@@ -1,4 +1,4 @@
-/* Isole les expressions familières du QCM standard sans perdre la progression. */
+/* Correctifs des réponses françaises, exemples et compteurs QCM. */
 (function(){
  const frame=document.querySelector('iframe[title="Cours et exercices de japonais"]');
  if(!frame)return;
@@ -8,8 +8,54 @@
   const patch=doc.createElement('script');
   patch.textContent=`
    (function(){
-    if(window.__siteJapaneseSlangFixV1)return;
-    window.__siteJapaneseSlangFixV1=true;
+    if(window.__siteJapaneseAuditFixV2)return;
+    window.__siteJapaneseAuditFixV2=true;
+
+    data.forEach((q,i)=>{
+     if(!Array.isArray(q.fOptions)||!q.fOptions.length)return;
+     const previous=q.fOptions[0];
+     const exact=q.fOptions.indexOf(q.meaning);
+     if(exact>0){[q.fOptions[0],q.fOptions[exact]]=[q.fOptions[exact],q.fOptions[0]];}
+     else if(exact<0){q.fOptions[0]=q.meaning;}
+     const pick=picks[i];
+     if(pick&&pick.f===previous)pick.f=q.meaning;
+     if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===q.meaning)results[i]=true;
+    });
+
+    const comedy=data.find(q=>q.word==="喜劇映画");
+    if(comedy){
+     const comedyIndex=data.indexOf(comedy),pick=picks[comedyIndex];
+     comedy.meaning="film comique";
+     comedy.fOptions[0]="film comique";
+     comedy.exampleFr="Ce week-end, j'ai prévu d'aller voir un film comique au cinéma avec ma famille.";
+     if(pick&&(pick.f==="comédie"||pick.f==="film comique, comédie"))pick.f="film comique";
+     if(results[comedyIndex]===false){
+      if(pick&&pick.r===comedy.reading&&pick.f==="film comique")results[comedyIndex]=true;
+      else{
+       delete results[comedyIndex];
+       if(pick){
+        if(pick.r!==comedy.reading)delete pick.r;
+        if(pick.f!==comedy.meaning)delete pick.f;
+       }
+      }
+     }
+    }
+
+    const hospital=data.find(q=>q.word==="病院を訪れる");
+    if(hospital){hospital.meaning="se rendre à l’hôpital";hospital.fOptions[0]=hospital.meaning;hospital.example="医者に診てもらうために、朝早く病院を訪れた。";hospital.exampleRomaji="Isha ni mite morau tame ni, asa hayaku byōin o otozureta.";hospital.exampleFr="Je me suis rendu à l'hôpital tôt le matin pour consulter un médecin.";}
+    const juniors=data.filter(q=>q.word==="後輩");
+    if(juniors[0]){juniors[0].example="先輩として、後輩に仕事の進め方を教えた。";juniors[0].exampleRomaji="Senpai to shite, kōhai ni shigoto no susumekata o oshieta.";juniors[0].exampleFr="En tant que senior, j'ai expliqué à mon junior comment organiser son travail.";}
+    if(juniors[1]){juniors[1].example="後輩が困っていたので、手伝ってあげた。";juniors[1].exampleRomaji="Kōhai ga komatte ita node, tetsudatte ageta.";juniors[1].exampleFr="Mon cadet était en difficulté, alors je l'ai aidé.";}
+    const respect=data.find(q=>q.word==="尊敬");
+    if(respect){respect.example="私は日本語の先生を心から尊敬しています。";respect.exampleRomaji="Watashi wa Nihongo no sensei o kokoro kara sonkei shite imasu.";respect.exampleFr="J'ai un profond respect pour mon professeur de japonais.";}
+    const verify=data.find(q=>q.word==="確かめる");
+    if(verify){verify.example="出かける前に、窓を閉めたかどうか確かめた。";verify.exampleRomaji="Dekakeru mae ni, mado o shimeta ka dō ka tashikameta.";verify.exampleFr="Avant de sortir, j'ai vérifié si j'avais bien fermé la fenêtre.";}
+
+    const hand=CLASS_DATA.find(q=>q.word==="手に入れる");
+    if(hand){hand.example="ずっと探していた本を、ようやく手に入れました。";hand.exampleRomaji="Zutto sagashite ita hon o, yōyaku te ni iremashita.";hand.exampleFr="J’ai enfin réussi à me procurer le livre que je cherchais depuis longtemps.";}
+    const dispute=CLASS_DATA.find(q=>q.word==="争い");
+    if(dispute){dispute.example="争いは、話し合いで解決したい。";dispute.exampleRomaji="Arasoi wa, hanashiai de kaiketsu shitai.";dispute.exampleFr="Je voudrais résoudre les conflits par le dialogue.";}
+
     const slangWords=["それな","ガチ","ガチ勢","ガチで"];
     const oldLength=CLASS_DATA.length,oldIndex=classIndex;
     const map={};let next=0;
@@ -27,13 +73,32 @@
      localStorage.setItem(marker,"1");
     }
     for(const q of CLASS_DATA)if(q.word==="それな")q.word="其れな";
-    const kept=CLASS_DATA.filter(q=>!slangWords.includes(q.word)&&q.word!=="其れな");
-    CLASS_DATA.splice(0,CLASS_DATA.length,...kept);
-    const tab=$("tabClass");
-    if(tab)tab.textContent="クラス学校 ("+CLASS_DATA.length+")";
-    document.querySelectorAll("p").forEach(p=>p.textContent=p.textContent.replace("クラス学校 (635)","クラス学校 ("+CLASS_DATA.length+")"));
+    CLASS_DATA.splice(0,CLASS_DATA.length,...CLASS_DATA.filter(q=>!slangWords.includes(q.word)&&q.word!=="其れな"));
+
+    const baseStats=updateGlobalStats;
+    updateGlobalStats=function(){
+     baseStats();
+     const keys=Object.keys(classResults);
+     const right=keys.filter(k=>classResults[k]).length;
+     const wrong=keys.length-right;
+     $("done").textContent=Number($("done").textContent)+keys.length;
+     $("right").textContent=Number($("right").textContent)+right;
+     $("wrong").textContent=Number($("wrong").textContent)+wrong;
+     $("bar").style.width=(Number($("done").textContent)/Math.max(1,Number($("total").textContent))*100).toFixed(1)+"%";
+    };
+    updateStats=updateGlobalStats;
+    const baseRenderClass=renderClass;
+    renderClass=function(){baseRenderClass();updateGlobalStats();};
+
+    const classTab=$("tabClass");
+    if(classTab)classTab.textContent="クラス学校 ("+CLASS_DATA.length+")";
+    document.querySelectorAll("p").forEach(p=>p.textContent=p.textContent.replace("クラス学校 (635)","クラス学校 ("+CLASS_DATA.length+")").replace("QCM Kanji & Particules (1452)","QCM Kanji & Particules ("+data.length+")"));
+    const quizTab=$("tabQuiz");
+    if(quizTab)quizTab.textContent=quizTab.textContent.replace("1452",String(data.length));
+    if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
+    render();
    })();
   `;
   doc.body.appendChild(patch);
