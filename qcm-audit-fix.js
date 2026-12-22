@@ -9,7 +9,7 @@
   patch.textContent=`
    (function(){
     if(window.__siteJapaneseAuditFixV3)return;
-    window.__siteJapaneseAuditFixV2=true;
+    window.__siteJapaneseAuditFixV3=true;
 
     data.forEach((q,i)=>{
      if(!Array.isArray(q.fOptions)||!q.fOptions.length)return;
@@ -22,6 +22,128 @@
      if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===q.meaning)results[i]=true;
     });
 
+
+
+    // Lot 1 : remplacement contextuel des distracteurs génériques (indices du QCM source).
+    const contextualOptions={
+     0:["dormir suffisamment","dormir trop peu","faire une sieste","rester éveillé"],
+     2:["film comique","film dramatique","documentaire","film d’aventure"],
+     3:["comique, burlesque","tragique, dramatique","sérieux, solennel","réaliste, fidèle"],
+     4:["comédie","tragédie","drame","satire"],
+     5:["mauvais état de santé, indisposition","bonne santé","fatigue passagère","blessure physique"],
+     7:["se rendre à l’hôpital","quitter l’hôpital","consulter un médecin","être hospitalisé"],
+     12:["feuilles mortes qui tombent","feuilles qui bourgeonnent","branches cassées","fleurs fanées"],
+     13:["prendre une photo, filmer","dessiner un paysage","regarder une photo","imprimer un document"],
+     14:["guérir, être réparé","tomber malade","s’aggraver","se blesser"],
+     16:["peu importe, je m’en fiche pas mal","cela m’intéresse beaucoup","je suis absolument contre","je n’en ai aucune idée"],
+     19:["méchant, malveillant, mesquin","gentil et attentionné","honnête et franc","timide et réservé"],
+     23:["affection, amour","colère, irritation","jalousie, envie","mépris, dédain"],
+     24:["aimer profondément","détester profondément","éviter quelqu’un","respecter une règle"],
+     25:["aimer (forme littéraire)","haïr, détester","craindre, redouter","oublier, négliger"],
+     26:["chance, destin, fortune","effort, persévérance","habitude, coutume","talent, compétence"],
+     28:["magasin","école","hôpital","gare"],
+     29:["urgent, soudain, brusque","lent, progressif","calme, paisible","habituel, régulier"],
+     30:["sûrement, certainement","peut-être, éventuellement","rarement, parfois","immédiatement, sur-le-champ"],
+     32:["indemne, sain et sauf","blessé, atteint","absent, introuvable","en retard, tardif"],
+     33:["hier","demain","avant-hier","après-demain"],
+     34:["bilan médical","ordonnance médicale","traitement médical","hospitalisation"],
+     36:["assumer, prendre en charge","abandonner, renoncer","éviter, esquiver","confier à quelqu’un"],
+     37:["akébie (plante grimpante et fruit)","érable japonais","bambou nain","fougère sauvage"],
+     38:["autre, différent, distinct","identique, semblable","commun, partagé","principal, essentiel"],
+     39:["policier, agent de police","pompier","facteur","conducteur de train"],
+     40:["commissariat","tribunal","mairie","prison"],
+     41:["solution, méthode de résolution","cause du problème","conséquence du problème","question sans réponse"],
+     42:["immédiatement, sans attendre","progressivement, peu à peu","à l’avance, auparavant","finalement, en dernier lieu"],
+     44:["usure","réparation","fabrication","nettoyage"],
+     45:["douleur","guérison","démangeaison","fatigue"],
+     47:["horizon","profondeur","orbite","surface"],
+     49:["possession, détention","emprunt, prêt","vente, échange","perte, abandon"],
+     50:["nature innée, don naturel, tempérament","compétence acquise par l’étude","habitude prise avec le temps","objectif fixé à l’avance"],
+     51:["lame, tranchant","manche, poignée","fourreau, étui","garde, protection"],
+     52:["certainement, à coup sûr","rarement, de temps en temps","peut-être, sans certitude","accidentellement, par hasard"]
+    };
+    Object.entries(contextualOptions).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];
+     if(!q)return;
+     q.fOptions=options.slice();
+     q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];
+     if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
+
+
+    // Lot 2 : distracteurs contextuels pour les entrées suivantes du QCM.
+    const contextualOptions2={
+     54:["être enveloppé de brouillard","être baigné de soleil","être couvert de neige","être plongé dans l’obscurité"],
+     56:["pupille, prunelle, yeux","paupière","sourcil","cils"],
+     61:["excusez-moi, pardon","merci beaucoup","bienvenue","à bientôt"],
+     66:["lâche, poltron, peureux","courageux, audacieux","prudent, prévoyant","patient, persévérant"],
+     67:["Bouclier d’or (système de censure internet en Chine)","réseau ferroviaire chinois","monnaie ancienne chinoise","muraille historique de Chine"],
+     68:["attaque, assaut","défense, protection","retraite, repli","négociation, dialogue"],
+     74:["termite","fourmi","abeille","papillon"],
+     75:["chaud, doux (temps, ambiance)","froid et glacial","humide et pluvieux","sec et venteux"],
+     76:["repas chaud, riz chaud","repas froid","riz cru","plat sucré"],
+     78:["découverte","disparition","invention fictive","confirmation"],
+     81:["heureux, de bon augure","malheureux, regrettable","ordinaire, banal","inquiétant, préoccupant"],
+     82:["rétablissement, guérison, reprise","aggravation","diagnostic","prévention"],
+     84:["craindre, redouter, avoir peur de","espérer, souhaiter","admirer, apprécier","oser, tenter"],
+     85:["vide","plein","surface","matière"],
+     86:["fiction, invention, chose imaginaire","témoignage réel","document historique","preuve scientifique"],
+     88:["néant, nihilisme, vacuité","abondance, richesse","optimisme, espoir","activité, mouvement"],
+     89:["protection (divine)","punition","prophétie","jugement"],
+     90:["avoir, exister, se trouver (choses)","disparaître","manquer de","appartenir à quelqu’un"],
+     92:["être contagieux, s’attraper (maladie)","être immunisé","se rétablir","être allergique"],
+     93:["laid","élégant","agréable","harmonieux"],
+     95:["soi-même, par soi-même","ensemble, en groupe","à l’étranger","par hasard"],
+     96:["soi-même, moi-même","quelqu’un d’autre","tout le monde","personne en particulier"],
+     97:["soi-même, soi personnellement","les autres","la société","la famille"],
+     99:["persévérer, faire de son mieux, tenir bon","abandonner rapidement","se reposer longuement","hésiter sans agir"],
+     100:["peu importe, cela m’est bien égal","cela me passionne","je suis très inquiet","je suis entièrement d’accord"],
+     102:["être absent, prendre un jour de congé, se reposer","travailler sans pause","se dépêcher","se présenter à un rendez-vous"],
+     103:["tous deux","l’un seulement","aucun des deux","plusieurs autres"],
+     106:["commercial, représentant de commerce","enseignant","infirmier","comptable"],
+     109:["méchant, cruel, mesquin","gentil, attentionné","honnête, sincère","calme, réservé"],
+     113:["s’enivrer, être ivre, avoir le mal des transports","avoir faim","être enrhumé","s’endormir profondément"],
+     114:["s’animer, devenir plus vivant, monter (ambiance)","se calmer","se terminer","se disperser"],
+     115:["arriver à, atteindre","partir de","traverser","s’éloigner de"],
+     116:["particularité, originalité, caractère unique","banalité","ressemblance","uniformité"],
+     118:["magasin, boutique","bureau","entrepôt","atelier"],
+     119:["transformation, -isation (suffixe)","diminution","réparation","suppression"],
+     120:["bagages, cargaison, charge","outil, instrument","vêtement","récompense"],
+     122:["étage, niveau","entrée, sortie","couloir","escalier"],
+     123:["grand froid, période la plus froide de l’hiver","forte chaleur estivale","saison des pluies","vent printanier"],
+     124:["Chine (dynastie Han), homme","Japon ancien","Corée médiévale","empire romain"],
+     126:["origine, cause, début","résultat final","solution proposée","conséquence lointaine"],
+     128:["sûrement, certainement, sans doute","rarement","à peine","en vain"],
+     130:["rendre","emprunter","acheter","jeter"],
+     131:["nombreux, beaucoup, en grande quantité","rare, peu nombreux","identique","insuffisant"],
+     132:["ranger, régler (un problème), terminer","salir, désordonner","commencer","reporter"],
+     135:["tôt, rapide, prompt","tardif, lent","lourd, pesant","faible, fragile"],
+     137:["bilan médical","opération chirurgicale","ordonnance","urgence médicale"],
+     138:["assumer, prendre en charge","refuser toute responsabilité","se retirer","déléguer entièrement"],
+     139:["akébie (liane et fruit sauvage)","cerisier japonais","pin noir","fleur de prunier"],
+     143:["policier, agent de police","pompier","juge","ambulancier"],
+     144:["commissariat","caserne de pompiers","tribunal","bureau municipal"],
+     145:["solution, issue","problème initial","cause inconnue","obstacle supplémentaire"],
+     149:["usure","nettoyage","assemblage","polissage neuf"],
+     150:["douleur","soulagement","guérison","engourdissement"],
+     153:["occasion, opportunité, chance","obligation","interdiction","retard"],
+     154:["disposition innée, tempérament naturel","compétence apprise","habitude récente","objectif personnel"],
+     155:["lame, épée","manche","fourreau","bouclier"],
+     156:["certainement, toujours (selon contexte)","rarement","accidentellement","de temps en temps"],
+     158:["être enveloppé dans le brouillard","être éclairé par le soleil","être couvert de fleurs","être balayé par le vent"],
+     160:["pointe (d’une arme ou d’une critique)","poignée","manche","fourreau"]
+    };
+    Object.entries(contextualOptions2).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];
+     if(!q)return;
+     q.fOptions=options.slice();
+     q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];
+     if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
 
     // Corrections lexicales ciblées validées pendant l'audit.
     const setFrench=(word,meaning,options)=>{
