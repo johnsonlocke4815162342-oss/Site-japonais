@@ -513,6 +513,64 @@
     const intention=data[513];
     if(intention&&intention.word==="意図"){intention.meaning="intention, objectif";intention.fOptions[0]=intention.meaning;}
 
+
+    // Lot 11 : distracteurs contextuels et incohérences mot/lecture détectées.
+    const contextualOptions11={
+     562:["être à fond dedans, être accro en ce moment","avoir un accident","être prudent","être en retard"],
+     566:["dur, ferme, rigide","mou, souple","fragile, cassant","léger, peu dense"],
+     568:["existence, présence","absence, disparition","apparence extérieure","souvenir du passé"],
+     570:["résidu frit de graisse (spécialité culinaire)","huile végétale pure","pâte de haricots","poisson séché"],
+     573:["porter sur la tête / se superposer","retirer de la tête","poser à côté","tenir à la main"],
+     574:["en vain, inutilement","avec soin, attentivement","intentionnellement, exprès","rapidement, à la hâte"],
+     577:["aphrodisiaque","remède contre la fièvre","somnifère","produit désinfectant"],
+     578:["nord","sud","est","ouest"],
+     579:["qui ne le cède en rien à, tout aussi remarquable","nettement inférieur à","sans aucun rapport avec","plus ancien que"],
+     584:["début du travail, début des cours","fin de la journée","pause de midi","jour de congé"],
+     585:["premier train (du matin)","dernier train (du soir)","train express","train de marchandises"],
+     586:["ouvrir, tenir (un événement), fonder","fermer à clé","démolir","annuler"],
+     587:["s'ouvrir, se développer, s'éclaircir","fermer complètement","se rétrécir","se cacher"],
+     589:["détester, avoir en aversion","apprécier","pardonner","envier"],
+     590:["humanité, genre humain","animalité","société moderne","population locale"],
+     593:["héros, grand homme","personnage secondaire","adversaire","spectateur"],
+     594:["battement, pulsation","respiration","mouvement musculaire","circulation sanguine"],
+     601:["bâcler, faire à la légère (argot)","réviser soigneusement","terminer à temps","reporter un travail"],
+     602:["raccourcissement, réduction de durée","prolongement","augmentation","interruption définitive"],
+     603:["nouvel employé, recrue","employé expérimenté","directeur général","collègue retraité"],
+     606:["sécurité, sûreté","danger","incertitude","urgence"],
+     609:["rapide, vitesse","lent, lenteur","distance","direction"],
+     610:["réponse, réplique","question","message initial","pièce jointe"],
+     611:["document, dossier","enveloppe","formulaire oral","signature"],
+     612:["demande de service, faveur","ordre officiel","remerciement","plainte"],
+     614:["détails, précisions","résumé général","introduction","conclusion"],
+     615:["entretien, dialogue, discussion","monologue","discours officiel","annonce publicitaire"],
+     616:["histoire de fantômes, récit surnaturel","conte pour enfants","récit historique","article scientifique"],
+     618:["taches de rousseur","rides","grains de beauté","cicatrices"],
+     620:["cumuler / avoir du mal à, ne pas pouvoir","réussir facilement","être obligé de","avoir l'habitude de"],
+     621:["cumul de fonctions","changement de poste","démission","promotion"],
+     622:["guerre","paix","trêve","alliance"],
+     623:["copieusement, à fond, solidement","avec parcimonie","sans appétit","à contrecœur"],
+     627:["nombreux, parmi beaucoup","un seul, unique","très peu nombreux","exactement deux"],
+     628:["impression","intention","mémoire","prévision"],
+     629:["sœurs","frères","parents","cousins"],
+     632:["bois, petit bosquet","forêt dense","prairie","jardin potager"],
+     636:["plante","animal","minéral","champignon"],
+     637:["eau chaude","eau froide","eau gazeuse","eau salée"],
+     639:["changement, modification","confirmation","annulation","conservation"],
+     640:["complexe","simple","évident","identique"],
+     641:["conquête, domination","retrait","coopération","protection"],
+     644:["jugement, décision","hésitation","intuition","souvenir"]
+    };
+    Object.entries(contextualOptions11).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
+    if(data[562]&&data[562].reading==="はまりちゅう"){data[562].word="ハマり中";data[562].meaning="être à fond dedans, être accro en ce moment";data[562].fOptions[0]=data[562].meaning;}
+    if(data[623]&&data[623].reading==="がっつり"){data[623].word="がっつり";data[623].meaning="copieusement, à fond, solidement";data[623].fOptions[0]=data[623].meaning;}
+    if(data[601]&&data[601].reading==="さくる"){data[601].word="サクる";data[601].meaning="bâcler, faire à la légère (argot)";data[601].fOptions[0]=data[601].meaning;}
+    if(data[647]&&data[647].reading==="あめとら"){data[647].word="アメトラ";data[647].meaning="style traditionnel américain (Ametora)";data[647].fOptions[0]=data[647].meaning;}
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem),oldMeaning=meaningItem.meaning,pick=picks[meaningIndex];
