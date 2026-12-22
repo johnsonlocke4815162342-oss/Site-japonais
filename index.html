@@ -340,19 +340,7 @@ setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
-  const meaningIndex=w.data.findIndex(q=>q.word==="意味がある");
-  if(meaningIndex>=0){
-   const q=w.data[meaningIndex],oldMeaning=q.meaning;
-   q.meaning="avoir du sens";
-   q.fOptions=["avoir du sens","être sans importance","être ordinaire","être inutile"];
-   q.rOptions=[...new Set(q.rOptions||[q.reading])];
-   const saved=w.picks[meaningIndex];
-   if(saved&&saved.f===oldMeaning)saved.f=q.meaning;
-   delete w.optionOrders[meaningIndex+"_r"];
-   delete w.optionOrders[meaningIndex+"_f"];
-   if(w.results[meaningIndex]===true&&saved&&saved.r===q.reading)saved.f=q.meaning;
-   w.saveState();w.render();
-  }
+  w.eval("(function(){const meaningIndex=data.findIndex(q=>q.word==='意味がある');if(meaningIndex>=0){const q=data[meaningIndex],oldMeaning=q.meaning;q.meaning='avoir du sens';q.fOptions=['avoir du sens','être sans importance','être ordinaire','être inutile'];q.rOptions=[...new Set(q.rOptions||[q.reading])];const saved=picks[meaningIndex];if(saved&&saved.f===oldMeaning)saved.f=q.meaning;delete optionOrders[meaningIndex+'_r'];delete optionOrders[meaningIndex+'_f'];if(results[meaningIndex]===true&&saved&&saved.r===q.reading)saved.f=q.meaning;saveState();render();}})()");
   const fixDisplayedContent=()=>{
    const walker=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
    let node;
