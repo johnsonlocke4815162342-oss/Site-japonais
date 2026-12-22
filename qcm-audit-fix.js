@@ -469,6 +469,50 @@
      if(q){q.fOptions=options.slice();q.fOptions[0]=q.meaning;delete optionOrders[Number(key)+"_f"];if(picks[Number(key)])delete picks[Number(key)].f;}
     });
 
+
+    // Lot 10 : distracteurs contextualisés et correction d'une traduction erronée.
+    const contextualOptions10={
+     511:["bibliothèque","librairie","salle de classe","médiathèque"],
+     513:["intention, objectif","carte géographique","présage, signe","épreuve, examen"],
+     516:["vue de côté, profil","vue de face","vue de dessus","plan en coupe"],
+     517:["diagramme du yin et du yang","carte du monde","schéma électrique","arbre généalogique"],
+     518:["commencer à pleuvoir ou neiger","cesser de pleuvoir","continuer à pleuvoir","se mettre à souffler (vent)"],
+     521:["faire en sorte que, amener à (forme littéraire)","sembler, paraître","être contraint de","avoir l'intention de"],
+     522:["détaillé, bien renseigné","vague, imprécis","mal informé","compliqué à comprendre"],
+     528:["sérieusement, pour de vrai","par hasard","sans réfléchir","à contrecœur"],
+     531:["mettre des vêtements, s'habiller","enlever ses vêtements","changer de vêtements","laver ses vêtements"],
+     532:["vêtement traditionnel japonais (kimono)","uniforme scolaire","vêtement de sport","manteau d'hiver"],
+     535:["ne pas arranger, être malcommode","être pratique, arranger","être disponible","être sans importance"],
+     536:["la persévérance finit par payer","il faut agir sans attendre","l'union fait la force","mieux vaut prévenir que guérir"],
+     538:["être reflété, apparaître à l'image","refléter volontairement quelque chose","se déplacer","se retourner"],
+     540:["image, visuel","son, enregistrement audio","texte, document écrit","vidéo, séquence animée"],
+     541:["phénomène","hypothèse","cause","conséquence"],
+     542:["éléphant","rhinocéros","hippopotame","girafe"],
+     543:["symbole, emblème","exemple, modèle","signe de ponctuation","illustration réaliste"],
+     544:["agence de rupture (service spécialisé)","agence matrimoniale","agence de voyages","service de conseil scolaire"],
+     545:["séparer, faire rompre","réunir, réconcilier","présenter l'un à l'autre","laisser se rencontrer"],
+     546:["mystère, secret","explication scientifique","certitude","évidence"],
+     547:["compagnon de voyage","guide touristique","organisateur du voyage","voyageur solitaire"],
+     548:["cheveux","cuir chevelu","coiffure","perruque"],
+     549:["abandonner, se résigner","persévérer, continuer","se préparer","se dépêcher"],
+     550:["d'un seul coup, d'un seul impact","peu à peu","à plusieurs reprises","sans aucun effort"],
+     551:["choc, impact","soulagement","satisfaction","déception légère"],
+     553:["foudroyant, soudain, comme l'éclair","lent et progressif","prévu de longue date","régulier et habituel"],
+     554:["fusillade, échange de tirs","négociation","course-poursuite","exercice de tir sportif"],
+     556:["tir de couverture, appui-feu","aide médicale","renfort logistique","mission de reconnaissance"],
+     557:["commencer à tirer / lancer, projeter","cesser de lancer","récupérer un objet","viser sans lancer"],
+     558:["rapidement, à la hâte","lentement, sans se presser","prudemment, avec soin","régulièrement, chaque jour"],
+     560:["arrière, derrière","devant, en face","à côté, latéralement","au-dessus, en haut"]
+    };
+    Object.entries(contextualOptions10).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+     const pick=picks[i];if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+    });
+    const intention=data[513];
+    if(intention&&intention.word==="意図"){intention.meaning="intention, objectif";intention.fOptions[0]=intention.meaning;}
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem),oldMeaning=meaningItem.meaning,pick=picks[meaningIndex];
