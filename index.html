@@ -34,7 +34,7 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
 .profileSection{margin-top:16px}
 .profileSection h3{font-size:13px;margin:0 0 9px;color:#cbd5ed}
 #profilePseudo{width:100%;border:1px solid #526080;background:#101827;color:white;border-radius:11px;padding:12px;font:inherit}
-#avatarChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#avatarChoices{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}#avatarChoices .avatarChoice{flex:0 0 76px;scroll-snap-align:start}.avatar-workshop-preview{display:flex;align-items:center;gap:16px;padding:12px;background:#222f47;border:1px solid #526080;border-radius:16px;margin:10px 0}.avatar-workshop-preview #avatarWorkshopArt{width:86px;height:86px;flex:0 0 86px}.avatar-workshop-preview .avatar-art{width:100%;height:100%}.avatar-favorite-btn{border:1px solid #b9c8ff;background:#34476b;color:white;border-radius:10px;padding:9px 12px;font-weight:700;margin:0 0 10px}.avatar-favorites{display:flex;gap:8px;flex-wrap:wrap;min-height:38px}.avatar-favorites button{width:58px;height:58px;border:1px solid #526080;background:#222f47;border-radius:12px;padding:5px}.avatar-favorites .avatar-art{width:100%;height:100%}.furigana-setting{display:flex;align-items:center;gap:10px;padding:12px;background:#222f47;border-radius:12px;line-height:1.4}.furigana-setting input{width:20px;height:20px;accent-color:#9cafff}
 .avatarChoice{border:1px solid #526080;background:#222f47;color:white;border-radius:13px;padding:9px;font-size:27px}
 .avatarChoice.selected{border:2px solid #a6b5ff;background:#35466b}
 #profileProgress{height:9px;background:#0e1522;border-radius:20px;overflow:hidden;margin-top:8px}
@@ -138,11 +138,12 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
   </div>
   <div class="profileSection"><div style="display:flex;justify-content:space-between;font-size:12px"><b id="profileLevelLabel">Niveau 1</b><span id="profileNextXp">0 / 100 XP</span></div><div id="profileProgress"><div id="profileProgressFill"></div></div></div>
   <div class="profileSection"><h3>Mon pseudo</h3><input id="profilePseudo" maxlength="20" autocomplete="nickname" placeholder="Choisis ton pseudo"></div>
-  <div class="profileSection"><h3>Choisir mon avatar</h3><div id="avatarChoices"></div></div>
+  <div class="profileSection"><h3>Atelier de création rapide</h3><p class="profileHint">Prévisualise ton personnage, choisis parmi 36 portraits japonais et garde tes favoris.</p><div id="avatarWorkshopPreview" class="avatar-workshop-preview"><div id="avatarWorkshopArt"></div><div><b id="avatarWorkshopName">Mon personnage</b><div class="profileHint">Aperçu en direct</div></div></div><button id="avatarFavoriteToggle" type="button" class="avatar-favorite-btn">☆ Ajouter aux favoris</button><div id="avatarChoices" class="avatar-choice-strip" aria-label="Personnages disponibles"></div><h3 style="margin-top:14px">Mes avatars favoris</h3><div id="avatarFavorites" class="avatar-favorites"><span class="profileHint">Aucun favori pour le moment.</span></div></div>
   <div class="profileSection"><h3>Forme du cadre</h3><div id="frameChoices" class="customChoiceGrid"></div></div>
   <div class="profileSection"><h3>Couleur du cadre</h3><div id="frameColorChoices" class="themeChoices"></div></div>
   <div class="profileSection"><h3>Motif de la bannière</h3><div id="bannerPatternChoices" class="customChoiceGrid"></div></div>
   <div class="profileSection"><h3>Couleur de la bannière</h3><div id="bannerColorChoices" class="themeChoices"></div></div>
+  <div class="profileSection"><h3>Affichage du japonais</h3><label class="furigana-setting"><input id="furiganaToggle" type="checkbox" checked> Afficher les furigana au-dessus des kanji (lorsque la lecture est disponible)</label><p class="profileHint">Ce réglage est indépendant de la langue et du thème. Il est mémorisé sur cet appareil.</p></div>
   <div class="profileSection"><h3>Couleur de profil</h3><div class="themeChoices" id="themeChoices"><button class="themeChoice" type="button" data-theme="#91a5ff" style="background:#91a5ff" aria-label="Bleu"></button><button class="themeChoice" type="button" data-theme="#58c7b5" style="background:#58c7b5" aria-label="Émeraude"></button><button class="themeChoice" type="button" data-theme="#e5b85c" style="background:#e5b85c" aria-label="Or"></button><button class="themeChoice" type="button" data-theme="#d58be8" style="background:#d58be8" aria-label="Violet"></button><button class="themeChoice" type="button" data-theme="#f08c8c" style="background:#f08c8c" aria-label="Corail"></button></div></div><p class="profileHint">Ton pseudo, ton avatar et ta couleur sont sauvegardés automatiquement sur cet appareil. Tu gagnes 10 XP par bonne réponse. Les rangs demandent à la fois un seuil d’XP et un taux de réussite minimum.</p>
  </section>
 </div>
@@ -238,7 +239,7 @@ function avatarMarkup(value){
 }
 
 const profileStoreKey='japanese_site_profile_v1';
-const defaultProfile={pseudo:'Élève',avatar:'jp-01',frame:'rounded',frameColor:'#91a5ff',bannerPattern:'seigaiha',bannerColor:'#263b5c'};
+const defaultProfile={pseudo:'Élève',avatar:'jp-01',frame:'rounded',frameColor:'#91a5ff',bannerPattern:'seigaiha',bannerColor:'#263b5c',furigana:true,avatarFavorites:[]};
 let profile={...defaultProfile};
 try{profile={...defaultProfile,...JSON.parse(localStorage.getItem(profileStoreKey)||'{}')};}catch(e){}
 const profileOverlay=document.getElementById('profileOverlay');
@@ -256,7 +257,9 @@ const renderProfile=()=>{
  const banner=document.getElementById('profileBanner');banner.style.backgroundColor=profile.bannerColor||'#263b5c';banner.style.backgroundImage=({seigaiha:'repeating-radial-gradient(ellipse at 50% 120%,transparent 0 9px,#ffffff35 10px 12px,transparent 13px 21px)',sakura:'radial-gradient(circle at 18% 28%,#ffffff55 0 3px,transparent 4px),radial-gradient(circle at 70% 65%,#ffffff44 0 4px,transparent 5px),radial-gradient(circle at 86% 20%,#ffffff55 0 3px,transparent 4px)',asanoha:'repeating-linear-gradient(60deg,transparent 0 15px,#ffffff30 16px 17px),repeating-linear-gradient(-60deg,transparent 0 15px,#ffffff30 16px 17px)',kumiko:'repeating-linear-gradient(45deg,transparent 0 12px,#ffffff30 13px 14px),repeating-linear-gradient(-45deg,transparent 0 12px,#ffffff30 13px 14px)'})[profile.bannerPattern||'seigaiha'];
  document.getElementById('profileName').textContent=pseudo;
  document.getElementById('profilePseudo').value=profile.pseudo;
+ const furiganaToggle=document.getElementById('furiganaToggle');if(furiganaToggle)furiganaToggle.checked=profile.furigana!==false;
  applyAccent();
+ if(typeof renderAvatarWorkshop==='function')renderAvatarWorkshop();
  document.querySelectorAll('.avatarChoice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===profile.avatar));
 };
 const openProfile=()=>{refreshProfileStats();renderProfile();profileOverlay.classList.add('open');};
@@ -311,6 +314,7 @@ function buildAvatarGrid(containerId,className){
  const root=document.getElementById(containerId);root.innerHTML='';
  avatarNames.forEach(id=>{const b=document.createElement('button');b.type='button';b.className=className+(id===chosenAvatar?' selected':'');b.dataset.avatar=id;b.innerHTML=avatarMarkup(id);b.setAttribute('aria-label','Personnage '+id.slice(3));b.addEventListener('click',()=>{chosenAvatar=id;if(containerId==='avatarChoices'){profile.avatar=id;saveProfile();}else{root.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));}});root.appendChild(b);});
 }
+function renderAvatarWorkshop(){const art=document.getElementById('avatarWorkshopArt');if(art)art.innerHTML=avatarMarkup(profile.avatar||'jp-01');const name=document.getElementById('avatarWorkshopName');if(name)name.textContent=(profile.pseudo||'Mon personnage').trim()||'Mon personnage';const favs=Array.isArray(profile.avatarFavorites)?profile.avatarFavorites:[];const toggle=document.getElementById('avatarFavoriteToggle');if(toggle)toggle.textContent=favs.includes(profile.avatar)?'★ Retirer des favoris':'☆ Ajouter aux favoris';const host=document.getElementById('avatarFavorites');if(host){host.innerHTML='';if(!favs.length){host.innerHTML='<span class="profileHint">Aucun favori pour le moment.</span>';return;}favs.forEach(id=>{const b=document.createElement('button');b.type='button';b.innerHTML=avatarMarkup(id);b.title='Choisir '+id;b.setAttribute('aria-label','Choisir le favori '+id);b.addEventListener('click',()=>{profile.avatar=id;saveProfile();});host.appendChild(b);});}}
 function buildOptionButtons(id,items,active,onPick,kind){
  const root=document.getElementById(id);if(!root)return;root.innerHTML='';
  items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className=(kind==='color'?'themeChoice':'customChoice')+(item.value===active?' selected':'');b.dataset.value=item.value;if(kind==='color'){b.style.background=item.value;b.setAttribute('aria-label',item.label);}else b.textContent=item.label;b.addEventListener('click',()=>{root.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));onPick(item.value);});root.appendChild(b);});
@@ -327,6 +331,8 @@ function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.h
 function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').innerHTML=avatarMarkup(profile.avatar||'jp-01');}
 function enterHome(){renderHome();showScreen('home');}
 buildAvatarGrid('avatarChoices','avatarChoice');buildAvatarGrid('onboardingAvatars','onboardAvatar');buildProfileOptions();renderProfile();
+document.getElementById('avatarFavoriteToggle').addEventListener('click',()=>{const a=Array.isArray(profile.avatarFavorites)?profile.avatarFavorites.slice():[];const i=a.indexOf(profile.avatar);if(i>=0)a.splice(i,1);else if(a.length<12)a.push(profile.avatar);profile.avatarFavorites=a;saveProfile();});
+document.getElementById('furiganaToggle').addEventListener('change',e=>{profile.furigana=e.target.checked;saveProfile();try{appFrame.contentWindow.postMessage({type:'site-japanese-settings',furigana:profile.furigana},location.origin);}catch(err){}});
 document.getElementById('createCharacter').addEventListener('click',()=>{const name=onboardingName.value.trim();if(!name){document.getElementById('onboardingError').textContent='Entre un pseudo pour créer ton personnage.';onboardingName.focus();return;}profile.pseudo=name.slice(0,20);profile.avatar=chosenAvatar;try{localStorage.setItem('japanese_site_character_created_v1','1');}catch(e){}saveProfile();enterHome();});
 document.getElementById('homeProfileBtn').addEventListener('click',()=>{openProfile();});
 document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>showScreen('learning')));
@@ -340,6 +346,7 @@ setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
+  w.postMessage({type:'site-japanese-settings',furigana:profile.furigana!==false},location.origin);
   w.eval("(function(){const meaningIndex=data.findIndex(q=>q.word==='意味がある');if(meaningIndex>=0){const q=data[meaningIndex],oldMeaning=q.meaning;q.meaning='avoir du sens';q.fOptions=['avoir du sens','être sans importance','être ordinaire','être inutile'];q.rOptions=[...new Set(q.rOptions||[q.reading])];const saved=picks[meaningIndex];if(saved&&saved.f===oldMeaning)saved.f=q.meaning;delete optionOrders[meaningIndex+'_r'];delete optionOrders[meaningIndex+'_f'];if(results[meaningIndex]===true&&saved&&saved.r===q.reading)saved.f=q.meaning;saveState();render();}})()");
   w.eval("(function(){\n"+
    "const findAll=(word)=>data.map((q,i)=>({q,i})).filter(x=>x.q.word===word);\n"+
