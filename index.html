@@ -419,6 +419,25 @@ appFrame.addEventListener('load',()=>{
   const observer=new MutationObserver(()=>{fixDisplayedContent();addClassResultsToCounters();});
   ['classWord','classFeedback','classScore'].forEach(id=>{const node=d.getElementById(id);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});});
   addClassResultsToCounters();
+
+  // Navigation placée immédiatement après les réponses et avant l'exemple.
+  const quizFeedback=d.getElementById('feedback');
+  const quizFoot=d.querySelector('#quiz .foot');
+  if(quizFeedback&&quizFoot&&!d.getElementById('exampleDisplay')){
+   const exampleDisplay=d.createElement('div');
+   exampleDisplay.id='exampleDisplay';
+   exampleDisplay.style.marginTop='10px';
+   quizFoot.insertAdjacentElement('afterend',exampleDisplay);
+   let lastFeedbackSnapshot='';
+   const syncExamplePosition=()=>{
+    const snapshot=quizFeedback.textContent.trim();
+    const example=quizFeedback.querySelector('.example');
+    if(example){exampleDisplay.appendChild(example);lastFeedbackSnapshot=snapshot;}
+    else if(!snapshot||snapshot!==lastFeedbackSnapshot){exampleDisplay.innerHTML='';lastFeedbackSnapshot=snapshot;}
+   };
+   new MutationObserver(syncExamplePosition).observe(quizFeedback,{childList:true,subtree:true,characterData:true});
+   syncExamplePosition();
+  }
  }catch(e){}
 });
 
