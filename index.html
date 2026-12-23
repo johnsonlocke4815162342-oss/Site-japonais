@@ -9,6 +9,7 @@
 <title>Site japonais</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#10131b;color:#f2f4fa;font:14px system-ui,sans-serif}
+.atelierGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.atelierGrid label{display:flex;flex-direction:column;gap:5px;color:#cbd5ed;font-size:11px}.atelierGrid select{width:100%;min-width:0;border:1px solid #526080;background:#101827;color:white;border-radius:9px;padding:9px;font:inherit;font-size:12px}.atelierChecks{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:#dce5ff;font-size:12px}.atelierChecks label{display:flex;align-items:center;gap:7px}#avatarAtelier{margin-top:12px;padding:13px;border:1px solid #526080;border-radius:14px;background:#151f32}
 #installbar{height:54px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#151d2c;border-bottom:1px solid #35415a;box-shadow:0 4px 18px #0004}
 #installbar strong{font-size:14px}#installBtn{border:0;border-radius:10px;padding:9px 13px;background:#8b9cff;color:#101525;font-weight:750;font-size:13px}
 #help{display:none;position:absolute;z-index:4;right:10px;top:60px;max-width:290px;padding:13px;border:1px solid #526080;border-radius:12px;background:#222b3e;box-shadow:0 8px 30px #0008;line-height:1.5}
@@ -138,7 +139,7 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
   </div>
   <div class="profileSection"><div style="display:flex;justify-content:space-between;font-size:12px"><b id="profileLevelLabel">Niveau 1</b><span id="profileNextXp">0 / 100 XP</span></div><div id="profileProgress"><div id="profileProgressFill"></div></div></div>
   <div class="profileSection"><h3>Mon pseudo</h3><input id="profilePseudo" maxlength="20" autocomplete="nickname" placeholder="Choisis ton pseudo"></div>
-  <div class="profileSection"><h3>Choisir mon avatar</h3><div id="avatarChoices"></div></div>
+  <div class="profileSection"><h3>Choisir mon avatar</h3><div id="avatarChoices"></div><button id="atelierToggle" class="primaryAction" type="button" style="margin-top:10px">🎨 Ouvrir l’Atelier des avatars</button><div id="avatarAtelier" hidden><h3 style="margin-top:16px">Création rapide</h3><p class="profileHint">Personnalise les cheveux, le visage et les vêtements. L’aperçu se met à jour automatiquement.</p><div class="atelierGrid"><label>Forme du visage<select id="atelierFace"><option value="0">Doux</option><option value="1">Anguleux</option><option value="2">Ovale</option><option value="3">Rond</option><option value="4">Allongé</option><option value="5">Fin</option></select></label><label>Coiffure<select id="atelierHair"><option value="0">Courte classique</option><option value="1">Ébouriffée</option><option value="2">Longue</option><option value="3">Frange</option><option value="4">Dégradée</option><option value="5">Attachée</option><option value="6">Mi-longue</option><option value="7">Pointes</option><option value="8">Longue ondulée</option><option value="9">Courte avec mèches</option><option value="10">Coupe nette</option><option value="11">Style manga</option></select></label><label>Couleur des cheveux<select id="atelierHairColor"><option value="#30263d">Noir violet</option><option value="#241b18">Noir</option><option value="#70452e">Châtain</option><option value="#c58a45">Blond</option><option value="#b94e59">Rouge</option><option value="#567da8">Bleu</option><option value="#8a70b4">Violet</option><option value="#d9d5ce">Argent</option></select></label><label>Couleur de peau<select id="atelierSkin"><option value="#f2c6a0">Clair</option><option value="#e8b58f">Doré</option><option value="#dca77f">Médium</option><option value="#a96f50">Brun</option><option value="#704735">Foncé</option></select></label><label>Vêtements<select id="atelierOutfit"><option value="#df876e">Corail</option><option value="#76b8ad">Vert d’eau</option><option value="#d99bb8">Rose</option><option value="#83b7d9">Bleu</option><option value="#e2b65f">Jaune</option><option value="#493047">Prune</option><option value="#33445f">Marine</option><option value="#f0e8df">Blanc</option></select></label></div><div class="atelierChecks"><label><input id="atelierGlasses" type="checkbox"> Lunettes</label><label><input id="atelierBeard" type="checkbox"> Barbe</label></div><button id="atelierClose" class="btn secondary" type="button" style="width:100%;margin-top:12px">Terminer</button></div></div>
   <div class="profileSection"><h3>Forme du cadre</h3><div id="frameChoices" class="customChoiceGrid"></div></div>
   <div class="profileSection"><h3>Couleur du cadre</h3><div id="frameColorChoices" class="themeChoices"></div></div>
   <div class="profileSection"><h3>Motif de la bannière</h3><div id="bannerPatternChoices" class="customChoiceGrid"></div></div>
@@ -197,8 +198,8 @@ const avatarPalettes=[
 function avatarMarkup(value){
  const legacy={'🦊':0,'🐼':1,'🐱':2,'🐸':3,'🐯':4,'🐰':5,'🐻':6,'🐲':7};
  const n=String(value||'jp-01').startsWith('jp-')?Math.max(0,parseInt(String(value).slice(3),10)-1)%36:(legacy[value]??0);
- const p=avatarPalettes[n%avatarPalettes.length],hair=p[1],skin=p[0],outfit=p[2],orn=p[3];
- const type=n%12;
+ const p=avatarPalettes[n%avatarPalettes.length],custom=profile.avatarCustom||{},hair=custom.hairColor||p[1],skin=custom.skinColor||p[0],outfit=custom.outfitColor||p[2],orn=p[3];
+ const type=n%12,faceType=Number.isInteger(Number(custom.faceShape))?Math.max(0,Math.min(11,Number(custom.faceShape))):type;
  const faces=[
   '<path d="M50 13C29 13 21 31 24 54Q27 79 50 84Q73 79 76 54C79 31 71 13 50 13Z" fill="'+skin+'"/>',
   '<path d="M50 12C23 12 18 33 25 57L34 78 50 87 66 78 75 57C82 33 77 12 50 12Z" fill="'+skin+'"/>',
@@ -230,11 +231,11 @@ function avatarMarkup(value){
  const ears=type===1||type===7||type===9?'<path d="M25 37L8 8 34 25M75 37L92 8 66 25" fill="'+hair+'" stroke="'+skin+'" stroke-width="2"/>':'';
  const horns=type===3||type===8?'<path d="M31 22Q17 2 13 8Q14 24 29 34M69 22Q83 2 87 8Q86 24 71 34" fill="#e8d6c1" stroke="#8b5260" stroke-width="2"/>':'';
  const eyes=type===4?'<path d="M30 47Q38 39 45 47M55 47Q62 39 70 47" stroke="#332b35" stroke-width="3" fill="none"/>':'<path d="M30 46Q37 41 44 46M56 46Q63 41 70 46" stroke="#332b35" stroke-width="3" fill="none"/><ellipse cx="38" cy="49" rx="3" ry="4" fill="#30263a"/><ellipse cx="62" cy="49" rx="3" ry="4" fill="#30263a"/>';
- const beard=type===4||type===10?'<path d="M30 63Q50 78 70 63Q67 89 50 91Q33 89 30 63Z" fill="'+hair+'"/>':'';
+ const beard=custom.beard?'<path d="M30 63Q50 78 70 63Q67 89 50 91Q33 89 30 63Z" fill="'+hair+'"/>':(type===4||type===10?'<path d="M30 63Q50 78 70 63Q67 89 50 91Q33 89 30 63Z" fill="'+hair+'"/>':'');
  const mask=type===5||type===11?'<path d="M24 40Q50 29 76 40L71 64Q50 76 29 64Z" fill="#f0e8df" stroke="'+orn+'" stroke-width="3"/><path d="M33 49L43 53M57 53L67 49" stroke="#a33c45" stroke-width="4"/>':'';
- const glasses=type===2?'<rect x="25" y="40" width="21" height="17" rx="5" fill="none" stroke="'+orn+'" stroke-width="3"/><rect x="54" y="40" width="21" height="17" rx="5" fill="none" stroke="'+orn+'" stroke-width="3"/><path d="M46 47H54" stroke="'+orn+'" stroke-width="3"/>':'';
+ const glasses=custom.glasses||type===2?'<rect x="25" y="40" width="21" height="17" rx="5" fill="none" stroke="'+orn+'" stroke-width="3"/><rect x="54" y="40" width="21" height="17" rx="5" fill="none" stroke="'+orn+'" stroke-width="3"/><path d="M46 47H54" stroke="'+orn+'" stroke-width="3"/>':'';
  const outfitShape=type===4||type===10?'<path d="M10 100Q15 70 37 68L50 83 63 68Q85 70 90 100Z" fill="'+outfit+'"/><path d="M50 83V100" stroke="'+orn+'" stroke-width="4"/>':'<path d="M10 100Q15 70 37 68L50 84 63 68Q85 70 90 100Z" fill="'+outfit+'"/><path d="M37 69L50 84 63 69" fill="'+orn+'"/>';
- return '<svg class="avatar-art" viewBox="0 0 100 100" role="img" aria-label="Portrait japonais"><defs><clipPath id="faceClip'+n+'">'+faces[type]+'</clipPath></defs>'+outfitShape+ears+faces[type]+hairStyles[n%hairStyles.length]+horns+eyes+'<path d="M46 58Q50 62 54 58" stroke="#995d65" stroke-width="2" fill="none" stroke-linecap="round"/>'+beard+mask+glasses+'<path d="M19 94Q50 85 81 94" stroke="#ffffff55" stroke-width="3" fill="none"/></svg>';
+ return '<svg class="avatar-art" viewBox="0 0 100 100" role="img" aria-label="Portrait japonais"><defs><clipPath id="faceClip'+n+'">'+faces[faceType]+'</clipPath></defs>'+outfitShape+ears+faces[faceType]+hairStyles[(Number.isInteger(Number(custom.hairStyle))?Math.max(0,Math.min(11,Number(custom.hairStyle))):n)%hairStyles.length]+horns+eyes+'<path d="M46 58Q50 62 54 58" stroke="#995d65" stroke-width="2" fill="none" stroke-linecap="round"/>'+beard+mask+glasses+'<path d="M19 94Q50 85 81 94" stroke="#ffffff55" stroke-width="3" fill="none"/></svg>';
 }
 
 const profileStoreKey='japanese_site_profile_v1';
@@ -323,10 +324,20 @@ function buildProfileOptions(){
  const bannerColors=['#263b5c','#793d4b','#315b4e','#59446e','#a16c3f'];
  buildOptionButtons('bannerColorChoices',bannerColors.map((v,i)=>({value:v,label:'Couleur '+(i+1)})),profile.bannerColor||bannerColors[0],v=>{profile.bannerColor=v;saveProfile();},'color');
 }
+function setupAvatarAtelier(){
+ const ids=['atelierFace','atelierHair','atelierHairColor','atelierSkin','atelierOutfit'];
+ const fields={atelierFace:'faceShape',atelierHair:'hairStyle',atelierHairColor:'hairColor',atelierSkin:'skinColor',atelierOutfit:'outfitColor'};
+ const defaults={faceShape:'0',hairStyle:'0',hairColor:'#30263d',skinColor:'#f2c6a0',outfitColor:'#df876e'};
+ const custom=profile.avatarCustom||{};
+ ids.forEach(id=>{const el=document.getElementById(id),key=fields[id];el.value=custom[key]??defaults[key];el.addEventListener('change',()=>{profile.avatarCustom={...(profile.avatarCustom||{}),[key]:['faceShape','hairStyle'].includes(key)?Number(el.value):el.value};saveProfile();});});
+ ['atelierGlasses','atelierBeard'].forEach(id=>{const el=document.getElementById(id),key=id==='atelierGlasses'?'glasses':'beard';el.checked=!!custom[key];el.addEventListener('change',()=>{profile.avatarCustom={...(profile.avatarCustom||{}),[key]:el.checked};saveProfile();});});
+ document.getElementById('atelierToggle').addEventListener('click',()=>{document.getElementById('avatarAtelier').hidden=false;document.getElementById('atelierToggle').textContent='🎨 Atelier ouvert';});
+ document.getElementById('atelierClose').addEventListener('click',()=>{document.getElementById('avatarAtelier').hidden=true;document.getElementById('atelierToggle').textContent='🎨 Ouvrir l’Atelier des avatars';});
+}
 function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('slangScreen').hidden=screen!=='slang';document.getElementById('profileBtn').hidden=screen==='onboarding';}
 function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').innerHTML=avatarMarkup(profile.avatar||'jp-01');}
 function enterHome(){renderHome();showScreen('home');}
-buildAvatarGrid('avatarChoices','avatarChoice');buildAvatarGrid('onboardingAvatars','onboardAvatar');buildProfileOptions();renderProfile();
+buildAvatarGrid('avatarChoices','avatarChoice');buildAvatarGrid('onboardingAvatars','onboardAvatar');buildProfileOptions();setupAvatarAtelier();renderProfile();
 document.getElementById('createCharacter').addEventListener('click',()=>{const name=onboardingName.value.trim();if(!name){document.getElementById('onboardingError').textContent='Entre un pseudo pour créer ton personnage.';onboardingName.focus();return;}profile.pseudo=name.slice(0,20);profile.avatar=chosenAvatar;try{localStorage.setItem('japanese_site_character_created_v1','1');}catch(e){}saveProfile();enterHome();});
 document.getElementById('homeProfileBtn').addEventListener('click',()=>{openProfile();});
 document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>showScreen('learning')));
