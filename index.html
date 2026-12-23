@@ -261,6 +261,7 @@ const renderProfile=()=>{
  applyAccent();
  document.querySelectorAll('.avatarChoice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===profile.avatar));
  renderAvatarFavorites();
+ syncAvatarAtelierControls();
 };
 function renderAvatarFavorites(){const host=document.getElementById('avatarFavorites');if(!host)return;host.innerHTML='';const favs=Array.isArray(profile.avatarFavorites)?profile.avatarFavorites:[];if(!favs.length){host.innerHTML='<span class="profileHint">Aucune création favorite pour le moment.</span>';return;}favs.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=avatarMarkup(item.avatar,item.custom||{});b.title='Réutiliser cette création';b.setAttribute('aria-label','Réutiliser la création favorite '+(i+1));b.addEventListener('click',()=>{profile.avatar=item.avatar;profile.avatarCustom={...(item.custom||{})};saveProfile();});host.appendChild(b);});}
 const openProfile=()=>{refreshProfileStats();renderProfile();profileOverlay.classList.add('open');};
@@ -331,11 +332,22 @@ function setupAvatarAtelier(){
  const ids=['atelierFace','atelierHair','atelierHairColor','atelierSkin','atelierOutfit','atelierEyes','atelierEyeColor','atelierAccessory'];
  const fields={atelierFace:'faceShape',atelierHair:'hairStyle',atelierHairColor:'hairColor',atelierSkin:'skinColor',atelierOutfit:'outfitColor',atelierEyes:'eyeStyle',atelierEyeColor:'eyeColor',atelierAccessory:'accessory'};
  const defaults={faceShape:'0',hairStyle:'0',hairColor:'#30263d',skinColor:'#f2c6a0',outfitColor:'#df876e',eyeStyle:'normal',eyeColor:'#30263a',accessory:'none'};
- const custom=profile.avatarCustom||{};
- ids.forEach(id=>{const el=document.getElementById(id),key=fields[id];el.value=custom[key]??defaults[key];el.addEventListener('change',()=>{profile.avatarCustom={...(profile.avatarCustom||{}),[key]:['faceShape','hairStyle'].includes(key)?Number(el.value):el.value};saveProfile();});});
- const avatarValue=String(profile.avatar||'jp-01');const legacyAvatar={'🦊':0,'🐼':1,'🐱':2,'🐸':3,'🐯':4,'🐰':5,'🐻':6,'🐲':7};const avatarNumber=avatarValue.startsWith('jp-')?Math.max(0,parseInt(avatarValue.slice(3),10)-1)%36:(legacyAvatar[avatarValue]??0);const avatarType=avatarNumber%12;['atelierGlasses','atelierBeard'].forEach(id=>{const el=document.getElementById(id),key=id==='atelierGlasses'?'glasses':'beard';el.checked=Object.prototype.hasOwnProperty.call(custom,key)?!!custom[key]:(key==='glasses'?avatarType===2:(avatarType===4||avatarType===10));el.addEventListener('change',()=>{profile.avatarCustom={...(profile.avatarCustom||{}),[key]:el.checked};saveProfile();});});
+ ids.forEach(id=>{const el=document.getElementById(id),key=fields[id];el.addEventListener('change',()=>{profile.avatarCustom={...(profile.avatarCustom||{}),[key]:['faceShape','hairStyle'].includes(key)?Number(el.value):el.value};saveProfile();});});
+ ['atelierGlasses','atelierBeard'].forEach(id=>{const el=document.getElementById(id),key=id==='atelierGlasses'?'glasses':'beard';el.addEventListener('change',()=>{profile.avatarCustom={...(profile.avatarCustom||{}),[key]:el.checked};saveProfile();});});
+ syncAvatarAtelierControls();
  document.getElementById('atelierToggle').addEventListener('click',()=>{document.getElementById('avatarAtelier').hidden=false;document.getElementById('atelierToggle').textContent='🎨 Atelier ouvert';});
  document.getElementById('atelierClose').addEventListener('click',()=>{document.getElementById('avatarAtelier').hidden=true;document.getElementById('atelierToggle').textContent='🎨 Ouvrir l’Atelier des avatars';});
+}
+function syncAvatarAtelierControls(){
+ const custom=profile.avatarCustom||{};
+ const ids={atelierFace:'faceShape',atelierHair:'hairStyle',atelierHairColor:'hairColor',atelierSkin:'skinColor',atelierOutfit:'outfitColor',atelierEyes:'eyeStyle',atelierEyeColor:'eyeColor',atelierAccessory:'accessory'};
+ const defaults={faceShape:'0',hairStyle:'0',hairColor:'#30263d',skinColor:'#f2c6a0',outfitColor:'#df876e',eyeStyle:'normal',eyeColor:'#30263a',accessory:'none'};
+ Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.value=custom[key]??defaults[key];});
+ const value=String(profile.avatar||'jp-01'),legacy={'🦊':0,'🐼':1,'🐱':2,'🐸':3,'🐯':4,'🐰':5,'🐻':6,'🐲':7};
+ const n=value.startsWith('jp-')?Math.max(0,parseInt(value.slice(3),10)-1)%36:(legacy[value]??0),type=n%12;
+ const glasses=document.getElementById('atelierGlasses'),beard=document.getElementById('atelierBeard');
+ if(glasses)glasses.checked=Object.prototype.hasOwnProperty.call(custom,'glasses')?!!custom.glasses:type===2;
+ if(beard)beard.checked=Object.prototype.hasOwnProperty.call(custom,'beard')?!!custom.beard:(type===4||type===10);
 }
 function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('slangScreen').hidden=screen!=='slang';document.getElementById('profileBtn').hidden=screen==='onboarding';}
 function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').innerHTML=avatarMarkup(profile.avatar||'jp-01');}
