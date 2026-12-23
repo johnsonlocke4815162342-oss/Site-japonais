@@ -468,6 +468,15 @@ appFrame.addEventListener('load',()=>{
    "data.forEach((q,i)=>{if(q.word==='文章'){q.meaning='phrase, texte';q.fOptions=['phrase, texte','paragraphe, section','conversation, dialogue','lettre, courrier'];delete optionOrders[i+'_f'];if(picks[i]&&picks[i].f==='phrase, texte,')picks[i].f=q.meaning;}});\n"+
    "saveState();render();\n"+
    "})()");
+  // Corrections ciblées de mots/lectures manifestement incohérents dans le QCM.
+  w.eval("(function(){"+
+   "Object.assign(data[65],{meaning:'jeune (forme adverbiale de 若い)'});"+
+   "Object.assign(data[588],{word:'肌蹴る',meaning:'s’ouvrir, se découvrir (en parlant d’un vêtement)'});"+
+   "Object.assign(data[995],{word:'忘れる',meaning:'oublier, laisser par inadvertance',example:'財布を家に忘れてしまいました。',exampleRomaji:'Saifu o ie ni wasurete shimaimashita.',exampleFr:'J’ai oublié mon portefeuille à la maison.'});"+
+   "Object.assign(data[1280],{meaning:'ne pas chercher à arriver en retard'});"+
+   "Object.assign(data[1370],{reading:'ころ',meaning:'vers ; à l’époque de',example:'子どもの頃、よく公園で遊びました。',exampleRomaji:'Kodomo no koro, yoku kōen de asobimashita.',exampleFr:'Quand j’étais enfant, je jouais souvent au parc.'});"+
+   "saveState();render();"+
+  "})()");
   // Audit de cohérence : chaque question doit proposer exactement sa définition française.
   w.eval("(function(){"+
    "const norm=s=>String(s??'').trim().toLocaleLowerCase('fr');"+
