@@ -470,7 +470,7 @@ appFrame.addEventListener('load',()=>{
    "})()");
   // Corrections ciblées de mots/lectures manifestement incohérents dans le QCM.
   w.eval("(function(){"+
-   "Object.assign(data[65],{meaning:'jeune (forme adverbiale de 若い)'});"+
+   "Object.assign(data[65],{meaning:'jeune (forme adverbiale de 若い)'});Object.assign(data[2],{meaning:'film comique',fOptions:['film comique','film dramatique','documentaire','tragédie']});Object.assign(data[5],{meaning:'mauvais état de santé',fOptions:['mauvais état de santé','bonne santé','fatigue passagère','blessure']});Object.assign(data[7],{meaning:'se rendre à l’hôpital',fOptions:['se rendre à l’hôpital','être hospitalisé','consulter un médecin','quitter l’hôpital']});"+
    "Object.assign(data[588],{word:'肌蹴る',meaning:'s’ouvrir, se découvrir (en parlant d’un vêtement)'});"+
    "Object.assign(data[995],{word:'忘れる',meaning:'oublier, laisser par inadvertance',example:'財布を家に忘れてしまいました。',exampleRomaji:'Saifu o ie ni wasurete shimaimashita.',exampleFr:'J’ai oublié mon portefeuille à la maison.'});"+
    "Object.assign(data[1280],{meaning:'ne pas chercher à arriver en retard'});"+
@@ -481,7 +481,7 @@ appFrame.addEventListener('load',()=>{
   w.eval("(function(){"+
    "const norm=s=>String(s??'').trim().toLocaleLowerCase('fr');"+
    "const generic=new Set(['apparence','aspect','respect','autre','autre chose','large tree','paysage','rapidement, vite']);"+
-   "data.forEach((q,i)=>{if(!q.meaning||!Array.isArray(q.fOptions)||q.fOptions.length!==4)return;const target=norm(q.meaning);if(q.fOptions.some(o=>norm(o)===target))return;const opts=q.fOptions.slice();let at=opts.findIndex(o=>norm(o).length>=5&&target.startsWith(norm(o)));if(at<0)at=opts.findIndex(o=>norm(o).length>=5&&norm(o).startsWith(target));if(at<0){const seen=new Set();at=opts.findIndex(o=>{const k=norm(o);if(seen.has(k))return true;seen.add(k);return false;});}if(at<0)at=opts.findIndex(o=>generic.has(norm(o)));if(at<0)at=3;const old=opts[at];opts[at]=q.meaning;q.fOptions=opts;if(picks[i]&&picks[i].f===old)picks[i].f=q.meaning;delete optionOrders[i+'_f'];});"+
+   "data.forEach((q,i)=>{if(!q.meaning||!Array.isArray(q.fOptions)||q.fOptions.length!==4)return;const target=norm(q.meaning);if(q.fOptions.some(o=>norm(o)===target))return;const opts=q.fOptions.slice();let at=opts.findIndex(o=>norm(o).length>=5&&(target.startsWith(norm(o))||target.includes(norm(o))));if(at<0)at=opts.findIndex(o=>norm(o).length>=5&&norm(o).startsWith(target));if(at<0){const seen=new Set();at=opts.findIndex(o=>{const k=norm(o);if(seen.has(k))return true;seen.add(k);return false;});}if(at<0)at=opts.findIndex(o=>generic.has(norm(o)));if(at<0)at=3;const old=opts[at];opts[at]=q.meaning;q.fOptions=opts;if(picks[i]&&picks[i].f===old)picks[i].f=q.meaning;delete optionOrders[i+'_f'];});"+
    "const examples={"+
     "'病院を訪れる':{example:'検査のために、来週病院を訪れます。',exampleRomaji:'Kensa no tame ni, raishū byōin o otozuremasu.',exampleFr:'Je me rendrai à l’hôpital la semaine prochaine pour un examen.'},"+
     "'後輩':{example:'新しい後輩に仕事のやり方を教えました。',exampleRomaji:'Atarashii kōhai ni shigoto no yarikata o oshiemashita.',exampleFr:'J’ai expliqué à mon nouveau junior comment faire le travail.'},"+
