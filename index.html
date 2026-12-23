@@ -468,6 +468,19 @@ appFrame.addEventListener('load',()=>{
    "data.forEach((q,i)=>{if(q.word==='文章'){q.meaning='phrase, texte';q.fOptions=['phrase, texte','paragraphe, section','conversation, dialogue','lettre, courrier'];delete optionOrders[i+'_f'];if(picks[i]&&picks[i].f==='phrase, texte,')picks[i].f=q.meaning;}});\n"+
    "saveState();render();\n"+
    "})()");
+  // Audit de cohérence : chaque question doit proposer exactement sa définition française.
+  w.eval("(function(){"+
+   "const norm=s=>String(s??'').trim().toLocaleLowerCase('fr');"+
+   "const generic=new Set(['apparence','aspect','respect','autre','autre chose','large tree','paysage','rapidement, vite']);"+
+   "data.forEach((q,i)=>{if(!q.meaning||!Array.isArray(q.fOptions)||q.fOptions.length!==4)return;const target=norm(q.meaning);if(q.fOptions.some(o=>norm(o)===target))return;const opts=q.fOptions.slice();let at=opts.findIndex(o=>norm(o).length>=5&&target.startsWith(norm(o)));if(at<0)at=opts.findIndex(o=>norm(o).length>=5&&norm(o).startsWith(target));if(at<0){const seen=new Set();at=opts.findIndex(o=>{const k=norm(o);if(seen.has(k))return true;seen.add(k);return false;});}if(at<0)at=opts.findIndex(o=>generic.has(norm(o)));if(at<0)at=3;const old=opts[at];opts[at]=q.meaning;q.fOptions=opts;if(picks[i]&&picks[i].f===old)picks[i].f=q.meaning;delete optionOrders[i+'_f'];});"+
+   "const examples={"+
+    "'病院を訪れる':{example:'検査のために、来週病院を訪れます。',exampleRomaji:'Kensa no tame ni, raishū byōin o otozuremasu.',exampleFr:'Je me rendrai à l’hôpital la semaine prochaine pour un examen.'},"+
+    "'後輩':{example:'新しい後輩に仕事のやり方を教えました。',exampleRomaji:'Atarashii kōhai ni shigoto no yarikata o oshiemashita.',exampleFr:'J’ai expliqué à mon nouveau junior comment faire le travail.'},"+
+    "'尊敬':{example:'私は努力を続ける彼を尊敬しています。',exampleRomaji:'Watashi wa doryoku o tsuzukeru kare o sonkei shite imasu.',exampleFr:'J’admire cet homme qui continue ses efforts.'},"+
+    "'確かめる':{example:'送信する前に、住所が正しいか確かめてください。',exampleRomaji:'Sōshin suru mae ni, jūsho ga tadashii ka tashikamete kudasai.',exampleFr:'Avant d’envoyer, vérifiez que l’adresse est correcte.'}"+
+   "};data.forEach(q=>{const ex=examples[q.word];if(ex&&!q.example){Object.assign(q,ex);}});"+
+   "saveState();render();"+
+  "})()");
   const fixDisplayedContent=()=>{
    const walker=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
    let node;
