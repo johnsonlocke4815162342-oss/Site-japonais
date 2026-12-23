@@ -332,7 +332,7 @@ function renderHome(){document.getElementById('homePlayerName').textContent=(pro
 function enterHome(){renderHome();showScreen('home');}
 buildAvatarGrid('avatarChoices','avatarChoice');buildAvatarGrid('onboardingAvatars','onboardAvatar');buildProfileOptions();renderProfile();
 document.getElementById('avatarFavoriteToggle').addEventListener('click',()=>{const a=Array.isArray(profile.avatarFavorites)?profile.avatarFavorites.slice():[];const i=a.indexOf(profile.avatar);if(i>=0)a.splice(i,1);else if(a.length<12)a.push(profile.avatar);profile.avatarFavorites=a;saveProfile();});
-document.getElementById('furiganaToggle').addEventListener('change',e=>{profile.furigana=e.target.checked;saveProfile();try{appFrame.contentWindow.postMessage({type:'site-japanese-settings',furigana:profile.furigana},location.origin);}catch(err){}});
+document.getElementById('furiganaToggle').addEventListener('change',e=>{profile.furigana=e.target.checked;saveProfile();try{const w=appFrame.contentWindow;if(typeof w.render==='function')w.render();}catch(err){}});
 document.getElementById('createCharacter').addEventListener('click',()=>{const name=onboardingName.value.trim();if(!name){document.getElementById('onboardingError').textContent='Entre un pseudo pour créer ton personnage.';onboardingName.focus();return;}profile.pseudo=name.slice(0,20);profile.avatar=chosenAvatar;try{localStorage.setItem('japanese_site_character_created_v1','1');}catch(e){}saveProfile();enterHome();});
 document.getElementById('homeProfileBtn').addEventListener('click',()=>{openProfile();});
 document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>showScreen('learning')));
@@ -347,6 +347,26 @@ appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
   w.postMessage({type:'site-japanese-settings',furigana:profile.furigana!==false},location.origin);
+  const installLearningEnhancements=()=>{
+   const d=appFrame.contentDocument,w=appFrame.contentWindow;if(!d||!w)return;
+   if(!d.getElementById('siteFuriganaStyle')){const st=d.createElement('style');st.id='siteFuriganaStyle';st.textContent='ruby{ruby-position:over}ruby rt{font-size:.55em;color:var(--muted,#aebde1);font-weight:500}';d.head.appendChild(st);}
+   const parts={'日本':[['日','に'],['本','ほん']],'日本語':[['日','に'],['本','ほん'],['語','ご']],'学生':[['学','がく'],['生','せい']],'先生':[['先','せん'],['生','せい']],'学校':[['学','がっ'],['校','こう']],'大学':[['大','だい'],['学','がく']],'会社':[['会','かい'],['社','しゃ']],'電車':[['電','でん'],['車','しゃ']],'自転車':[['自','じ'],['転','てん'],['車','しゃ']],'友達':[['友','とも'],['達','だち']],'家族':[['家','か'],['族','ぞく']],'時間':[['時','じ'],['間','かん']],'今日':[['今','きょ'],['日','う']],'明日':[['明','あ'],['日','した']],'昨日':[['昨','きの'],['日','う']],'毎日':[['毎','まい'],['日','にち']],'毎朝':[['毎','まい'],['朝','あさ']],'毎晩':[['毎','まい'],['晩','ばん']],'勉強':[['勉','べん'],['強','きょう']],'質問':[['質','しつ'],['問','もん']],'答え':[['答','こた'],['え','え']],'意味':[['意','い'],['味','み']],'言葉':[['言','こと'],['葉','ば']],'名前':[['名','な'],['前','まえ']],'天気':[['天','てん'],['気','き']],'食事':[['食','しょく'],['事','じ']],'料理':[['料','りょう'],['理','り']],'映画':[['映','えい'],['画','が']],'音楽':[['音','おん'],['楽','がく']],'旅行':[['旅','りょ'],['行','こう']],'仕事':[['仕','し'],['事','ごと']],'病院':[['病','びょう'],['院','いん']],'病気':[['病','びょう'],['気','き']],'図書館':[['図','と'],['書','しょ'],['館','かん']],'銀行':[['銀','ぎん'],['行','こう']],'問題':[['問','もん'],['題','だい']],'練習':[['練','れん'],['習','しゅう']],'漢字':[['漢','かん'],['字','じ']],'文法':[['文','ぶん'],['法','ぽう']],'語彙':[['語','ご'],['彙','い']],'読解':[['読','どっ'],['解','かい']],'会話':[['会','かい'],['話','わ']],'試験':[['試','し'],['験','けん']],'経験':[['経','けい'],['験','けん']],'必要':[['必','ひつ'],['要','よう']],'大切':[['大','たい'],['切','せつ']],'便利':[['便','べん'],['利','り']],'有名':[['有','ゆう'],['名','めい']],'安全':[['安','あん'],['全','ぜん']],'危険':[['危','き'],['険','けん']],'東京':[['東','とう'],['京','きょう']],'大阪':[['大','おお'],['阪','さか']],'京都':[['京','きょう'],['都','と']],'富士山':[['富','ふ'],['士','じ'],['山','さん']]};
+   const makeRuby=(fragment,word,reading)=>{let p=parts[word];if(!p&&Array.from(word||'').length===1&&/[一-龯々]/u.test(word))p=[[word,reading]];if(!p)return false;p.forEach(([kanji,kana])=>{const rb=d.createElement('ruby');rb.appendChild(d.createTextNode(kanji));const rt=d.createElement('rt');rt.textContent=kana;rb.appendChild(rt);fragment.appendChild(rb);});return true;};
+   const annotate=()=>{try{
+    const q=w.eval('data[index]'),locked=w.eval('Object.prototype.hasOwnProperty.call(results,index)');if(!q)return;
+    const feedback=d.getElementById('feedback'),foot=d.querySelector('.foot');
+    let ex=feedback?.querySelector('.example');
+    if(ex&&foot){foot.insertAdjacentElement('afterend',ex);}
+    if(!locked){const stale=d.querySelector('.example');if(stale)stale.remove();}
+    if(profile.furigana===false)return;
+    const wordNode=d.getElementById('word');if(wordNode&&q.word){const f=d.createDocumentFragment();if(makeRuby(f,q.word,q.reading)){wordNode.replaceChildren(f);}}
+    const example=d.querySelector('.example .jp');if(example&&q.word){const walker=d.createTreeWalker(example,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{const text=node.nodeValue,pos=text.indexOf(q.word);if(pos<0)return;const frag=d.createDocumentFragment();frag.appendChild(d.createTextNode(text.slice(0,pos)));if(!makeRuby(frag,q.word,q.reading))return;frag.appendChild(d.createTextNode(text.slice(pos+q.word.length)));node.parentNode.replaceChild(frag,node);});}
+   }catch(e){}};
+   if(typeof w.render==='function'&&!w.render.__siteEnhanced){const original=w.render;const wrapped=function(){const result=original.apply(this,arguments);setTimeout(annotate,0);return result;};wrapped.__siteEnhanced=true;w.render=wrapped;}
+   const feedback=d.getElementById('feedback');if(feedback&&!feedback.__siteObserver){const observer=new MutationObserver(()=>setTimeout(annotate,0));observer.observe(feedback,{childList:true,subtree:true});feedback.__siteObserver=observer;}
+   annotate();
+  };
+  installLearningEnhancements();
   w.eval("(function(){const meaningIndex=data.findIndex(q=>q.word==='意味がある');if(meaningIndex>=0){const q=data[meaningIndex],oldMeaning=q.meaning;q.meaning='avoir du sens';q.fOptions=['avoir du sens','être sans importance','être ordinaire','être inutile'];q.rOptions=[...new Set(q.rOptions||[q.reading])];const saved=picks[meaningIndex];if(saved&&saved.f===oldMeaning)saved.f=q.meaning;delete optionOrders[meaningIndex+'_r'];delete optionOrders[meaningIndex+'_f'];if(results[meaningIndex]===true&&saved&&saved.r===q.reading)saved.f=q.meaning;saveState();render();}})()");
   w.eval("(function(){\n"+
    "const findAll=(word)=>data.map((q,i)=>({q,i})).filter(x=>x.q.word===word);\n"+
