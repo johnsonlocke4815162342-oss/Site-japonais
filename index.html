@@ -341,10 +341,10 @@ function setupAvatarAtelier(){
 function syncAvatarAtelierControls(){
  const custom=profile.avatarCustom||{};
  const ids={atelierFace:'faceShape',atelierHair:'hairStyle',atelierHairColor:'hairColor',atelierSkin:'skinColor',atelierOutfit:'outfitColor',atelierEyes:'eyeStyle',atelierEyeColor:'eyeColor',atelierAccessory:'accessory'};
- const defaults={faceShape:'0',hairStyle:'0',hairColor:'#30263d',skinColor:'#f2c6a0',outfitColor:'#df876e',eyeStyle:'normal',eyeColor:'#30263a',accessory:'none'};
- Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.value=custom[key]??defaults[key];});
  const value=String(profile.avatar||'jp-01'),legacy={'🦊':0,'🐼':1,'🐱':2,'🐸':3,'🐯':4,'🐰':5,'🐻':6,'🐲':7};
- const n=value.startsWith('jp-')?Math.max(0,parseInt(value.slice(3),10)-1)%36:(legacy[value]??0),type=n%12;
+ const n=value.startsWith('jp-')?Math.max(0,parseInt(value.slice(3),10)-1)%36:(legacy[value]??0),type=n%12,palette=avatarPalettes[n%avatarPalettes.length];
+ const defaults={faceShape:String(type),hairStyle:String(type),hairColor:palette[1],skinColor:palette[0],outfitColor:palette[2],eyeStyle:'normal',eyeColor:'#30263a',accessory:'none'};
+ Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.value=custom[key]??defaults[key];});
  const glasses=document.getElementById('atelierGlasses'),beard=document.getElementById('atelierBeard');
  if(glasses)glasses.checked=Object.prototype.hasOwnProperty.call(custom,'glasses')?!!custom.glasses:type===2;
  if(beard)beard.checked=Object.prototype.hasOwnProperty.call(custom,'beard')?!!custom.beard:(type===4||type===10);
