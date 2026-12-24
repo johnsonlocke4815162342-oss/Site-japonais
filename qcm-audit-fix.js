@@ -399,9 +399,8 @@
      data.filter(q=>q.word===word).forEach(q=>{
       const i=data.indexOf(q),old=q.meaning,pick=picks[i];
       q.meaning=meaning;q.fOptions=options.slice();
-      if(pick&&pick.f===old)pick.f=meaning;
+      // Conserver les réponses et résultats historiques sans les réécrire.
       delete optionOrders[i+"_f"];
-      if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===meaning)results[i]=true;
      });
     };
     setFrench("文章","phrase, texte",["phrase, texte","paragraphe, section","conversation, dialogue","lettre, courrier"]);
@@ -699,8 +698,7 @@
      const meaningIndex=data.indexOf(meaningItem),oldMeaning=meaningItem.meaning,pick=picks[meaningIndex];
      meaningItem.meaning="avoir du sens";
      meaningItem.fOptions=["avoir du sens","être sans importance","être ordinaire","être inutile"];
-     if(pick&&pick.f===oldMeaning)pick.f=meaningItem.meaning;
-     if(results[meaningIndex]===false&&pick&&pick.r===meaningItem.reading&&pick.f===meaningItem.meaning)results[meaningIndex]=true;
+     // Conserver les réponses et résultats historiques sans les réécrire.
     }
 
     const comedy=data.find(q=>q.word==="喜劇映画");
@@ -709,17 +707,7 @@
      comedy.meaning="film comique";
      comedy.fOptions[0]="film comique";
      comedy.exampleFr="Ce week-end, j'ai prévu d'aller voir un film comique au cinéma avec ma famille.";
-     if(pick&&(pick.f==="comédie"||pick.f==="film comique, comédie"))pick.f="film comique";
-     if(results[comedyIndex]===false){
-      if(pick&&pick.r===comedy.reading&&pick.f==="film comique")results[comedyIndex]=true;
-      else{
-       delete results[comedyIndex];
-       if(pick){
-        if(pick.r!==comedy.reading)delete pick.r;
-        if(pick.f!==comedy.meaning)delete pick.f;
-       }
-      }
-     }
+     // Conserver les réponses et résultats historiques sans les réécrire.
     }
 
     const hospital=data.find(q=>q.word==="病院を訪れる");
