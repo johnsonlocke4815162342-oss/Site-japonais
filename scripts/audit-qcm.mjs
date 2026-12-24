@@ -287,8 +287,8 @@ assert.deepEqual(genericFrenchIndices, [],
   "No generic template French translation may remain on visible example cards");
 const visibleGenericExampleIndices = originalGenericExampleIndices
   .filter(index => !hiddenStudentQuestionSet.has(index));
-assert.equal(visibleGenericExampleIndices.length, 513,
-  "Exactly 511 generic source examples must be repaired and visible to students");
+assert.equal(visibleGenericExampleIndices.length, 512,
+  "Exactly 512 generic source examples must be repaired and visible to students");
 for (const index of visibleGenericExampleIndices) {
   const question = data[index];
   assert.ok(question.example && !/この書類には|先生は|授業で|私も時々/.test(question.example),
