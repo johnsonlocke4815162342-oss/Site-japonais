@@ -93,6 +93,8 @@ for (const source of [index, examplePatchSource]) {
     }
   }
 }
+// Entrée source masquée aux élèves par qcm-audit-fix.js (index zéro-based).
+const hiddenStudentQuestionIndex = 1346;
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
   word: "忘る",
