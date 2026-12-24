@@ -2992,6 +2992,39 @@ if(typeof saveState==="function")saveState();
         return i;
       };
 
+      const originalReverseIndices = reverseIndices;
+      reverseIndices = function() {
+        return originalReverseIndices().filter((i) => !isHidden(i));
+      };
+      const originalReverseOptionsFor = reverseOptionsFor;
+      reverseOptionsFor = function(i, q) {
+        if (!reverseOrders[i]) {
+          const target = reverseTarget(q);
+          const candidates = data.filter((x, j) => j !== i && !isHidden(j) &&
+            !x.isGrammar && !x.isParticle && x.word && x.reading &&
+            !/[<>]/.test(x.word) && /[一-龯々]/.test(x.word) &&
+            /^[ぁ-ゖー]+$/.test(x.reading) && x.word !== q.word);
+          const ranked = candidates.sort((a, b) =>
+            Math.abs(String(a.word).length - String(q.word).length) -
+            Math.abs(String(b.word).length - String(q.word).length));
+          const chosen = [];
+          for (const x of ranked) {
+            const label = reverseTarget(x);
+            if (label !== target && !chosen.some((y) => y.label === label)) {
+              chosen.push({word:x.word,reading:x.reading,label});
+            }
+            if (chosen.length === 3) break;
+          }
+          const all = [{word:q.word,reading:q.reading,label:target}, ...chosen];
+          for (let k = all.length - 1; k > 0; k--) {
+            const z = Math.floor(Math.random() * (k + 1));
+            [all[k], all[z]] = [all[z], all[k]];
+          }
+          reverseOrders[i] = all;
+        }
+        return reverseOrders[i];
+      };
+
       const originalGoToQuestion = goToQuestion;
       goToQuestion = function(targetIdx) {
         let target = Math.max(0, Math.min(data.length - 1, Number(targetIdx) || 0));
@@ -3030,9 +3063,21 @@ if(typeof saveState==="function")saveState();
       const originalUpdateStats = updateStats;
       updateStats = function() {
         originalUpdateStats();
-        const completed = Object.keys(results).filter((key) => !isHidden(Number(key))).length;
+        const hiddenResults = Object.keys(results).filter((key) => isHidden(Number(key)));
+        const hiddenRight = hiddenResults.filter((key) => results[key]).length;
+        const hiddenWrong = hiddenResults.length - hiddenRight;
+        const done = document.getElementById("done");
+        const right = document.getElementById("right");
+        const wrong = document.getElementById("wrong");
+        if (done) done.textContent = Math.max(0, Number(done.textContent || 0) - hiddenResults.length);
+        if (right) right.textContent = Math.max(0, Number(right.textContent || 0) - hiddenRight);
+        if (wrong) wrong.textContent = Math.max(0, Number(wrong.textContent || 0) - hiddenWrong);
+        const total = document.getElementById("total");
+        if (total) total.textContent = Math.max(0, Number(total.textContent || 0) - hiddenIndices.size);
         const bar = document.getElementById("bar");
-        if (bar) bar.style.width = (completed / visibleTotal * 100) + "%";
+        if (bar && done && total) {
+          bar.style.width = (Number(done.textContent) / Math.max(1, Number(total.textContent)) * 100).toFixed(1) + "%";
+        }
       };
 
       const originalShowFinish = showFinish;
