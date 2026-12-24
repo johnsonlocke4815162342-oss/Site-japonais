@@ -8,17 +8,17 @@ const manifest = JSON.parse(read("manifest.webmanifest"));
 const sw = read("sw.js");
 
 function parseScripts(source, label) {
-  const bodies = [...source.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const bodies = [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((match) => match[1]).filter((body) => body.trim());
-  for (const [i, body] of bodies.entries()) {
-    try { new Function(body); }
-    catch (error) { throw new Error(`${label} script ${i + 1}: ${error.message}`); }
+  for (let i = 0; i < bodies.length; i++) {
+    try { new Function(bodies[i]); }
+    catch (error) { throw new Error(label + " script " + (i + 1) + ": " + error.message); }
   }
   return bodies.length;
 }
 
 function extractData(source) {
-  const match = /\\bdata\\s*=\\s*\\[/.exec(source);
+  const match = /\bdata\s*=\s*\[/.exec(source);
   assert.ok(match, "QCM data array not found");
   const start = source.indexOf("[", match.index);
   let depth = 0, inString = false, escaped = false, quote = "";
@@ -26,42 +26,48 @@ function extractData(source) {
     const ch = source[i];
     if (inString) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch === "\\") escaped = true;
       else if (ch === quote) inString = false;
       continue;
     }
-    if (ch === '"' || ch === "'" || ch === "`") {
+    if (ch === '"' || ch === "'" || ch === "\`") {
       inString = true; quote = ch; continue;
     }
     if (ch === "[") depth++;
-    if (ch === "]" && --depth === 0) {
-      return JSON.parse(source.slice(start, i + 1));
-    }
+    if (ch === "]" && --depth === 0) return JSON.parse(source.slice(start, i + 1));
   }
   throw new Error("QCM data array is incomplete");
 }
 
 const data = extractData(qcm);
 assert.equal(data.length, 1451, "Unexpected number of QCM questions");
-for (const [i, question] of data.entries()) {
+for (let i = 0; i < data.length; i++) {
+  const question = data[i];
   assert.ok(Array.isArray(question.rOptions) && question.rOptions.length === 4,
-    `Question ${i + 1}: expected four reading choices`);
+    "Question " + (i + 1) + ": expected four reading choices");
   assert.ok(Array.isArray(question.fOptions) && question.fOptions.length === 4,
-    `Question ${i + 1}: expected four French choices`);
+    "Question " + (i + 1) + ": expected four French choices");
 }
 
-const nested = [...index.matchAll(/w\\.eval\\("((?:\\\\.|[^"\\\\])*)"\\);/g)]
+const injected = [...index.matchAll(/w\.eval\("((?:\\.|[^"\\])*)"\);/g)]
   .map((match) => JSON.parse('"' + match[1] + '"'));
-for (const [i, source] of nested.entries()) {
-  try { new Function("data", "saveState", "render", "picks", "results", "optionOrders", source); }
-  catch (error) { throw new Error(`Injected patch ${i + 1}: ${error.message}`); }
+for (let i = 0; i < injected.length; i++) {
+  try {
+    new Function("data", "saveState", "render", "picks", "results", "optionOrders", injected[i]);
+  } catch (error) {
+    throw new Error("Injected patch " + (i + 1) + ": " + error.message);
+  }
 }
 
-const markup = index.replace(/<script[\\s\\S]*?<\\/script>/gi, "");
-const ids = [...markup.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+parseScripts(index, "index.html");
+parseScripts(qcm, "QCM");
+new Function(sw);
+
+const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
+const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
 assert.deepEqual([...new Set(duplicates)], [], "Duplicate HTML IDs found");
-
-new Function(sw);
 assert.equal(manifest.name, "Site japonais");
-console.log(`QA OK — ${data.length} questions, quatre choix par question, ${nested.length} scripts injectés, manifest JSON valide, service worker et scripts syntaxiquement valides, aucun ID HTML dupliqué.`);
+
+console.log("QA OK — " + data.length + " questions, quatre choix par question, " +
+  injected.length + " scripts injectés, manifest JSON valide, service worker et scripts syntaxiquement valides, aucun ID HTML dupliqué.");
