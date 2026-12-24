@@ -680,11 +680,11 @@ const contextualOptions16Check = parseAuditMap("contextualOptions16");
 assert.equal(Object.keys(contextualOptions16Check).length, 14,
   "All 14 additional contextual distractor repairs must be present");
 const lexicalCorrections17Check = parseAuditMap("lexicalCorrections17");
-assert.equal(Object.keys(lexicalCorrections17Check).length, 69,
-  "All 69 additional Japanese headword repairs must be present");
+assert.equal(Object.keys(lexicalCorrections17Check).length, 72,
+  "All 72 additional Japanese headword repairs must be present");
 const contextualOptions17Check = parseAuditMap("contextualOptions17");
-assert.equal(Object.keys(contextualOptions17Check).length, 69,
-  "All 69 additional lexical distractor sets must be present");
+assert.equal(Object.keys(contextualOptions17Check).length, 72,
+  "All 72 additional lexical distractor sets must be present");
 const genericFrenchPlaceholders = new Set([
   "apparence", "aspect", "respect", "notion", "autre", "autre chose",
   "large tree", "paysage", "rapidement, vite", "quickly", "murder",
