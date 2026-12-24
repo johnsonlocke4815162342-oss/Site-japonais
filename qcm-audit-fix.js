@@ -793,6 +793,14 @@
     const baseStats=updateGlobalStats;
     updateGlobalStats=function(){
      baseStats();
+     // Synchroniser les particules mappées avec les réponses déjà sauvegardées.
+     Object.entries(PARTICLE_INDEX_MAP).forEach(([id,mainIdx])=>{
+      if(Object.prototype.hasOwnProperty.call(results,mainIdx))particleProgress[id]=!!results[mainIdx];
+     });
+     try{localStorage.setItem(particleProgressKey,JSON.stringify(particleProgress));}catch(e){}
+     pqTotalCount=Object.keys(particleProgress).length;
+     pqOkCount=Object.values(particleProgress).filter(Boolean).length;
+     if($("pqScore"))$("pqScore").textContent="Score : "+pqOkCount+" / "+pqTotalCount;
      const mappedParticleCount=Object.keys(PARTICLE_INDEX_MAP).length;
      const extraParticleIds=Object.keys(particleProgress).filter(id=>!Object.prototype.hasOwnProperty.call(PARTICLE_INDEX_MAP,id));
      const extraParticleRight=extraParticleIds.filter(id=>particleProgress[id]).length;
