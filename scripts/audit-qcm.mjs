@@ -251,7 +251,7 @@ assert.deepEqual([...new Set(duplicates)], [], "Duplicate HTML IDs found");
 assert.equal(manifest.name, "Site japonais");
 
 // Vérifications statiques des fonctions de profil et de l’atelier avatar.
-const facesBlock = index.match(/const faces=\\[([\\s\\S]*?)\\];/);
+const facesBlock = index.match(/const faces=\[([\s\S]*?)\];/);
 assert.ok(facesBlock, "Avatar face-shape definitions are missing");
 const faceCount = (facesBlock[1].match(/<path/g) || []).length;
 assert.equal(faceCount, 12, "The avatar atelier must expose twelve face shapes");
