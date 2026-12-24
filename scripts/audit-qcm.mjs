@@ -428,8 +428,8 @@ for (const { question, index } of mainParticleRows) {
   let usedParts = 0;
   const completedSentence = question.word.replace(/\s*\[\.{6}\]\s*/g, () => particleParts[usedParts++] || "");
   assert.equal(usedParts, particleParts.length,
+    "Particle question " + (index + 1) + " must have one blank per particle answer");
   assert.equal(completedSentence.replace(/\s+/g, ""), String(question.example || "").replace(/\s+/g, ""),
-  assert.equal(completedSentence.replace(/\\s+/g, ""), String(question.example || "").replace(/\\s+/g, ""),
     "Particle question " + (index + 1) + " example must match the filled sentence");
 }
 assert.equal(data[834].word, "新しい仕事 [......] 慣れました。",
