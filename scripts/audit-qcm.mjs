@@ -1018,12 +1018,12 @@ const suspiciousWordIndices = data.map((question, index) => index).filter((index
   data[index].word && !/[ぁ-ゖァ-ヺ一-龯々]/u.test(data[index].word) && /[A-Za-zÀ-ÿ]/u.test(data[index].word)
 );
 const unresolvedWordIndices = suspiciousWordIndices.filter((index) => !correctedSourceIndices.has(index));
-assert.deepEqual(unresolvedWordIndices, [998, 1349],
-  "Only question 999 (source mismatch) and question 1350 (missing image) should remain unresolved");
+assert.deepEqual(unresolvedWordIndices, [1349],
+  "Only question 1350 (missing source image) should remain unresolved in the Latin/French-only word-field scan");
 assert.equal(originalSuspiciousWordIndices.length, 77,
   "The original source audit baseline for Latin/French-only word fields must remain 77");
-assert.equal(originalSuspiciousWordIndices.length - unresolvedWordIndices.length, 75,
-  "Exactly 75 of the 77 original Latin/French-only word fields must have source-backed corrections");
+assert.equal(originalSuspiciousWordIndices.length - unresolvedWordIndices.length, 76,
+  "Exactly 76 of the 77 original Latin/French-only word fields must have source-backed corrections");
 assert.deepEqual(suspiciousWordIndices, [998, 1349],
   "Only the two source fields without a verified Japanese word may remain suspicious after corrections");
 
