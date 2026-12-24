@@ -64,10 +64,8 @@ const avatarBaseCombinations = Array.from({length:36}, (_, n) =>
   [n % 12, (n % 12 + Math.floor(n / 12) * 3) % avatarPalettes.length].join(":"));
 assert.equal(new Set(avatarBaseCombinations).size, 36,
   "All 36 unlocked base avatars must have distinct face/palette combinations");
-assert.ok(index.includes("Math.floor(n/12)*3)%avatarPalettes.length"),
-  "Avatar rendering must use the unique palette mapping");
-assert.ok(index.includes("Math.floor(n/12)*3)%avatarPalettes.length"),
-  "Avatar atelier defaults must use the same unique palette mapping");
+assert.equal((index.match(/Math\.floor\(n\/12\)\*3\)%avatarPalettes\.length/g) || []).length, 2,
+  "Avatar rendering and atelier defaults must share the unique palette mapping");
 for (const [id, expected] of Object.entries({
   atelierFace: 12,
   atelierHair: 12,
