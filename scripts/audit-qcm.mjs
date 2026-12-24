@@ -408,7 +408,7 @@ assert.ok(verified27b["930"].example.includes("猫"), "Question 931 example must
 assert.equal(verified27b["1088"].meaning, "correct, juste, exact", "Question 1089 must have a real French definition");
 assert.deepEqual(verified27b["1088"].options, ["correct, juste, exact", "faux, erroné", "certain, sûr", "agréable, amusant"],
   "Question 1089 must use four meaningful French choices");
-assert.equal(verified27b["1145"].meaning, "monnaie rendue, monnaie", "Question 1146 must retain the correct meaning of お釣り");
+assert.equal(verified27b["1145"].meaning, "monnaie rendue", "Question 1146 must retain the correct meaning of お釣り");
 assert.deepEqual(verified27b["1145"].options, ["monnaie rendue", "prix affiché", "montant total", "billet de banque"],
   "Question 1146 must not contain the placeholder answer option");
 for (const [index, fix] of Object.entries(verified27b)) {
