@@ -65,8 +65,44 @@ for (let i = 0; i < data.length; i++) {
     "Question " + (i + 1) + ": French choices are not distinct after correction");
 }
 
-const injected = [...index.matchAll(/w\.eval\("((?:\\.|[^"\\])*)"\);/g)]
-  .map((match) => JSON.parse('"' + match[1] + '"'));
+function extractInjected(source) {
+  const scripts = [];
+  let cursor = 0;
+  while (true) {
+    const call = source.indexOf("w.eval(", cursor);
+    if (call < 0) break;
+    let i = call + 7;
+    const pieces = [];
+    while (true) {
+      while (/\s/.test(source[i] || "")) i++;
+      assert.equal(source[i], '"', "Injected patches must use string literals");
+      const start = i;
+      i++;
+      let escaped = false;
+      for (; i < source.length; i++) {
+        const ch = source[i];
+        if (escaped) escaped = false;
+        else if (ch === "\\") escaped = true;
+        else if (ch === '"') break;
+      }
+      assert.ok(i < source.length, "Unterminated injected patch string");
+      pieces.push(JSON.parse(source.slice(start, i + 1)));
+      i++;
+      while (/\s/.test(source[i] || "")) i++;
+      if (source[i] === "+") { i++; continue; }
+      assert.equal(source[i], ")", "Unexpected expression in injected patch");
+      i++;
+      break;
+    }
+    scripts.push(pieces.join(""));
+    cursor = i;
+  }
+  return scripts;
+}
+
+const injected = extractInjected(index);
+assert.equal(injected.length, (index.match(/w\.eval\(/g) || []).length,
+  "Every injected patch must be parsed and checked");
 for (let i = 0; i < injected.length; i++) {
   try {
     new Function("data", "saveState", "render", "picks", "results", "optionOrders", injected[i]);
@@ -82,9 +118,9 @@ new Function(auditFix);
 
 // Les corrections de contenu ne doivent jamais réécrire ou effacer les réponses
 // et résultats déjà enregistrés par les élèves.
-assert.doesNotMatch(auditFix, /results\\s*\\[[^\\]]+\\]\\s*(?:=|delete)/,
+assert.doesNotMatch(auditFix, /results\s*\[[^\]]+\]\s*(?:=|delete)/,
   "Historical QCM results must not be rewritten by content patches");
-assert.doesNotMatch(auditFix, /delete\\s+(?:picks\\s*\\[[^\\]]+\\]|pick\\.(?:r|f))/,
+assert.doesNotMatch(auditFix, /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
   "Historical QCM answers must not be deleted by content patches");
 
 // Vérifier aussi le JavaScript réellement injecté dans l’iframe.
