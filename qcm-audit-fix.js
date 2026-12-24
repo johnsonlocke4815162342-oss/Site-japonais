@@ -2998,6 +2998,11 @@ if(typeof saveState==="function")saveState();
       };
       const originalReverseOptionsFor = reverseOptionsFor;
       reverseOptionsFor = function(i, q) {
+        const cached = reverseOrders[i];
+        if (cached && cached.some((option) => data.some((entry, j) =>
+          isHidden(j) && entry.word === option.word && entry.reading === option.reading))) {
+          delete reverseOrders[i];
+        }
         if (!reverseOrders[i]) {
           const target = reverseTarget(q);
           const candidates = data.filter((x, j) => j !== i && !isHidden(j) &&
@@ -3058,6 +3063,21 @@ if(typeof saveState==="function")saveState();
             ? "Mode français → japonais · Question " + visibleNumber + " / " + visibleTotal
             : "Question " + visibleNumber + " / " + visibleTotal;
         }
+      };
+
+      const originalRenderReverse = renderReverse;
+      renderReverse = function() {
+        originalRenderReverse();
+        const keys = Object.keys(reverseResults).filter((key) => !isHidden(Number(key)));
+        const rightCount = keys.filter((key) => reverseResults[key]).length;
+        const done = document.getElementById("done");
+        const right = document.getElementById("right");
+        const wrong = document.getElementById("wrong");
+        const bar = document.getElementById("bar");
+        if (done) done.textContent = keys.length;
+        if (right) right.textContent = rightCount;
+        if (wrong) wrong.textContent = keys.length - rightCount;
+        if (bar) bar.style.width = (keys.length / Math.max(1, visibleTotal) * 100).toFixed(1) + "%";
       };
 
       const originalUpdateStats = updateStats;
@@ -3123,6 +3143,7 @@ if(typeof saveState==="function")saveState();
         }
       });
       saveState();
+      updateStats();
       render();
     }
 
