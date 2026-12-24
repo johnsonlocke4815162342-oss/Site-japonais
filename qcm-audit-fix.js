@@ -1145,7 +1145,7 @@
      }
      
      // Trois entrées lexicales confirmées par leur lecture et leur définition.
-     const verifiedEntries17={
+     const verifiedEntries18={
       959:{word:"合う",meaning:"se rejoindre, s’unir, fusionner ; correspondre",options:["se rejoindre, s’unir, fusionner ; correspondre","se séparer, se diviser","se perdre, s’égarer","se cacher, disparaître"],example:"二つの川がここで合う。",romaji:"Futatsu no kawa ga koko de au.",fr:"Deux rivières se rejoignent ici."},
       978:{word:"結果",meaning:"résultat, conséquence",options:["résultat, conséquence","cause, origine","méthode, procédure","objectif, but"],example:"結果が出るまで、もう少し待ちましょう。",romaji:"Kekka ga deru made, mō sukoshi machimashō.",fr:"Attendons encore un peu jusqu’à ce que les résultats soient disponibles."},
       1030:{word:"謙遜語",meaning:"langage humble, expression de modestie (synonyme de 謙譲語)",options:["langage humble, expression de modestie (synonyme de 謙譲語)","langage honorifique qui valorise l’interlocuteur","langage poli neutre","langage familier"],example:"日本語では、謙遜語を使って自分の行動を控えめに表現する。",romaji:"Nihongo de wa, kenson-go o tsukatte jibun no kōdō o hikaeme ni hyōgen suru.",fr:"En japonais, on utilise des expressions modestes pour parler humblement de ses propres actions."}
