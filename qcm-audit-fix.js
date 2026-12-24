@@ -808,6 +808,7 @@
       599: ["déficit, manque, trou financier", "excédent", "bénéfice", "réserve"],
       626: ["observation (astronomique/météo)", "observation biologique", "étude géologique", "analyse historique"],
       740: ["être plein, se remplir ; atteindre son comble", "se vider", "se refroidir", "diminuer progressivement"],
+      741: ["précieux, de grande valeur", "ordinaire", "sans importance", "facile à remplacer"],
       749: ["division (unité militaire)", "service administratif", "équipe sportive", "association civile"],
       764: ["champ de bataille", "terrain de jeu", "lieu de travail", "zone de rassemblement"],
       778: ["pitoyable, honteux, lamentable", "admirable", "courageux", "impressionnant"],
@@ -849,7 +850,8 @@
       699: { word: "大盛り", reading: "おおもり", meaning: "grande portion (supplément de riz ou de nouilles)", rOptions: ["おおもり", "おおもる", "おおもりい", "おおもりょう"] },
       714: { word: "兼務", reading: "けんむ", meaning: "cumuler plusieurs fonctions", rOptions: ["けんむ", "けんにん", "けんぶ", "けんめい"] },
       735: { word: "開始", reading: "かいし", meaning: "début, commencement", rOptions: ["かいし", "かいじ", "かいさい", "かいしょ"] },
-      740: { word: "満ちる", reading: "みちる", meaning: "être plein, se remplir ; atteindre son comble", rOptions: ["みちる", "みたす", "みちた", "みつる"] }
+      740: { word: "満ちる", reading: "みちる", meaning: "être plein, se remplir ; atteindre son comble", rOptions: ["みちる", "みたす", "みちた", "みつる"] },
+      741: { meaning: "précieux, de grande valeur" }
     };
     Object.entries(lexicalCorrections).forEach(([rawIndex, correction]) => {
       const q = data[Number(rawIndex)];
