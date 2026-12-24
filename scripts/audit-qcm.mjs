@@ -389,6 +389,16 @@ assert.equal(verifiedExtraPatch["1200"].word, "自らの手でぶっ壊してや
 assert.ok(verifiedExtraPatch["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
 assert.equal(verifiedExtraPatch["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
 assert.ok(verifiedExtraPatch["1356"].example.includes("物種"), "Question 1357 example must contain 物種");
+const readingDistractorRepairs = parseAuditMap("siteJapaneseReadingDistractorRepairs_20261224");
+for (const [index, expectedReading] of [["596", "もうら"], ["665", "やまのふもと"], ["714", "けんむ"]]) {
+  const fix = readingDistractorRepairs[index];
+  assert.equal(fix.reading, expectedReading, "Question " + (Number(index) + 1) + " must have its verified reading");
+  assert.equal(fix.rOptions.length, 4);
+  assert.equal(new Set(fix.rOptions).size, 4);
+  assert.ok(fix.rOptions.includes(fix.reading));
+  assert.ok(fix.options.includes(fix.meaning));
+  assert.ok(fix.example.includes(fix.word));
+}
 const verified25 = parseAuditMap("verifiedEntries25");
 assert.equal(verified25["996"].word, "忘る", "Question 997 must retain the verified classical word 忘る");
 assert.equal(verified25["996"].reading, "わする", "Question 997 must use the verified reading わする");
