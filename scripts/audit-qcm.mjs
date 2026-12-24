@@ -370,6 +370,8 @@ assert.match(auditFix, /const hiddenResults = Object\.keys\(results\)\.filter\(\
   "Global progress must exclude old answers to blocked questions");
 assert.match(auditFix, /Number\(total\.textContent \|\| 0\) - hiddenIndices\.size/,
   "Global question total must exclude all blocked entries");
+assert.match(auditFix, /homeMeta\.textContent = total\.textContent \+ " questions • Lancer →"/,
+  "The home-page question total must match the visible global total");
 assert.match(auditFix, /Object\.keys\(reverseResults\)\.filter\(\(key\) => !isHidden\(Number\(key\)\)\)/,
   "Reverse-mode progress must exclude old answers to blocked questions");
 assert.match(auditFix, /const seekVisible\s*=\s*\(i, direction\)/,
