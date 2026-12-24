@@ -871,6 +871,16 @@ assert.ok(index.includes("id='furiganaToggle'") || index.includes('id="furiganaT
 assert.ok(index.includes('id="installBtn"'), "PWA install button is missing");
 assert.ok(index.includes("manifest.webmanifest"), "PWA manifest is not referenced");
 assert.ok(index.includes("Exercices") && index.includes("Cours"), "Main navigation labels are missing");
+assert.ok(qcm.includes('id="btnHomeCours"') && qcm.includes('id="btnHomeExercices"'),
+  "The QCM home must provide separate Cours and Exercices entry points");
+assert.ok(qcm.includes('id="coursNav"') && qcm.includes('id="exNav"'),
+  "Courses and exercises must have separate navigation hubs");
+for (const id of ["subCoursVocab", "subCoursN1", "subCoursParticles", "vocabBlock", "n1Block"]) {
+  assert.ok(qcm.includes('id="' + id + '"'), "Course section is missing " + id);
+}
+for (const id of ["tabQuiz", "tabParticles", "tabClass", "tabJlptEx"]) {
+  assert.ok(qcm.includes('id="' + id + '"'), "Exercise hub is missing " + id);
+}
 const classData = extractArray(qcm, "CLASS_DATA");
 const sourceSlangWords = ["それな", "ガチ", "ガチ勢", "ガチで"];
 assert.equal(classData.filter(question => sourceSlangWords.includes(question.word)).length, 4,
