@@ -1544,12 +1544,12 @@ if(typeof saveState==="function")saveState();
      if(!document.getElementById("feedbackTranslationToggleStyle")){
       const style=document.createElement("style");
       style.id="feedbackTranslationToggleStyle";
-      style.textContent="#feedback .translation,#classFeedback .translation,#classFeedback .n1-fr,#jlptFeedback .translation,#jlptFeedback .n1-fr{display:none}";
+      style.textContent="#feedback .translation,#classFeedback .translation,#classFeedback .n1-fr,#jlptFeedback .translation,#jlptFeedback .n1-fr,#vocabGrid .vc-fr,#vocabGrid .vc-en{display:none}";
       document.head.appendChild(style);
      }
      function decorate(container){
       if(!container)return;
-      container.querySelectorAll(".translation,.n1-fr").forEach((translation)=>{
+      container.querySelectorAll(".translation,.n1-fr,.vc-fr,.vc-en").forEach((translation)=>{
        if(translation.dataset.translationToggleReady==="1")return;
        translation.style.display="none";
        const button=document.createElement("button");
@@ -1567,7 +1567,7 @@ if(typeof saveState==="function")saveState();
        translation.dataset.translationToggleReady="1";
       });
      }
-     ["feedback","classFeedback","jlptFeedback"].forEach((id)=>{
+     ["feedback","classFeedback","jlptFeedback","vocabGrid"].forEach((id)=>{
       const container=document.getElementById(id);
       if(!container||container.dataset.translationObserverReady==="1")return;
       const observer=new MutationObserver(()=>decorate(container));
