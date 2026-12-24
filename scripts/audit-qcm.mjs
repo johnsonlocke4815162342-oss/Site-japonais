@@ -73,8 +73,8 @@ assert.ok(auditFix.includes('"Masquer la traduction"'), "Particle translation bu
 assert.ok(auditFix.includes("feedback.textContent.includes"), "Particle quiz must reveal romaji only after answer validation");
 assert.ok(auditFix.includes("translation-toggle"), "Main QCM translations must be behind a button");
 assert.ok(auditFix.includes("feedbackTranslationToggleStyle"), "Feedback translations must be hidden by default");
-assert.ok(auditFix.includes('["feedback","classFeedback","jlptFeedback"]'),
-  "Translation toggles must cover the main, class and JLPT feedback panels");
+assert.ok(auditFix.includes('["feedback","classFeedback","jlptFeedback","vocabGrid"]'),
+  "Translation toggles must cover the main, class, JLPT and vocabulary panels");
 assert.ok(auditFix.includes('["feedback","classFeedback","jlptFeedback","vocabGrid"]'),
   "Translation toggles must also cover vocabulary cards");
 assert.ok(auditFix.includes(".vc-fr,.vc-en"), "Vocabulary translations must be hidden behind a toggle");
