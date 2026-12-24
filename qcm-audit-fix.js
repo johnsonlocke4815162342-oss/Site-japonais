@@ -811,6 +811,8 @@
      particleFix162.explain="は marque le thème ; が est possible avec 運転できる pour exprimer la capacité. La construction は + を est également correcte avec 運転する.";
     }
 
+    // Le filtre 1/2/3 particules doit suivre le nombre réel de blancs/réponses.
+    PARTICLE_QUIZ.forEach(item=>{item.level=item.answers.length;});
     const particleProgressKey="site_japanese_particle_progress_v1";
     let particleProgress={};
     try{
