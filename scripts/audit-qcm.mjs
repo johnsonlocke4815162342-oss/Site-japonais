@@ -346,6 +346,35 @@ for (const [index, fix] of Object.entries(example25)) {
     "Example batch 25 entry " + index + " must not use a generic template");
 }
 
+const verifiedBatchMatches = [...auditFix.matchAll(/const (verifiedEntries\d+)=\{([\s\S]*?)\n\s*\};/g)];
+const correctedSourceIndices = new Set(Object.keys(lexicalRepairs).map(Number));
+for (const match of verifiedBatchMatches) {
+  const batch = new Function("return ({" + match[2] + "})")();
+  for (const [rawIndex, fix] of Object.entries(batch)) {
+    correctedSourceIndices.add(Number(rawIndex));
+    if (fix.options) {
+      assert.equal(fix.options.length, 4, "Question " + (Number(rawIndex) + 1) + ": verified French choices must contain four options");
+      assert.ok(fix.options.includes(fix.meaning), "Question " + (Number(rawIndex) + 1) + ": verified French meaning missing");
+      assert.equal(new Set(fix.options.map(normalize)).size, 4,
+        "Question " + (Number(rawIndex) + 1) + ": verified French choices must be distinct");
+    }
+    if (fix.rOptions) {
+      assert.equal(fix.rOptions.length, 4, "Question " + (Number(rawIndex) + 1) + ": verified reading choices must contain four options");
+      assert.equal(new Set(fix.rOptions).size, 4,
+        "Question " + (Number(rawIndex) + 1) + ": verified reading choices must be distinct");
+      if (fix.reading) assert.ok(fix.rOptions.includes(fix.reading),
+        "Question " + (Number(rawIndex) + 1) + ": verified reading missing");
+    }
+  }
+}
+if (auditFix.includes("const classicalForget=data[996]")) correctedSourceIndices.add(996);
+const suspiciousWordIndices = data.map((question, index) => index).filter((index) =>
+  data[index].word && !/[ぁ-ゖァ-ヺ一-龯々]/u.test(data[index].word) && /[A-Za-zÀ-ÿ]/u.test(data[index].word)
+);
+const unresolvedWordIndices = suspiciousWordIndices.filter((index) => !correctedSourceIndices.has(index));
+assert.deepEqual(unresolvedWordIndices, [998, 1349],
+  "Only question 999 (source mismatch) and question 1350 (missing image) should remain unresolved");
+
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
