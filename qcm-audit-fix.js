@@ -779,7 +779,39 @@
     document.querySelectorAll("p").forEach(p=>p.textContent=p.textContent.replace("クラス学校 (635)","クラス学校 ("+CLASS_DATA.length+")").replace("QCM Kanji & Particules (1452)","QCM Kanji & Particules ("+data.length+")"));
     const quizTab=$("tabQuiz");
     if(quizTab)quizTab.textContent=quizTab.textContent.replace("1452",String(data.length));
-    if(typeof saveState==="function")saveState();
+    
+     // Lot lexical vérifié : entrées dont lecture, sens et contexte concordent.
+     const verifiedEntries13={
+      954:{word:"世界",meaning:"monde, société, univers",options:["monde, société, univers","pays, région, territoire","population, habitants","planète, astre"],example:"世界のニュースを毎朝確認します。",romaji:"Sekai no nyūsu o maiasa kakunin shimasu.",fr:"Je consulte les actualités du monde chaque matin."},
+      957:{word:"寝足りる",meaning:"avoir suffisamment dormi",options:["avoir suffisamment dormi","manquer de sommeil","faire une sieste","s’endormir tard"],example:"休日はゆっくり寝て、寝足りた気がする。",romaji:"Kyūjitsu wa yukkuri nete, netarita ki ga suru.",fr:"Pendant mon jour de repos, j’ai dormi tranquillement et j’ai l’impression d’avoir assez dormi."},
+      960:{word:"画質",meaning:"qualité d’image",options:["qualité d’image","résolution sonore","taille de l’écran","vitesse de lecture"],example:"このカメラは画質がとてもいい。",romaji:"Kono kamera wa gashitsu ga totemo ii.",fr:"La qualité d’image de cet appareil photo est très bonne."},
+      962:{word:"見える",meaning:"être visible, pouvoir voir ; sembler",options:["être visible, pouvoir voir ; sembler","cacher, dissimuler","regarder fixement","montrer, faire voir"],example:"窓から海が見える。",romaji:"Mado kara umi ga mieru.",fr:"On voit la mer depuis la fenêtre."},
+      964:{word:"困る",meaning:"être embarrassé, être dans l’embarras",options:["être embarrassé, être dans l’embarras","être soulagé","être satisfait","être impressionné"],example:"財布を忘れて困った。",romaji:"Saifu o wasurete komatta.",fr:"J’étais dans l’embarras parce que j’avais oublié mon portefeuille."},
+      965:{word:"色々",meaning:"divers, varié, de toutes sortes",options:["divers, varié, de toutes sortes","identique, uniforme","simple, unique","limité, restreint"],example:"旅行で色々な町を訪れた。",romaji:"Ryokō de iroiro na machi o otozureta.",fr:"J’ai visité différentes villes pendant mon voyage."},
+      967:{word:"俺",meaning:"je, moi (familier, généralement masculin)",options:["je, moi (familier, généralement masculin)","vous (poli)","nous (collectif)","lui, cet homme"],example:"俺は自分で決める。",romaji:"Ore wa jibun de kimeru.",fr:"Je déciderai moi-même."},
+      968:{word:"気分",meaning:"humeur, état d’esprit, sensation",options:["humeur, état d’esprit, sensation","souvenir, mémoire","opinion, jugement","habitude, coutume"],example:"今日は気分がいい。",romaji:"Kyō wa kibun ga ii.",fr:"Aujourd’hui, je suis de bonne humeur."},
+      971:{word:"怒った顔",meaning:"visage en colère, air fâché",options:["visage en colère, air fâché","visage souriant","air surpris","visage fatigué"],example:"彼は怒った顔でこちらを見た。",romaji:"Kare wa okotta kao de kochira o mita.",fr:"Il nous a regardés d’un air fâché."},
+      972:{word:"怒る",meaning:"se mettre en colère, gronder",options:["se mettre en colère, gronder","se réjouir, célébrer","s’excuser, regretter","se calmer, se détendre"],example:"先生は遅刻した学生を怒った。",romaji:"Sensei wa chikoku shita gakusei o okotta.",fr:"Le professeur a grondé l’élève qui était en retard."},
+      973:{word:"喜劇映画",meaning:"film comique",options:["film comique","film dramatique","documentaire","film d’aventure"],example:"家族と喜劇映画を見た。",romaji:"Kazoku to kigeki eiga o mita.",fr:"J’ai regardé un film comique avec ma famille."},
+      974:{word:"喜劇的",meaning:"comique, burlesque",options:["comique, burlesque","tragique, dramatique","sérieux, solennel","réaliste, fidèle"],example:"その場面は少し喜劇的だった。",romaji:"Sono bamen wa sukoshi kigekiteki datta.",fr:"Cette scène était assez comique."},
+      975:{word:"喜劇",meaning:"comédie, genre comique",options:["comédie, genre comique","tragédie","drame historique","documentaire"],example:"喜劇は人を笑わせる演劇の一種だ。",romaji:"Kigeki wa hito o warawaseru engeki no isshu da.",fr:"La comédie est un genre théâtral destiné à faire rire."},
+      977:{word:"意味がある",meaning:"avoir du sens, avoir une signification",options:["avoir du sens, avoir une signification","être inutile","être sans importance","être ordinaire"],example:"毎日練習することには意味がある。",romaji:"Mainichi renshū suru koto ni wa imi ga aru.",fr:"S’entraîner chaque jour a du sens."},
+      980:{word:"魔法使い",meaning:"magicien, sorcier, magicienne",options:["magicien, sorcier, magicienne","médecin","aventurier","enseignant"],example:"物語に魔法使いが登場する。",romaji:"Monogatari ni mahōtsukai ga tōjō suru.",fr:"Un magicien apparaît dans l’histoire."},
+      981:{word:"写真",meaning:"photographie, photo",options:["photographie, photo","dessin, illustration","vidéo, enregistrement","peinture, tableau"],example:"旅行先で家族の写真を撮った。",romaji:"Ryokōsaki de kazoku no shashin o totta.",fr:"J’ai pris une photo de ma famille pendant le voyage."},
+      983:{word:"終わる",meaning:"finir, se terminer, prendre fin",options:["finir, se terminer, prendre fin","commencer, débuter","continuer, se poursuivre","reprendre, recommencer"],example:"授業は午後三時に終わる。",romaji:"Jugyō wa gogo sanji ni owaru.",fr:"Les cours se terminent à quinze heures."},
+      984:{word:"散る",meaning:"tomber, se disperser (fleurs, feuilles)",options:["tomber, se disperser (fleurs, feuilles)","fleurir, s’épanouir","pousser, germer","se faner sur place"],example:"春になると桜の花が散る。",romaji:"Haru ni naru to sakura no hana ga chiru.",fr:"Au printemps, les fleurs de cerisier tombent."},
+      986:{word:"話す",meaning:"parler, discuter",options:["parler, discuter","écouter attentivement","écrire, rédiger","lire à voix haute"],example:"友達と日本語で話す。",romaji:"Tomodachi to Nihongo de hanasu.",fr:"Je parle japonais avec mes amis."},
+      987:{word:"咲く",meaning:"fleurir, s’épanouir",options:["fleurir, s’épanouir","se faner","tomber, se disperser","se flétrir"],example:"庭に赤い花が咲いた。",romaji:"Niwa ni akai hana ga saita.",fr:"Des fleurs rouges ont éclos dans le jardin."},
+      988:{word:"撮る",meaning:"prendre (une photo), filmer, enregistrer",options:["prendre (une photo), filmer, enregistrer","dessiner, peindre","regarder, observer","imprimer, publier"],example:"旅行中に動画を撮った。",romaji:"Ryokōchū ni dōga o totta.",fr:"J’ai filmé une vidéo pendant le voyage."},
+      989:{word:"大丈夫",meaning:"aller bien, ne pas avoir de problème ; ça va",options:["aller bien, ne pas avoir de problème ; ça va","être dangereux","être impossible","être incertain"],example:"もう大丈夫です。",romaji:"Mō daijōbu desu.",fr:"Tout va bien maintenant."}
+     };
+     Object.entries(verifiedEntries13).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
+     if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
     render();
