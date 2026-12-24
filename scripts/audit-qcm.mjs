@@ -431,13 +431,6 @@ assert.ok(verified26["1178"].example.includes("消する"), "Question 1179 examp
 assert.equal(verified26["1400"].word, "紛", "Question 1401 must retain the kanji 紛");
 assert.equal(verified26["1400"].reading, "ふん", "Question 1401 must use the verified on-reading ふん");
 assert.ok(verified26["1400"].example.includes("紛糾"), "Question 1401 example must contain a valid compound with 紛");
-const verified26 = parseAuditMap("verifiedEntries26");
-assert.equal(verified26["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
-assert.equal(verified24["1178"].reading, "しょうする", "Question 1179 must use the dictionary reading しょうする");
-assert.ok(verified24["1178"].example.includes("消する"), "Question 1179 example must contain the target verb");
-assert.equal(verified26["1400"].word, "紛", "Question 1401 must retain the kanji 紛");
-assert.equal(verified24["1400"].reading, "ふん", "Question 1401 must use the verified on-reading ふん");
-assert.ok(verified24["1400"].example.includes("紛糾"), "Question 1401 example must contain a valid compound with 紛");
 assert.equal(data[923].word, "温", "Question 924 is the verified 温（ぬく） entry");
 assert.equal(data[923].reading, "ぬく", "Question 924 must retain the reading ぬく");
 assert.equal(data[1014].word, "温", "Question 1015 must restore the Japanese target word 温");
