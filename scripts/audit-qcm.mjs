@@ -71,7 +71,7 @@ assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove du
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
 assert.ok(auditFix.includes("Object.entries(PARTICLE_INDEX_MAP)"), "Existing saved particle answers must be synchronized with particle progress");
 assert.ok(auditFix.includes("item.level=item.answers.length"), "Particle filters must use the actual number of blanks");
-assert.ok(auditFix.includes('particleFix58.q="先生 [......] 宿題 [......] 出します。"'), "The duplicate generated particle question must be replaced");
+assert.ok(auditFix.includes('particleFix58.q="先生 [......] 宿題 [......] 提出します。"'), "The duplicate generated particle question must be replaced with natural submission wording");
 assert.ok(auditFix.includes("particleFix161.level=1"), "The malformed one-particle PDF question must be corrected");
 assert.ok(auditFix.includes('particleFix162.alt="は、を"'), "The accepted alternative particle construction must be preserved");
 const particleBlankCount = (item) => (item.q.match(/\\[\\.\\.\\.\\.\\.\\.\\]/g) || []).length;
