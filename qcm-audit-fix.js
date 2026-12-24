@@ -1504,7 +1504,7 @@
      const verifiedEntries27={
       930:{word:"猫",reading:"ねこ",meaning:"chat",rOptions:["ねこ","いぬ","うま","うさぎ"],options:["chat","chien","cheval","lapin"],example:"猫が窓のそばで昼寝をしています。",romaji:"Neko ga mado no soba de hirune o shite imasu.",fr:"Le chat fait la sieste près de la fenêtre."},
       1088:{word:"正しい",reading:"ただしい",meaning:"correct, juste, exact",rOptions:["ただしい","ただす","たしか","たのしい"],options:["correct, juste, exact","faux, erroné","certain, sûr","agréable, amusant"],example:"この答えは正しいです。",romaji:"Kono kotae wa tadashii desu.",fr:"Cette réponse est correcte."},
-      1145:{word:"お釣り",reading:"おつり",meaning:"monnaie rendue, monnaie",rOptions:["おつり","おつかい","つりあい","おつとめ"],options:["monnaie rendue","prix affiché","montant total","billet de banque"],example:"千円を払って、三百円のお釣りをもらいました。",romaji:"Sen-en o haratte, sanbyaku-en no otsuri o moraimashita.",fr:"J’ai payé 1 000 yens et reçu 300 yens de monnaie."}
+      1145:{word:"お釣り",reading:"おつり",meaning:"monnaie rendue",rOptions:["おつり","おつかい","つりあい","おつとめ"],options:["monnaie rendue","prix affiché","montant total","billet de banque"],example:"千円を払って、三百円のお釣りをもらいました。",romaji:"Sen-en o haratte, sanbyaku-en no otsuri o moraimashita.",fr:"J’ai payé 1 000 yens et reçu 300 yens de monnaie."}
      };
      Object.entries(verifiedEntries27).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
