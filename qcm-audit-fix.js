@@ -1946,26 +1946,6 @@
       "げい"
     ]
   },
-  "1099": {
-    "word": "日間",
-    "reading": "にっかん",
-    "meaning": "durée de X jours ; pendant X jours",
-    "options": [
-      "durée de X jours ; pendant X jours",
-      "heure de la journée",
-      "date de début",
-      "jour de la semaine"
-    ],
-    "example": "日本には三日間滞在する予定です。",
-    "romaji": "Nihon ni wa mikka-kan taizai suru yotei desu.",
-    "fr": "Je prévois de séjourner trois jours au Japon.",
-    "rOptions": [
-      "にっかん",
-      "かい",
-      "ぬすむ",
-      "ゆうきゅう"
-    ]
-  },
   "1101": {
     "word": "人気",
     "reading": "にんき",
