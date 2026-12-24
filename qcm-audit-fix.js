@@ -1168,7 +1168,7 @@
       1030:{word:"謙遜語",meaning:"langage humble, expression de modestie (synonyme de 謙譲語)",options:["langage humble, expression de modestie (synonyme de 謙譲語)","langage honorifique qui valorise l’interlocuteur","langage poli neutre","langage familier"],example:"日本語では、謙遜語を使って自分の行動を控えめに表現する。",romaji:"Nihongo de wa, kenson-go o tsukatte jibun no kōdō o hikaeme ni hyōgen suru.",fr:"En japonais, on utilise des expressions modestes pour parler humblement de ses propres actions."}
      };
      // Exemples contextualisés supplémentaires — lot 16.
-     const exampleBatch19={
+     const exampleBatch20={
       932:{example:"彼は自分をその分野の専門家と称しています。",romaji:"Kare wa jibun o sono bunya no senmonka to shō shite imasu.",fr:"Il se présente comme un spécialiste de ce domaine."},
       1072:{example:"生物の授業で、精子の役割について学びました。",romaji:"Seibutsu no jugyō de, seishi no yakuwari ni tsuite manabimashita.",fr:"En cours de biologie, nous avons étudié le rôle des spermatozoïdes."},
       1081:{example:"古い物語には、骸が見つかったという話が出てきます。",romaji:"Furui monogatari ni wa, mukuro ga mitsukatta to iu hanashi ga dete kimasu.",fr:"Dans les vieux récits, on trouve des histoires où une dépouille est découverte."},
@@ -1180,7 +1180,7 @@
       1198:{example:"会議で自分の立ち位置を説明するのは難しい。",romaji:"Kaigi de jibun no tachīchi o setsumei suru no wa muzukashii.",fr:"Il est difficile d’expliquer sa position lors d’une réunion."},
       1223:{example:"「くたばれ」は非常に乱暴な言葉なので、使わないほうがいいです。",romaji:"“Kutabare” wa hijō ni ranbō na kotoba na node, tsukawanai hō ga ii desu.",fr:"« Crève » est une expression extrêmement grossière ; mieux vaut ne pas l’utiliser."}
      };
-     Object.entries(exampleBatch19).forEach(([rawIndex,example])=>{
+     Object.entries(exampleBatch20).forEach(([rawIndex,example])=>{
       const q=data[Number(rawIndex)];if(!q)return;
       q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
      });
