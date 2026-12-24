@@ -1476,6 +1476,17 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     const verifiedEntries25={
+      996:{word:"忘る",reading:"わする",meaning:"oublier, perdre de mémoire (forme ancienne/littéraire)",rOptions:["わする","わすれる","わすら","わするう"],options:["oublier, perdre de mémoire (forme ancienne/littéraire)","se souvenir, garder en mémoire","perdre ou égarer un objet","effacer, supprimer volontairement"],example:"初心忘るべからず。",romaji:"Shoshin wasuru bekarazu.",fr:"Il ne faut jamais oublier son idéal de départ."},
+      998:{word:"意地悪",reading:"いじわる",meaning:"méchanceté, malveillance ; méchant, malveillant, désagréable",rOptions:["いじわる","いじる","いじわるい","いしわる"],options:["méchanceté, malveillance ; méchant, malveillant, désagréable","taquinerie, plaisanterie","colère, irritation","politesse, courtoisie"],example:"彼は人に意地悪をすることがある。",romaji:"Kare wa hito ni ijiwaru o suru koto ga aru.",fr:"Il lui arrive d’être méchant avec les autres."}
+     };
+     Object.entries(verifiedEntries25).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
