@@ -967,6 +967,23 @@
       978:{word:"結果",meaning:"résultat, conséquence",options:["résultat, conséquence","cause, origine","méthode, procédure","objectif, but"],example:"結果が出るまで、もう少し待ちましょう。",romaji:"Kekka ga deru made, mō sukoshi machimashō.",fr:"Attendons encore un peu jusqu’à ce que les résultats soient disponibles."},
       1030:{word:"謙遜語",meaning:"langage humble, expression de modestie (synonyme de 謙譲語)",options:["langage humble, expression de modestie (synonyme de 謙譲語)","langage honorifique qui valorise l’interlocuteur","langage poli neutre","langage familier"],example:"日本語では、謙遜語を使って自分の行動を控えめに表現する。",romaji:"Nihongo de wa, kenson-go o tsukatte jibun no kōdō o hikaeme ni hyōgen suru.",fr:"En japonais, on utilise des expressions modestes pour parler humblement de ses propres actions."}
      };
+     // Exemples contextualisés supplémentaires — lot 16.
+     const exampleBatch16={
+      932:{example:"彼は自分をその分野の専門家と称しています。",romaji:"Kare wa jibun o sono bunya no senmonka to shō shite imasu.",fr:"Il se présente comme un spécialiste de ce domaine."},
+      1072:{example:"生物の授業で、精子の役割について学びました。",romaji:"Seibutsu no jugyō de, seishi no yakuwari ni tsuite manabimashita.",fr:"En cours de biologie, nous avons étudié le rôle des spermatozoïdes."},
+      1081:{example:"古い物語には、骸が見つかったという話が出てきます。",romaji:"Furui monogatari ni wa, mukuro ga mitsukatta to iu hanashi ga dete kimasu.",fr:"Dans les vieux récits, on trouve des histoires où une dépouille est découverte."},
+      1087:{example:"この紙は薄いので、丁寧に扱ってください。",romaji:"Kono kami wa usui node, teinei ni atsukatte kudasai.",fr:"Ce papier est fin, veuillez le manipuler avec précaution."},
+      1099:{example:"日本には三日間滞在する予定です。",romaji:"Nihon ni mikkakan taizai suru yotei desu.",fr:"Je prévois de séjourner trois jours au Japon."},
+      1120:{example:"古い電気コードは、発火の原因になることがあります。",romaji:"Furui denki kōdo wa, hakka no gen'in ni naru koto ga arimasu.",fr:"Un vieux câble électrique peut parfois provoquer un départ de feu."},
+      1159:{example:"「氵」は、漢字の偏としてよく使われます。",romaji:"“Sanzui” wa, kanji no hen to shite yoku tsukawaremasu.",fr:"Le radical 氵 est souvent utilisé comme élément placé à gauche dans les kanji."},
+      1192:{example:"彼は「ろくでなしが」と言われて、ひどく傷つきました。",romaji:"Kare wa “rokudenashi ga” to iwarete, hidoku kizutsukimashita.",fr:"Il a été profondément blessé quand on l’a traité de vaurien."},
+      1198:{example:"会議で自分の立ち位置を説明するのは難しい。",romaji:"Kaigi de jibun no tachīchi o setsumei suru no wa muzukashii.",fr:"Il est difficile d’expliquer sa position lors d’une réunion."},
+      1223:{example:"「くたばれ」は非常に乱暴な言葉なので、使わないほうがいいです。",romaji:"“Kutabare” wa hijō ni ranbō na kotoba na node, tsukawanai hō ga ii desu.",fr:"« Crève » est une expression extrêmement grossière ; mieux vaut ne pas l’utiliser."}
+     };
+     Object.entries(exampleBatch16).forEach(([rawIndex,example])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
+     });
      Object.entries(verifiedEntries17).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
