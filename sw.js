@@ -25,20 +25,19 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
   const cached=await cache.match(request);
-  const network=fetch(request).then(response=>{
-   if(response&&response.ok&&response.type==='basic')cache.put(request,response.clone());
+  try{
+   const response=await fetch(request);
+   if(response&&response.ok&&response.type==='basic'){
+    await cache.put(request,response.clone());
+   }
    return response;
-  }).catch(()=>null);
-  if(cached){
-   event.waitUntil(network.then(()=>undefined));
-   return cached;
+  }catch(error){
+   if(cached)return cached;
+   return new Response('Cette ressource n’est pas disponible hors connexion.',{
+    status:503,
+    statusText:'Offline',
+    headers:{'Content-Type':'text/plain; charset=utf-8'}
+   });
   }
-  const response=await network;
-  if(response)return response;
-  return new Response('Cette ressource n’est pas disponible hors connexion.',{
-   status:503,
-   statusText:'Offline',
-   headers:{'Content-Type':'text/plain; charset=utf-8'}
-  });
  })());
 });
