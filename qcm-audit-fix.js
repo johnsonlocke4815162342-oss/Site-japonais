@@ -1184,6 +1184,62 @@
       const q=data[Number(rawIndex)];if(!q)return;
       q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
      });
+     // Exemples contextualisés supplémentaires — lot 19.
+     const exampleBatch19={
+      1333:{example:"未成年の学生は、保護者の同意が必要な場合があります。",romaji:"Miseinen no gakusei wa, hogosha no dōi ga hitsuyō na baai ga arimasu.",fr:"Les élèves mineurs peuvent avoir besoin de l’accord de leurs responsables légaux."},
+      1335:{meaning:"frais, récent, nouveau",options:["frais, récent, nouveau","ancien, périmé","habituel, ordinaire","artificiel, fabriqué"],example:"市場で新鮮な野菜を買いました。",romaji:"Ichiba de shinsen na yasai o kaimashita.",fr:"J’ai acheté des légumes frais au marché."},
+      1336:{reading:"ゆううつ",rOptions:["ゆううつ","ゆうつ","ゆういつ","ゆううち"],meaning:"mélancolique, morose, déprimé",options:["mélancolique, morose, déprimé","joyeux, enthousiaste","calme, détendu","surpris, étonné"],example:"雨の日が続くと、少し憂鬱になります。",romaji:"Ame no hi ga tsuzuku to, sukoshi yūutsu ni narimasu.",fr:"Quand les jours de pluie se succèdent, je deviens un peu mélancolique."},
+      1337:{meaning:"éloge, louange, admiration",options:["éloge, louange, admiration","critique, reproche","plainte, accusation","moquerie, ironie"],example:"彼の努力は、多くの人から称賛されました。",romaji:"Kare no doryoku wa, ōku no hito kara shōsan saremashita.",fr:"Ses efforts ont été salués par de nombreuses personnes."},
+      1338:{example:"彼女はいつもお洒落な服を着ています。",romaji:"Kanojo wa itsumo oshare na fuku o kite imasu.",fr:"Elle porte toujours des vêtements élégants."},
+      1339:{example:"山道を歩くときは、落石に注意してください。",romaji:"Yamamichi o aruku toki wa, rakuseki ni chūi shite kudasai.",fr:"Soyez attentif aux chutes de pierres lorsque vous marchez sur un sentier de montagne."},
+      1340:{example:"使い終わった道具を、棚に仕舞いました。",romaji:"Tsukai owatta dōgu o, tana ni shimaimashita.",fr:"J’ai rangé les outils sur l’étagère après les avoir utilisés."},
+      1341:{example:"そういえば、明日は日本語のテストでしたね。",romaji:"Sō ieba, ashita wa Nihongo no tesuto deshita ne.",fr:"Au fait, demain, nous avons bien un test de japonais."},
+      1342:{example:"この時計は古いですが、まだ正しく動きます。",romaji:"Kono tokei wa furui desu ga, mada tadashiku ugokimasu.",fr:"Cette montre est ancienne, mais elle fonctionne encore correctement."},
+      1344:{example:"来月、駅の近くに引っ越しします。",romaji:"Raigetsu, eki no chikaku ni hikkoshi shimasu.",fr:"Le mois prochain, je déménage près de la gare."},
+      1345:{example:"この映画の主役は、若い俳優です。",romaji:"Kono eiga no shuyaku wa, wakai haiyū desu.",fr:"Le rôle principal de ce film est joué par un jeune acteur."},
+      1347:{example:"「学校」は二つの漢字からできた熟語です。",romaji:"“Gakkō” wa futatsu no kanji kara dekita jukugo desu.",fr:"« 学校 » est un mot composé de deux kanji."},
+      1348:{example:"彼女の表情から、うれしい気持ちが伝わりました。",romaji:"Kanojo no hyōjō kara, ureshii kimochi ga tsutawarimashita.",fr:"Son expression du visage laissait voir sa joie."},
+      1350:{reading:"ふんいきづくり",rOptions:["ふんいきづくり","ふいんきづくり","ふんきづくり","ふんいきつくり"],example:"照明を工夫して、落ち着いた雰囲気づくりをしました。",romaji:"Shōmei o kufū shite, ochitsuita fun'iki-zukuri o shimashita.",fr:"J’ai travaillé l’éclairage pour créer une atmosphère apaisante."},
+      1351:{example:"旅行のために、毎月少しずつ貯金しています。",romaji:"Ryokō no tame ni, maitsuki sukoshi zutsu chokin shite imasu.",fr:"J’économise un peu chaque mois pour mon voyage."},
+      1352:{reading:"りゅうこう",rOptions:["りゅうこう","りゅこう","りゅうごう","りゅうこ"],meaning:"mode, tendance, phénomène en vogue ; épidémie",options:["mode, tendance, phénomène en vogue ; épidémie","tradition, coutume ancienne","souvenir, mémoire","prévision, estimation"],example:"今年は、ゆったりした服が流行しています。",romaji:"Kotoshi wa, yuttari shita fuku ga ryūkō shite imasu.",fr:"Cette année, les vêtements amples sont à la mode."},
+      1353:{example:"根拠のない噂を広めないでください。",romaji:"Konkyo no nai uwasa o hiromenaide kudasai.",fr:"Veuillez ne pas répandre de rumeurs sans fondement."},
+      1354:{example:"彼は重い箱を軽々と持ち上げました。",romaji:"Kare wa omoi hako o karugaru to mochiagemashita.",fr:"Il a soulevé le lourd carton sans effort."},
+      1355:{example:"来週、会社の面接を受ける予定です。",romaji:"Raishū, kaisha no mensetsu o ukeru yotei desu.",fr:"Je dois passer un entretien d’embauche la semaine prochaine."},
+      1357:{example:"彼女の小さな仕草が、ずっと印象に残っています。",romaji:"Kanojo no chiisana shigusa ga, zutto inshō ni nokotte imasu.",fr:"Ses petits gestes m’ont laissé un souvenir durable."},
+      1358:{example:"彼女は上品な言葉遣いをします。",romaji:"Kanojo wa jōhin na kotづかい o shimasu.",fr:"Elle s’exprime avec élégance."},
+      1359:{example:"快速に乗れば、次の駅まで早く着きます。",romaji:"Kaisoku ni noreba, tsugi no eki made hayaku tsukimasu.",fr:"En prenant le train rapide, on arrive plus vite à la prochaine gare."},
+      1360:{example:"京都では、伝統的な旅館に泊まりました。",romaji:"Kyōto de wa, dentōteki na ryokan ni tomarimashita.",fr:"À Kyoto, j’ai séjourné dans une auberge japonaise traditionnelle."},
+      1361:{example:"急ぎの書類を速達で送りました。",romaji:"Isogi no shorui o sokutatsu de okurimashita.",fr:"J’ai envoyé les documents urgents en courrier express."},
+      1362:{example:"この会社は自動車を海外へ輸出しています。",romaji:"Kono kaisha wa jidōsha o kaigai e yushutsu shite imasu.",fr:"Cette entreprise exporte des voitures à l’étranger."},
+      1363:{example:"日本はさまざまな食品を海外から輸入しています。",romaji:"Nihon wa samazama na shokuhin o kaigai kara yunyū shite imasu.",fr:"Le Japon importe différents produits alimentaires depuis l’étranger."},
+      1364:{example:"内容を確認してから、メールを送信してください。",romaji:"Naiyō o kakunin shite kara, mēru o sōshin shite kudasai.",fr:"Veuillez vérifier le contenu avant d’envoyer le courriel."},
+      1365:{example:"この店は一定額以上の注文なら送料が無料です。",romaji:"Kono mise wa ittei-gaku ijō no chūmon nara sōryō ga muryō desu.",fr:"Dans ce magasin, la livraison est gratuite pour les commandes dépassant un certain montant."},
+      1366:{example:"文法の基礎をしっかり勉強しましょう。",romaji:"Bunpō no kiso o shikkari benkyō shimashō.",fr:"Étudions sérieusement les bases de la grammaire."},
+      1367:{reading:"ぼんおどり",rOptions:["ぼんおどり","ぼのどり","ぼんどおり","ぼんおど"],example:"夏祭りで盆踊りに参加しました。",romaji:"Natsu-matsuri de bon-odori ni sanka shimashita.",fr:"J’ai participé à la danse Bon pendant le festival d’été."},
+      1368:{example:"昔話には、魑魅魍魎が登場することがあります。",romaji:"Mukashibanashi ni wa, chimimōryō ga tōjō suru koto ga arimasu.",fr:"Des esprits monstrueux apparaissent parfois dans les contes anciens."},
+      1369:{example:"週末は普通、家でゆっくり過ごします。",romaji:"Shūmatsu wa futsū, ie de yukkuri sugoshimasu.",fr:"Le week-end, je me repose généralement tranquillement à la maison."},
+      1370:{reading:"ころ",rOptions:["ころ","ごろ","こる","ころう"],example:"子どもの頃、よく公園で遊びました。",romaji:"Kodomo no koro, yoku kōen de asobimashita.",fr:"Quand j’étais enfant, je jouais souvent au parc."},
+      1371:{example:"そろそろ出発する頃合いです。",romaji:"Sorosoro shuppatsu suru koroai desu.",fr:"C’est bientôt le bon moment pour partir."},
+      1372:{example:"近頃、朝晩は涼しくなりました。",romaji:"Chikagoro, asaban wa suzushiku narimashita.",fr:"Ces derniers temps, les matinées et les soirées sont devenues fraîches."},
+      1373:{example:"この店には、手頃な値段の商品がたくさんあります。",romaji:"Kono mise ni wa, tegoro na nedan no shōhin ga takusan arimasu.",fr:"Ce magasin propose de nombreux articles à des prix abordables."},
+      1374:{example:"毎朝同じ時間に基礎体温を記録しています。",romaji:"Maiasa onaji jikan ni kiso taion o kiroku shite imasu.",fr:"Je note ma température basale à la même heure chaque matin."},
+      1375:{example:"統計では、基礎率を考慮することが大切です。",romaji:"Tōkei de wa, kisoritsu o kōryo suru koto ga taisetsu desu.",fr:"En statistique, il est important de prendre en compte le taux de base."},
+      1376:{example:"信頼は、良い人間関係の礎です。",romaji:"Shinrai wa, yoi ningen kankei no ishizue desu.",fr:"La confiance est le fondement de bonnes relations humaines."},
+      1377:{example:"数学基礎論では、数学の前提や論理を研究します。",romaji:"Sūgaku kisoron de wa, sūgaku no zentei ya ronri o kenkyū shimasu.",fr:"Les fondements des mathématiques étudient les prémisses et la logique des mathématiques."},
+      1378:{example:"物事を一つずつ整理して考えましょう。",romaji:"Monogoto o hitotsu zutsu seiri shite kangaemashō.",fr:"Organisons les choses et réfléchissons-y une par une."},
+      1379:{example:"問題の本質を見極める必要があります。",romaji:"Mondai no honshitsu o mikiwameru hitsuyō ga arimasu.",fr:"Il faut cerner la nature profonde du problème."},
+      1380:{example:"両国は対話によって紛争の解決を目指しています。",romaji:"Ryōkoku wa taiwa ni yotte funsō no kaiketsu o mezashite imasu.",fr:"Les deux pays cherchent à résoudre le conflit par le dialogue."},
+      1386:{example:"申請書には、通称名も記入できます。",romaji:"Shinseisho ni wa, tsūshōmei mo kinyū dekimasu.",fr:"Il est également possible d’inscrire son nom d’usage sur le formulaire."},
+      1388:{example:"長年の努力が認められて、彼は昇進しました。",romaji:"Naganen no doryoku ga mitomerarete, kare wa shōshin shimashita.",fr:"Ses efforts de longue date ont été reconnus et il a été promu."},
+      1389:{example:"この動画サイトの登録者が増えています。",romaji:"Kono dōga saito no tōrokusha ga fuete imasu.",fr:"Le nombre d’abonnés de ce site vidéo augmente."}
+     };
+     Object.entries(exampleBatch19).forEach(([rawIndex,fix])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      if(fix.reading)q.reading=fix.reading;
+      if(fix.rOptions)q.rOptions=fix.rOptions.slice();
+      if(fix.meaning){q.meaning=fix.meaning;q.fOptions=fix.options.slice();delete optionOrders[rawIndex+"_f"];}
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+     });
      Object.entries(verifiedEntries18).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
