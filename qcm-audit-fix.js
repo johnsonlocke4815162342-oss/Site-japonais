@@ -2472,6 +2472,87 @@ if(typeof saveState==="function")saveState();
       if(id==="vocabGrid")decorateVocabularyCards(container);
      });
     })();
+    if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data) && data[1346]) {
+      window.__siteJapaneseStudentSafeHide = true;
+      const hiddenIndex = 1346;
+      data[hiddenIndex].excludedForStudents = true;
+      data[hiddenIndex].isGrammar = true;
+      delete picks[hiddenIndex];
+      delete results[hiddenIndex];
+      delete reversePicks[hiddenIndex];
+      delete reverseResults[hiddenIndex];
+      delete optionOrders[hiddenIndex + "_r"];
+      delete optionOrders[hiddenIndex + "_f"];
+      delete reverseOrders[hiddenIndex];
+
+      const visibleTotal = data.length - 1;
+      const isHidden = (i) => i === hiddenIndex;
+      const seekVisible = (i, direction) => {
+        while (i >= 0 && i < data.length && isHidden(i)) i += direction;
+        return i;
+      };
+
+      const originalGoToQuestion = goToQuestion;
+      goToQuestion = function(targetIdx) {
+        let target = Math.max(0, Math.min(data.length - 1, Number(targetIdx) || 0));
+        if (isHidden(target)) target = seekVisible(target, target >= index ? 1 : -1);
+        if (target < 0 || target >= data.length) return;
+        return originalGoToQuestion(target);
+      };
+
+      const originalRender = render;
+      let lastVisibleIndex = index;
+      render = function() {
+        if (isHidden(index)) {
+          const direction = index >= lastVisibleIndex ? 1 : -1;
+          const target = seekVisible(index, direction);
+          if (target < 0 || target >= data.length) {
+            if (direction > 0) showFinish();
+            return;
+          }
+          index = target;
+        }
+        lastVisibleIndex = index;
+        originalRender();
+        const visibleNumber = index + 1 - (index > hiddenIndex ? 1 : 0);
+        const counter = document.getElementById("counter");
+        if (counter) {
+          counter.textContent = reverseMode
+            ? "Mode français → japonais · Question " + visibleNumber + " / " + visibleTotal
+            : "Question " + visibleNumber + " / " + visibleTotal;
+        }
+      };
+
+      const originalUpdateStats = updateStats;
+      updateStats = function() {
+        originalUpdateStats();
+        const completed = Object.keys(results).filter((key) => !isHidden(Number(key))).length;
+        const bar = document.getElementById("bar");
+        if (bar) bar.style.width = (completed / visibleTotal * 100) + "%";
+      };
+
+      const originalBuildDropdown = buildDropdown;
+      buildDropdown = function() {
+        originalBuildDropdown();
+        const select = document.getElementById("qDropdown");
+        const option = select && select.options[hiddenIndex];
+        if (option) {
+          option.disabled = true;
+          option.hidden = true;
+          option.textContent = "Entrée indisponible";
+        }
+      };
+      buildDropdown();
+      const select = document.getElementById("qDropdown");
+      const hiddenOption = select && select.options[hiddenIndex];
+      if (hiddenOption) {
+        hiddenOption.disabled = true;
+        hiddenOption.hidden = true;
+        hiddenOption.textContent = "Entrée indisponible";
+      }
+      saveState();
+    }
+
 })();
   `;
   doc.body.appendChild(patch);
