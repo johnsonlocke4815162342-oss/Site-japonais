@@ -170,7 +170,7 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices, [],
   "No unresolved generic example placeholder may remain visible to students");
-assert.equal(hiddenStudentQuestionIndices.length, 5);
+assert.equal(hiddenStudentQuestionIndices.length, 4);
 for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
