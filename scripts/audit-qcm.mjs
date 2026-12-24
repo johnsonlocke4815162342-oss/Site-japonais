@@ -309,7 +309,6 @@ const parseAuditMap = (name) => {
   assert.ok(match, name + " is missing");
   return new Function("return ({" + match[1] + "})")();
 };
-const verified18 = parseAuditMap("verifiedEntries18");
 assert.equal(verified18["1030"].reading, "けんそんご",
   "謙遜語 must use its own reading, not the reading of 謙譲語");
 assert.ok(verified18["1030"].rOptions.includes("けんそんご"),
