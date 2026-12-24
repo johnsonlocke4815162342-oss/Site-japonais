@@ -447,6 +447,17 @@ for (const [index, options] of Object.entries(contextual13)) {
   assert.ok(!options.slice(1).some(option => ["apparence", "aspect", "respect", "confiance", "notion"].includes(option.trim().toLowerCase())),
     "Question " + (Number(index) + 1) + " must not retain a generic placeholder distractor");
 }
+const distractorAuditBatchD = parseAuditMap("siteJapaneseDistractorAuditBatchD_20261224");
+assert.equal(Object.keys(distractorAuditBatchD).length, 4, "The fourth contextual distractor batch must cover all four audited questions");
+for (const [index, fix] of Object.entries(distractorAuditBatchD)) {
+  assert.equal(fix.rOptions.length, 4);
+  assert.equal(new Set(fix.rOptions).size, 4);
+  assert.ok(fix.rOptions.includes(fix.reading));
+  assert.equal(fix.options.length, 4);
+  assert.equal(new Set(fix.options).size, 4);
+  assert.ok(fix.options.includes(fix.meaning));
+  assert.ok(fix.example.includes(fix.word));
+}
 const distractorAuditBatchC = parseAuditMap("siteJapaneseDistractorAuditBatchC_20261224");
 assert.equal(Object.keys(distractorAuditBatchC).length, 21, "The third contextual distractor batch must cover all 21 audited questions");
 for (const [index, fix] of Object.entries(distractorAuditBatchC)) {
