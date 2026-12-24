@@ -1465,6 +1465,16 @@
      const verifiedEntries22={
       972:{word:"怒る",reading:"おこる",meaning:"se mettre en colère, se fâcher, gronder",rOptions:["おこる","おこす","おきる","おくる"],options:["se mettre en colère, se fâcher, gronder","se produire, arriver","se réveiller, se lever","envoyer, expédier"],example:"彼は約束を破られたことに怒るのではなく、冷静に話し合った。",romaji:"Kare wa yakusoku o yaburareta koto ni okoru no de wa naku, reisei ni hanashiatta.",fr:"Plutôt que de se mettre en colère après la promesse rompue, il en a discuté calmement."}
      };
+     const verifiedEntries23={
+      923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
+     };
+     Object.entries(verifiedEntries23).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      Object.entries(verifiedEntries22).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
