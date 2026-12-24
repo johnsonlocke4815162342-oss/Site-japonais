@@ -855,6 +855,27 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     
+     // Lot lexical ciblé : corrections dont la lecture et le sens sont concordants.
+     const verifiedEntries15={
+      956:{word:"家",meaning:"maison, foyer ; famille",options:["maison, foyer ; famille","immeuble de bureaux","magasin, boutique","gare, station"],example:"この家には大きな庭があります。",romaji:"Kono ie ni wa ōkina niwa ga arimasu.",fr:"Cette maison possède un grand jardin."},
+      979:{word:"桜",meaning:"cerisier, fleur de cerisier",options:["cerisier, fleur de cerisier","prunier, fleur de prunier","érable japonais","bambou"],example:"公園の桜が満開です。",romaji:"Kōen no sakura ga mankai desu.",fr:"Les cerisiers du parc sont en pleine floraison."},
+      982:{word:"取る",meaning:"prendre, saisir, obtenir ; retirer",options:["prendre, saisir, obtenir ; retirer","donner, remettre","jeter, abandonner","cacher, dissimuler"],example:"会議中に大切なメモを取りました。",romaji:"Kaigi-chū ni taisetsu na memo o torimashita.",fr:"J’ai pris des notes importantes pendant la réunion."},
+      990:{word:"勝るとも劣らぬ",meaning:"ne pas être inférieur à, être tout aussi bon que",options:["ne pas être inférieur à, être tout aussi bon que","être nettement moins bon que","être sans rapport avec","être impossible à comparer"],example:"彼の実力は兄に勝るとも劣らぬ。",romaji:"Kare no jitsuryoku wa ani ni masaru tomo otoranu.",fr:"Son niveau n’est en rien inférieur à celui de son grand frère."},
+      991:{word:"仕事",meaning:"travail, emploi, tâche",options:["travail, emploi, tâche","loisir, passe-temps","vacances, congé","récompense, salaire"],example:"今日は仕事がたくさんあります。",romaji:"Kyō wa shigoto ga takusan arimasu.",fr:"J’ai beaucoup de travail aujourd’hui."},
+      992:{word:"一人",meaning:"une personne ; seul, tout seul",options:["une personne ; seul, tout seul","deux personnes, tous les deux","un groupe de personnes","plusieurs personnes"],example:"今日は一人で映画を見に行きます。",romaji:"Kyō wa hitori de eiga o mi ni ikimasu.",fr:"Aujourd’hui, je vais voir un film tout seul."},
+      994:{word:"休み中",meaning:"en congé, en pause ; temporairement fermé",options:["en congé, en pause ; temporairement fermé","ouvert toute la journée","en pleine activité","réservé à l’avance"],example:"店は改装のため休み中です。",romaji:"Mise wa kaisō no tame yasumichū desu.",fr:"Le magasin est temporairement fermé pour rénovation."},
+      995:{word:"忘れる",meaning:"oublier, laisser par oubli",options:["oublier, laisser par oubli","se souvenir, se rappeler","apprendre par cœur","se concentrer"],example:"傘を電車に忘れました。",romaji:"Kasa o densha ni wasuremashita.",fr:"J’ai oublié mon parapluie dans le train."},
+      997:{word:"告知板",meaning:"panneau d’affichage, panneau d’information",options:["panneau d’affichage, panneau d’information","tableau noir, tableau scolaire","panneau de signalisation routière","carte géographique"],example:"入口の横に告知板があります。",romaji:"Iriguchi no yoko ni kokuchiban ga arimasu.",fr:"Il y a un panneau d’information à côté de l’entrée."},
+      1034:{word:"馬",meaning:"cheval",options:["cheval","âne","vache","mouton"],example:"牧場で馬を見ました。",romaji:"Bokujō de uma o mimashita.",fr:"J’ai vu un cheval dans une ferme d’élevage."},
+      1035:{word:"猫",meaning:"chat",options:["chat","chien","lapin","renard"],example:"隣の家で猫を飼っています。",romaji:"Tonari no ie de neko o katte imasu.",fr:"La famille voisine a un chat."}
+     };
+     Object.entries(verifiedEntries15).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
