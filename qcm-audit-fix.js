@@ -1011,6 +1011,51 @@
       1288:{word:"〜てしまう",reading:"てしまう",meaning:"faire complètement ; finir par faire ; faire par inadvertance ou avec regret",rOptions:["てしまう","ておく","てみる","てある"],options:["faire complètement ; finir par faire ; faire par inadvertance ou avec regret","faire à l’avance et laisser tel quel","essayer de faire","être dans un état résultant d’une action"],example:"財布を家に忘れてしまいました。",romaji:"Saifu o ie ni wasurete shimaimashita.",fr:"J’ai malheureusement oublié mon portefeuille à la maison."},
       1289:{word:"〜ておく",reading:"ておく",meaning:"faire à l’avance ; faire et laisser tel quel pour plus tard",rOptions:["ておく","てしまう","てみる","てある"],options:["faire à l’avance ; faire et laisser tel quel pour plus tard","faire complètement ou avec regret","essayer de faire","être dans un état résultant d’une action"],example:"明日のために、宿題をしておきます。",romaji:"Ashita no tame ni, shukudai o shite okimasu.",fr:"Je fais mes devoirs à l’avance pour demain."}
      };
+     // Exemples contextualisés supplémentaires — lot 17.
+     const exampleBatch17={
+      1282:{example:"明日から遅れないことにして、毎朝早く出ます。",romaji:"Ashita kara okurenai koto ni shite, maiasa hayaku demasu.",fr:"J’ai décidé de ne plus être en retard et de partir tôt chaque matin."},
+      1283:{example:"物語の主人公は、勇敢な乙女でした。",romaji:"Monogatari no shujinkō wa, yūkan na otome deshita.",fr:"L’héroïne de cette histoire était une jeune fille courageuse."},
+      1284:{example:"彼は乙女に花を贈りました。",romaji:"Kare wa otome ni hana o okurimashita.",fr:"Il a offert des fleurs à la jeune fille."},
+      1285:{example:"電車はもう駅に着いているはずです。",romaji:"Densha wa mō eki ni tsuite iru hazu desu.",fr:"Le train devrait déjà être arrivé à la gare."},
+      1287:{example:"朝ご飯を食べずに学校へ行きました。",romaji:"Asagohan o tabezu ni gakkō e ikimashita.",fr:"Je suis allé à l’école sans prendre de petit-déjeuner."},
+      1290:{example:"雨で道が濡れていて、滑って転びそうになりました。",romaji:"Ame de michi ga nurete ite, subette korobisō ni narimashita.",fr:"La route était mouillée par la pluie et j’ai failli glisser."},
+      1291:{example:"手伝ってくれるなら、喜んで参加します。",romaji:"Tetsudatte kureru nara, yorokonde sanka shimasu.",fr:"Si vous m’aidez, je participerai avec plaisir."},
+      1292:{example:"毎日少しずつ日本語を読むようにしています。",romaji:"Mainichi sukoshi zutsu Nihongo o yomu yō ni shite imasu.",fr:"Je fais en sorte de lire un peu de japonais chaque jour."},
+      1293:{example:"出かけようとしたとき、電話が鳴りました。",romaji:"Dekakeyō to shita toki, denwa ga narimashita.",fr:"Au moment où j’allais sortir, le téléphone a sonné."},
+      1294:{example:"財布を忘れたことに気づいて、家に戻りました。",romaji:"Saifu o wasureta koto ni kizuite, ie ni modorimashita.",fr:"Je me suis rendu compte que j’avais oublié mon portefeuille et je suis rentré chez moi."},
+      1295:{example:"兄は背が高いので、バスケットボールが得意です。",romaji:"Ani wa se ga takai node, basukettobōru ga tokui desu.",fr:"Mon grand frère est grand, donc il est doué au basket-ball."},
+      1296:{example:"長時間座った後、背中をゆっくり伸ばしました。",romaji:"Chōjikan suwatta ato, senaka o yukkuri nobashimashita.",fr:"Après être resté assis longtemps, j’ai étiré doucement mon dos."},
+      1297:{example:"台風が近づいているので、外出を控えます。",romaji:"Taifū ga chikazuite iru node, gaishutsu o hikaemasu.",fr:"Comme un typhon approche, je vais éviter de sortir."},
+      1299:{example:"駅から徒歩十分以内の場所に住んでいます。",romaji:"Eki kara toho jippun inai no basho ni sunde imasu.",fr:"J’habite à moins de dix minutes à pied de la gare."},
+      1300:{example:"この漢字は一画足りません。",romaji:"Kono kanji wa ikkaku tarimasen.",fr:"Il manque un trait à ce kanji."},
+      1301:{example:"この店の売りは、焼きたてのパンです。",romaji:"Kono mise no uri wa, yakitate no pan desu.",fr:"Le point fort de ce magasin, c’est son pain tout juste sorti du four."},
+      1302:{example:"長い病のあと、彼は少しずつ元気を取り戻しました。",romaji:"Nagai yamai no ato, kare wa sukoshi zutsu genki o torimodoshimashita.",fr:"Après une longue maladie, il a peu à peu retrouvé la forme."},
+      1303:{example:"この製品は、値段より質を重視しています。",romaji:"Kono seihin wa, nedan yori shitsu o jūshi shite imasu.",fr:"Pour ce produit, la qualité prime sur le prix."},
+      1304:{example:"花瓶を置くために、小さな台を用意しました。",romaji:"Kabin o oku tame ni, chiisana dai o yōi shimashita.",fr:"J’ai préparé un petit support pour y poser le vase."},
+      1305:{example:"大学院で日本文学を研究しています。",romaji:"Daigakuin de Nihon bungaku o kenkyū shite imasu.",fr:"J’étudie la littérature japonaise à l’université de troisième cycle."},
+      1306:{example:"答えが分からないときは、もう一度問題を読みます。",romaji:"Kotae ga wakaranai toki wa, mō ichido mondai o yomimasu.",fr:"Quand je ne connais pas la réponse, je relis la question."},
+      1307:{example:"夏が去り、涼しい秋がやってきました。",romaji:"Natsu ga sari, suzushii aki ga yatte kimashita.",fr:"L’été est passé et l’automne frais est arrivé."},
+      1310:{example:"子どもの頃、祖母から料理を習いました。",romaji:"Kodomo no koro, sobo kara ryōri o naraimashita.",fr:"Quand j’étais enfant, j’ai appris à cuisiner avec ma grand-mère."},
+      1311:{example:"兄は毎週末、友達とサッカーをしています。",romaji:"Ani wa maishūmatsu, tomodachi to sakkā o shite imasu.",fr:"Mon grand frère joue au football avec ses amis chaque week-end."},
+      1312:{example:"明日の面接のために、きれいな服を選びました。",romaji:"Ashita no mensetsu no tame ni, kirei na fuku o erabimashita.",fr:"J’ai choisi une tenue soignée pour l’entretien de demain."},
+      1314:{example:"初めての一人旅は、とても思い出に残っています。",romaji:"Hajimete no hitoritabi wa, totemo omoide ni nokotte imasu.",fr:"Mon premier voyage en solitaire reste un très beau souvenir."},
+      1316:{example:"寺の本堂で静かに手を合わせました。",romaji:"Tera no hondō de shizuka ni te o awasemashita.",fr:"J’ai joint les mains en silence dans le bâtiment principal du temple."},
+      1317:{example:"夏になると、海で泳ぎたくなります。",romaji:"Natsu ni naru to, umi de oyogitaku narimasu.",fr:"Quand l’été arrive, j’ai envie de nager dans la mer."},
+      1320:{example:"電車が遅れて、学校に遅刻してしまいました。",romaji:"Densha ga okurete, gakkō ni chikoku shite shimaimashita.",fr:"Le train a eu du retard et je suis arrivé en retard à l’école."},
+      1321:{example:"図書館を利用して、レポートを書きました。",romaji:"Toshokan o riyō shite, repōto o kakimashita.",fr:"J’ai utilisé la bibliothèque pour rédiger mon rapport."},
+      1322:{example:"やかんの水が沸いたので、お茶を入れました。",romaji:"Yakan no mizu ga waita node, ocha o iremashita.",fr:"L’eau de la bouilloire a bouilli, alors j’ai préparé du thé."},
+      1323:{example:"この会社は海外から食品を輸入しています。",romaji:"Kono kaisha wa kaigai kara shokuhin o yunyū shite imasu.",fr:"Cette entreprise importe des produits alimentaires de l’étranger."},
+      1324:{example:"祖母は庭で花を育てています。",romaji:"Sobo wa niwa de hana o sodatete imasu.",fr:"Ma grand-mère fait pousser des fleurs dans le jardin."},
+      1325:{example:"けがをしたので、今日は練習を休みます。",romaji:"Kega o shita node, kyō wa renshū o yasumimasu.",fr:"Comme je me suis blessé, je ne m’entraînerai pas aujourd’hui."},
+      1326:{example:"子どもが公園でボールを追いかけています。",romaji:"Kodomo ga kōen de bōru o oikakete imasu.",fr:"Un enfant court après un ballon dans le parc."},
+      1328:{example:"災厄に備えて、地域で避難訓練を行いました。",romaji:"Saiyaku ni sonaete, chiiki de hinan kunren o okonaimashita.",fr:"Pour se préparer aux catastrophes, le quartier a organisé un exercice d’évacuation."},
+      1329:{example:"朝の散歩は、私の日課です。",romaji:"Asa no sanpo wa, watashi no nikka desu.",fr:"Ma promenade du matin fait partie de ma routine quotidienne."},
+      1331:{example:"この店では偽物を売っていません。",romaji:"Kono mise de wa nisemono o utte imasen.",fr:"Ce magasin ne vend pas de contrefaçons."}
+     };
+     Object.entries(exampleBatch17).forEach(([rawIndex,example])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
+     });
      Object.entries(verifiedEntries17).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       if(fix.word)q.word=fix.word;
