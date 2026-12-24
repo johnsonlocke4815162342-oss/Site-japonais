@@ -397,10 +397,44 @@ assert.ok(auditFix.includes('1394:{example:"屋根ありの駐車場なら、雨
   "The 屋根あり example must use a natural covered-parking context");
 
 const parseAuditMap = (name) => {
-  const match = auditFix.match(new RegExp("const " + name + "=\\{([\\s\\S]*?)\\n\\s*\\};"));
+  const match = auditFix.match(new RegExp("const\\s+" + name + "\\s*=\\s*\\{([\\s\\S]*?)\\n\\s*\\};"));
   assert.ok(match, name + " is missing");
   return new Function("return ({" + match[1] + "})")();
 };
+const particleFrenchDistractors = parseAuditMap("particleFrenchDistractorsById");
+const particleFrenchMeaningCorrections = parseAuditMap("particleFrenchMeaningCorrections");
+const particleWordCorrections = parseAuditMap("particleWordCorrections");
+const mainParticleRows = data.map((question, index) => ({ question, index }))
+  .filter(({ question }) => question.isParticle);
+assert.equal(mainParticleRows.length, 100, "The main QCM must retain its 100 particle questions");
+assert.equal(Object.keys(particleFrenchDistractors).length, 100,
+  "Every main QCM particle question must have contextual French distractors");
+for (const { question, index } of mainParticleRows) {
+  const id = String(question.particleId);
+  if (particleFrenchMeaningCorrections[id]) question.meaning = particleFrenchMeaningCorrections[id];
+  if (particleWordCorrections[id]) question.word = particleWordCorrections[id];
+  const distractors = particleFrenchDistractors[id];
+  assert.ok(Array.isArray(distractors) && distractors.length === 3,
+    "Particle question " + (index + 1) + " must have three French distractors");
+  const options = [question.meaning, ...distractors];
+  assert.equal(new Set(options).size, 4,
+    "Particle question " + (index + 1) + " must have four distinct French options");
+  assert.ok(options.includes(question.meaning),
+    "Particle question " + (index + 1) + " must include its exact French answer");
+  assert.ok(!options.some((option) =>
+    /^(apparence|aspect|respect|confiance|solution|réponse|mon petit|un bébé|le professeur)$/i.test(option.trim())),
+    "Particle question " + (index + 1) + " must not use generic placeholder options");
+  const particleParts = String(question.reading || "").split("、");
+  let usedParts = 0;
+  const completedSentence = question.word.replace(/\\s*\\[\\.{6}\\]\\s*/g, () => particleParts[usedParts++] || "");
+  assert.equal(usedParts, particleParts.length,
+    "Particle question " + (index + 1) + " must have one blank per particle answer");
+  assert.equal(completedSentence.replace(/\\s+/g, ""), String(question.example || "").replace(/\\s+/g, ""),
+    "Particle question " + (index + 1) + " example must match the filled sentence");
+}
+assert.equal(data[834].word, "新しい仕事 [......] 慣れました。",
+  "Question 835 must show the full sentence rather than a single kanji");
+
 assert.equal(verified18Explicit["1030"].reading, "けんそんご",
   "謙遜語 must use its own reading, not the reading of 謙譲語");
 const verifiedExtraPatch = parseAuditMap("siteJapaneseLexicalPatchExtra");
