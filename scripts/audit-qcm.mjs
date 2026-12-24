@@ -75,6 +75,13 @@ assert.ok(sw.includes("const response=await fetch(request)") && sw.includes("if(
   "The service worker must use network-first with a cached offline fallback");
 assert.ok(sw.includes("site-japonais-shell-v2"),
   "The PWA cache version must be incremented when the offline core changes");
+assert.ok(index.includes("qcmFixScript.src='./qcm-audit-fix.js'"),
+  "The site shell must load the QCM runtime correction script");
+assert.ok(auditFix.includes("frame.addEventListener('load',applyFixes)") &&
+  auditFix.includes('frame.contentDocument.readyState==="complete"'),
+  "QCM fixes must apply whether the iframe is still loading or already complete");
+assert.ok(auditFix.includes("window.__siteJapaneseAuditFixV4"),
+  "The iframe patch must remain idempotent when the load event and ready-state check both fire");
 assert.ok((index.match(/@media\b/g) || []).length >= 3,
   "The site shell must retain its small-screen responsive breakpoints");
 assert.ok((qcm.match(/@media\b/g) || []).length >= 3,
