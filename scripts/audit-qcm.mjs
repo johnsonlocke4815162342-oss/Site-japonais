@@ -394,6 +394,17 @@ assert.equal(verifiedExtraPatch["1200"].word, "自らの手でぶっ壊してや
 assert.ok(verifiedExtraPatch["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
 assert.equal(verifiedExtraPatch["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
 assert.ok(verifiedExtraPatch["1356"].example.includes("物種"), "Question 1357 example must contain 物種");
+const distractorAuditBatchB = parseAuditMap("siteJapaneseDistractorAuditBatchB_20261224");
+assert.equal(Object.keys(distractorAuditBatchB).length, 21, "The second contextual distractor batch must cover all 21 audited questions");
+for (const [index, fix] of Object.entries(distractorAuditBatchB)) {
+  assert.equal(fix.rOptions.length, 4);
+  assert.equal(new Set(fix.rOptions).size, 4);
+  assert.ok(fix.rOptions.includes(fix.reading));
+  assert.equal(fix.options.length, 4);
+  assert.equal(new Set(fix.options).size, 4);
+  assert.ok(fix.options.includes(fix.meaning));
+  assert.ok(fix.example.includes(fix.word));
+}
 const distractorAuditBatchA = parseAuditMap("siteJapaneseDistractorAuditBatchA_20261224");
 assert.equal(Object.keys(distractorAuditBatchA).length, 33, "The contextual distractor batch must cover all 33 audited questions");
 for (const [index, fix] of Object.entries(distractorAuditBatchA)) {
