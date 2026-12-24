@@ -2875,11 +2875,8 @@ if(typeof saveState==="function")saveState();
       window.__siteJapaneseStudentSafeHide = true;
       const hiddenIndex = 1346;
       data[hiddenIndex].excludedForStudents = true;
-      data[hiddenIndex].isGrammar = true;
-      // Conserver les réponses et résultats déjà enregistrés des élèves.
-      delete optionOrders[hiddenIndex + "_r"];
-      delete optionOrders[hiddenIndex + "_f"];
-      delete reverseOrders[hiddenIndex];
+      // Garder l’entrée hors des exercices élèves sans modifier ses réponses,
+      // ses résultats, ses choix mélangés ni sa catégorie d’origine.
 
       const visibleTotal = data.length - 1;
       const isHidden = (i) => i === hiddenIndex;
