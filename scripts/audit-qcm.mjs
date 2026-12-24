@@ -723,6 +723,10 @@ for (const [index, fix] of Object.entries(verified27b)) {
 assert.equal(data[998].word, "malveillance, mauvaise volonté",
   "Question 999 remains unresolved: its French gloss does not identify a unique Japanese target");
 assert.equal(data[998].reading, "がん", "Question 999 must retain its source reading until the original card is recovered");
+const existingIjiwaru = data.findIndex((question, index) =>
+  index !== 998 && question.word === "意地悪" && question.reading === "いじわる");
+assert.equal(existingIjiwaru, 20,
+  "Question 999's French gloss duplicates the existing 意地悪 entry at question 21");
 assert.equal(data[20].word, "意地悪", "Question 21 already contains 意地悪, so Q999 must not create a duplicate");
 const verified26 = parseAuditMap("verifiedEntries26");
 assert.equal(verified26["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
