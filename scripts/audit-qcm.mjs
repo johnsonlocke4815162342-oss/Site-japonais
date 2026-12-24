@@ -6,6 +6,7 @@ const index = read("index.html");
 const qcm = read("QCM_Kanji_v14_vocabulaire_corrige (1).html");
 const manifest = JSON.parse(read("manifest.webmanifest"));
 const sw = read("sw.js");
+const auditFix = read("qcm-audit-fix.js");
 
 function parseScripts(source, label) {
   const bodies = [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
@@ -62,6 +63,7 @@ for (let i = 0; i < injected.length; i++) {
 parseScripts(index, "index.html");
 parseScripts(qcm, "QCM");
 new Function(sw);
+new Function(auditFix);
 
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
@@ -70,4 +72,4 @@ assert.deepEqual([...new Set(duplicates)], [], "Duplicate HTML IDs found");
 assert.equal(manifest.name, "Site japonais");
 
 console.log("QA OK — " + data.length + " questions, quatre choix par question, " +
-  injected.length + " scripts injectés, manifest JSON valide, service worker et scripts syntaxiquement valides, aucun ID HTML dupliqué.");
+  injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
