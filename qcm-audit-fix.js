@@ -840,6 +840,49 @@
       delete optionOrders[i + "_f"];
     });
 
+    const lexicalCorrections = {
+      479: { word: "船医", reading: "せんい", meaning: "médecin de bord (sur un navire)" },
+      563: { word: "決める", reading: "きめる", meaning: "décider, fixer" },
+      619: { word: "兼任", reading: "けんにん", meaning: "cumuler plusieurs fonctions" },
+      665: { word: "山の麓", reading: "やまのふもと", meaning: "pied de la montagne" },
+      692: { word: "完食しました", reading: "かんしょくしました", meaning: "finir entièrement son repas" },
+      699: { word: "大盛り", reading: "おおもり", meaning: "grande portion (supplément de riz ou de nouilles)" },
+      714: { word: "兼務", reading: "けんむ", meaning: "cumuler plusieurs fonctions" },
+      735: { word: "開始", reading: "かいし", meaning: "début, commencement" },
+      740: { word: "満ちる", reading: "みちる", meaning: "être plein, se remplir ; atteindre son comble" }
+    };
+    Object.entries(lexicalCorrections).forEach(([rawIndex, correction]) => {
+      const q = data[Number(rawIndex)];
+      if (q) Object.assign(q, correction);
+    });
+    const contextualOptions16 = {
+      6: ["avoir du sens", "être sans importance", "être ordinaire", "être inutile"],
+      479: ["médecin de bord (sur un navire)", "dentiste", "médecin militaire", "médecin de famille"],
+      563: ["décider, fixer", "hésiter", "annuler", "reporter"],
+      619: ["cumuler plusieurs fonctions", "se spécialiser dans une fonction", "transférer un service", "démissionner"],
+      665: ["pied de la montagne", "sommet de la montagne", "versant de la montagne", "sentier de montagne"],
+      692: ["finir entièrement son repas", "laisser des restes", "commencer à manger", "commander un plat"],
+      699: ["grande portion (supplément de riz ou de nouilles)", "petite portion", "portion normale", "plat à emporter"],
+      714: ["cumuler plusieurs fonctions", "remplacer temporairement un collègue", "partager les bénéfices", "changer de service"],
+      734: ["sensation agréable en avalant (boisson ou nouilles)", "arrière-goût", "texture croquante", "odeur appétissante"],
+      735: ["début, commencement", "conclusion", "interruption", "report"],
+      740: ["être plein, se remplir ; atteindre son comble", "se vider", "se refroidir", "diminuer progressivement"],
+      743: ["organiser, tenir un événement", "assister à un événement", "annuler un événement", "reporter un événement"],
+      744: ["traitement médical, soins", "diagnostic médical", "examen médical", "prévention médicale"],
+      1404: ["intelligemment, avec sagesse", "imprudemment", "négligemment", "maladroitement"]
+    };
+    Object.entries(contextualOptions16).forEach(([rawIndex, options]) => {
+      const i = Number(rawIndex), q = data[i];
+      if (!q) return;
+      q.fOptions = options.slice();
+      q.fOptions[0] = q.meaning;
+      delete optionOrders[i + "_f"];
+    });
+    // Deux entrées ont un contenu adulte ou une source lexicale trop incertaine.
+    [482, 596, 745].forEach(i => {
+      if (data[i]) data[i].excludedForStudents = true;
+    });
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem);
@@ -3052,9 +3095,9 @@ if(typeof saveState==="function")saveState();
     });
     if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      // Exclure temporairement cinq entrées du parcours élève :
-      // quatre cartes lexicales sans source suffisamment fiable et une entrée réservée aux adultes.
-      const hiddenIndices = new Set([666, 998, 1115, 1346, 1349]);
+      // Exclure temporairement huit entrées du parcours élève :
+      // sept cartes lexicales à vérifier à la source et une entrée réservée aux adultes.
+      const hiddenIndices = new Set([482, 596, 666, 745, 998, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
