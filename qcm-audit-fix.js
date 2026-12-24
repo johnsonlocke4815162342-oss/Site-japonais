@@ -2747,6 +2747,18 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });}
+     {const siteJapaneseDistractorAuditBatchE_20261224={
+      1189:{word:"静かなのは",reading:"しずかなのは",meaning:"ce qui est calme, c’est…",rOptions:["しずかなのは","しずかになるのは","しずかにするのは","しずかだったのは"],options:["ce qui est calme, c’est…","ce qui devient bruyant, c’est…","ce qui rend calme, c’est…","ce qui était calme, c’était…"],example:"この町で一番静かなのは、図書館の周りです。",romaji:"Kono machi de ichiban shizuka na no wa, toshokan no mawari desu.",fr:"L’endroit le plus calme de cette ville est autour de la bibliothèque."},
+      1315:{word:"貸し",reading:"かし",meaning:"prêt, prêt à autrui ; location",rOptions:["かし","かす","かしき","かしつ"],options:["prêt, prêt à autrui ; location","emprunt, objet emprunté","achat, acquisition","vente, mise en vente"],example:"この本は貸し出し中です。",romaji:"Kono hon wa kashidashi-chū desu.",fr:"Ce livre est actuellement en prêt."},
+      1393:{word:"遠距離",reading:"えんきょり",meaning:"longue distance, éloignement",rOptions:["えんきょり","えんきょうり","えんきょる","えんきより"],options:["longue distance, éloignement","courte distance, proximité","distance moyenne","trajet local"],example:"遠距離通勤は時間がかかる。",romaji:"Enkyori tsūkin wa jikan ga kakaru.",fr:"Les trajets domicile-travail sur une longue distance prennent du temps."}
+     };
+     Object.entries(siteJapaneseDistractorAuditBatchE_20261224).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });}
 if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
