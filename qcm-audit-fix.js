@@ -2924,6 +2924,25 @@ if(typeof saveState==="function")saveState();
         if (bar) bar.style.width = (completed / visibleTotal * 100) + "%";
       };
 
+      const originalShowFinish = showFinish;
+      showFinish = function() {
+        originalShowFinish();
+        const keys = Object.keys(results).filter((key) => !isHidden(Number(key)));
+        const right = keys.filter((key) => results[key]).length;
+        const summary = document.getElementById("summary");
+        if (summary) summary.textContent = keys.length + " questions corrigées · " + right +
+          " correctes · " + (keys.length - right) + " incorrectes. Les questions passées peuvent être reprises en revenant en arrière.";
+      };
+
+      finishReverse = function() {
+        const keys = Object.keys(reverseResults).filter((key) => !isHidden(Number(key)));
+        const right = keys.filter((key) => reverseResults[key]).length;
+        document.getElementById("quiz").classList.add("hidden");
+        document.getElementById("finish").classList.remove("hidden");
+        document.getElementById("summary").textContent = "Mode français → japonais : " + keys.length +
+          " questions corrigées · " + right + " correctes · " + (keys.length - right) + " incorrectes.";
+      };
+
       const originalBuildDropdown = buildDropdown;
       buildDropdown = function() {
         originalBuildDropdown();
