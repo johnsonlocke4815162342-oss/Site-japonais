@@ -301,6 +301,15 @@ assert.doesNotMatch(auditFix, /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
 
 assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
+assert.match(auditFix, /data\[hiddenIndex\]\.excludedForStudents\s*=\s*true/,
+  "The age-sensitive entry must be excluded from student-facing exercises");
+assert.match(auditFix, /const seekVisible\s*=\s*\(i, direction\)/,
+  "Navigation must skip the excluded entry");
+assert.match(auditFix, /if \(isHidden\(target\)\) target = seekVisible/,
+  "Direct question navigation must not open the excluded entry");
+assert.match(auditFix, /filter\(\(key\) => !isHidden\(Number\(key\)\)\)/,
+  "Progress summaries must omit the excluded entry without deleting history");
+
 
 // Aucune correction de contenu ne doit réécrire les réponses ou résultats historiques.
 const historyMutationPatches = injected.map((source, index) => ({
