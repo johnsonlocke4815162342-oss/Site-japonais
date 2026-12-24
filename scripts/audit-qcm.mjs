@@ -54,6 +54,42 @@ const fixedWideWidths = [index, qcm].some((source) =>
 assert.equal(fixedWideWidths, false,
   "Mobile layouts must not introduce fixed widths of 400px or more");
 
+ 
+// Avatar atelier regression checks: controls, persistence, preview and mobile strip.
+const avatarCountMatch = index.match(/Array\\.from\\(\\{length:(\\d+)\\}/);
+assert.ok(avatarCountMatch, "The avatar picker must generate its character list");
+assert.equal(Number(avatarCountMatch[1]), 36, "The avatar picker must keep 36 characters");
+for (const [id, expected] of Object.entries({
+  atelierFace: 12,
+  atelierHair: 12,
+  atelierHairColor: 8,
+  atelierSkin: 5,
+  atelierOutfit: 8,
+  atelierEyes: 3,
+  atelierEyeColor: 5,
+  atelierAccessory: 3
+})) {
+  const control = new RegExp('<select\\\\s+id=["\\\\']' + id + '["\\\\']([\\\\s\\\\S]*?)<\\\\/select>');
+  const match = control.exec(index);
+  assert.ok(match, "Avatar atelier control " + id + " must exist");
+  assert.equal((match[0].match(/<option\\\\b/g) || []).length, expected,
+    "Avatar atelier control " + id + " has an unexpected option count");
+}
+for (const id of ["atelierGlasses", "atelierBeard"]) {
+  assert.match(index, new RegExp('<input\\\\s+id=["\\\\']' + id + '["\\\\']\\\\s+type=["\\\\']checkbox["\\\\']'),
+    "Avatar atelier checkbox " + id + " must exist");
+}
+assert.match(index, /localStorage\\.setItem\\(profileStoreKey,JSON\\.stringify\\(profile\\)\\)/,
+  "Avatar and profile preferences must persist locally");
+assert.match(index, /profileBigAvatar['"]\\)\\.innerHTML=avatarMarkup\\(profile\\.avatar\\)/,
+  "The live profile avatar preview must update after profile changes");
+assert.match(index, /if\\(favs\\.length>=12\\)favs\\.shift\\(\\)/,
+  "Avatar favorites must remain capped at twelve");
+assert.match(index, /#avatarChoices\\{[^}]*overflow-x:auto/,
+  "The avatar selector must remain horizontally scrollable on mobile");
+assert.match(index, /function setupAvatarAtelier\\([\\s\\S]*?el\\.addEventListener\\('change'/,
+  "Avatar atelier controls must save changes when changed");
+
 // Rejoue les lots d'exemples intégrés afin de mesurer les modèles génériques restants.
 function collectExampleMaps(source) {
   const maps = [];
