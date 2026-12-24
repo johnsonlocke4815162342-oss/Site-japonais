@@ -70,6 +70,20 @@ assert.ok(auditFix.includes("particleProgressKey"), "Particle quiz progress must
 assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove duplicated mapped particle questions");
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
 assert.ok(auditFix.includes("Object.entries(PARTICLE_INDEX_MAP)"), "Existing saved particle answers must be synchronized with particle progress");
+assert.ok(auditFix.includes("item.level=item.answers.length"), "Particle filters must use the actual number of blanks");
+assert.ok(auditFix.includes('particleFix58.q="先生 [......] 宿題 [......] 出します。"'), "The duplicate generated particle question must be replaced");
+assert.ok(auditFix.includes("particleFix161.level=1"), "The malformed one-particle PDF question must be corrected");
+assert.ok(auditFix.includes('particleFix162.alt="は、を"'), "The accepted alternative particle construction must be preserved");
+const particleBlankCount = (item) => (item.q.match(/\\[\\.\\.\\.\\.\\.\\.\\]/g) || []).length;
+assert.ok(particleQuiz.every((item) => item.answers.length >= 1 && item.answers.length <= 3 &&
+  particleBlankCount(item) === item.answers.length), "Every particle question must have one to three blanks matching its answers");
+const duplicateParticleTexts = new Map();
+particleQuiz.forEach((item) => {
+  const key = item.q.replace(/\\s+/g, " ").trim();
+  duplicateParticleTexts.set(key, (duplicateParticleTexts.get(key) || 0) + 1);
+});
+assert.equal([...duplicateParticleTexts.values()].filter((count) => count > 1).length, 1,
+  "Expected one source duplicate, which the runtime patch must replace");
 assert.equal(data.length, 1451, "Unexpected number of QCM questions");
 let definitionsInserted = 0;
 const normalize = (value) => String(value ?? "").trim().toLocaleLowerCase("fr");
