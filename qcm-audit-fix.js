@@ -776,8 +776,8 @@
     // Corriger trois anomalies repérées dans le quiz de particules.
     const particleFix58=PARTICLE_QUIZ.find(item=>item.id===58);
     if(particleFix58){
-     particleFix58.q="先生 [......] 宿題 [......] 出します。";
-     particleFix58.romaji="Sensei [___] shukudai [___] dashimasu.";
+     particleFix58.q="先生 [......] 宿題 [......] 提出します。";
+     particleFix58.romaji="Sensei [___] shukudai [___] teishutsu shimasu.";
      particleFix58.fr="Je remets le devoir au professeur.";
      particleFix58.answers=["に","を"];
      particleFix58.explain="に marque le destinataire ; を marque le devoir remis.";
@@ -785,13 +785,13 @@
     const mappedParticle58Index=PARTICLE_INDEX_MAP[58];
     if(typeof mappedParticle58Index==="number"){
      const q=data[mappedParticle58Index];
-     q.word="先生 [......] 宿題 [......] 出します。";
+     q.word="先生 [......] 宿題 [......] 提出します。";
      q.reading="に、を";
      q.meaning="Je remets le devoir au professeur.";
      q.rOptions=["に、を","を、に","が、を","へ、を"];
      q.fOptions=["Je remets le devoir au professeur.","Le professeur remet le devoir à l’élève.","Je reçois un devoir du professeur.","Je rends un livre à la bibliothèque."];
-     q.example="先生 に 宿題 を 出します。";
-     q.exampleRomaji="Sensei ni shukudai o dashimasu.";
+     q.example="先生 に 宿題 を 提出します。";
+     q.exampleRomaji="Sensei ni shukudai o teishutsu shimasu.";
      q.exampleFr="Je remets le devoir au professeur.";
      q.isParticle=true;q.particleLevel=2;q.particleId=58;
      delete optionOrders[mappedParticle58Index+"_r"];delete optionOrders[mappedParticle58Index+"_f"];
