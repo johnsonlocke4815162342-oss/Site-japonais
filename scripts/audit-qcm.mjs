@@ -65,6 +65,13 @@ parseScripts(qcm, "QCM");
 new Function(sw);
 new Function(auditFix);
 
+// Les corrections de contenu ne doivent jamais réécrire ou effacer les réponses
+// et résultats déjà enregistrés par les élèves.
+assert.doesNotMatch(auditFix, /results\\s*\\[[^\\]]+\\]\\s*(?:=|delete)/,
+  "Historical QCM results must not be rewritten by content patches");
+assert.doesNotMatch(auditFix, /delete\\s+(?:picks\\s*\\[[^\\]]+\\]|pick\\.(?:r|f))/,
+  "Historical QCM answers must not be deleted by content patches");
+
 // Vérifier aussi le JavaScript réellement injecté dans l’iframe.
 // Compiler seulement le chargeur externe ne détecte pas les erreurs dans cette chaîne.
 const embeddedPatch = auditFix.match(/patch\.textContent\s*=\s*`([\s\S]*?)`;/);
