@@ -858,6 +858,20 @@ for (const field of ["classPicks=remap(classPicks,false)", "classResults=remap(c
 }
 assert.ok(auditFix.includes('CLASS_DATA.splice(0,CLASS_DATA.length,...CLASS_DATA.filter(q=>!slangWords.includes(q.word)&&q.word!=="其れな"))'),
   "Slang entries must be removed from the standard class exercise list");
+assert.ok(auditFix.includes('setFrench("喜劇映画","film comique",["film comique","film dramatique","documentaire","film d\'horreur"])'),
+  "喜劇映画 must have the exact French answer film comique");
+assert.ok(auditFix.includes('const comedy=data.find(q=>q.word==="喜劇映画")'),
+  "喜劇映画 must receive its corrected example and French definition");
+assert.ok(auditFix.includes('host.addEventListener("click",event=>') &&
+  auditFix.includes('event.target.closest("button.choice")') &&
+  auditFix.includes('event.stopImmediatePropagation()'),
+  "Japanese and French QCM choices must remain reliably clickable");
+assert.ok(auditFix.includes('hand.example="ずっと探していた本を、ようやく手に入れました。"') &&
+  auditFix.includes('hand.exampleFr="J’ai enfin réussi à me procurer le livre que je cherchais depuis longtemps."'),
+  "手に入れる must have a complete, natural example with its object");
+assert.ok(auditFix.includes('dispute.example="争いは、話し合いで解決したい。"') &&
+  auditFix.includes('dispute.exampleFr="Je voudrais résoudre les conflits par le dialogue."'),
+  "争い must have a reviewed example and matching French translation");
 
 console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, 5 exemples de vocabulaire restaurés, 4 entrées lexicales explicitement bloquées pour vérification de source, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
