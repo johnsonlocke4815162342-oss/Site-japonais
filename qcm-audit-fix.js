@@ -1508,6 +1508,17 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     const verifiedEntries27={
+      998:{word:"意地悪",reading:"いじわる",meaning:"méchanceté, malveillance ; méchant, malveillant",rOptions:["いじわる","いじはる","いじまる","いしわる"],options:["méchanceté, malveillance ; méchant, malveillant","gentillesse, bienveillance","indifférence, froideur","timidité, réserve"],example:"彼は人に意地悪をすることがある。",romaji:"Kare wa hito ni ijiwaru o suru koto ga aru.",fr:"Il lui arrive de se montrer méchant envers les autres."},
+      1356:{word:"物種",reading:"ものだね",meaning:"origine, fondement ; graine, semence",rOptions:["ものだね","ものたね","ものしゅ","ぶっしゅ"],options:["origine, fondement ; graine, semence","espèce animale ou végétale","objet perdu, chose oubliée","matériel, équipement"],example:"命あっての物種だ。",romaji:"Inochi atte no monodane da.",fr:"Tant qu’il y a de la vie, il y a de l’espoir."}
+     };
+     Object.entries(verifiedEntries27).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      Object.entries(verifiedEntries22).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
