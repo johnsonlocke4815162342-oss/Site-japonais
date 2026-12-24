@@ -772,6 +772,45 @@
     // Progression persistante du QCM de particules : 100 questions sont déjà
     // présentes dans data[] ; seules les 63 questions non mappées sont ajoutées
     // au total global pour éviter de compter deux fois les mêmes exercices.
+
+    // Corriger trois anomalies repérées dans le quiz de particules.
+    const particleFix58=PARTICLE_QUIZ.find(item=>item.id===58);
+    if(particleFix58){
+     particleFix58.q="先生 [......] 宿題 [......] 出します。";
+     particleFix58.romaji="Sensei [___] shukudai [___] dashimasu.";
+     particleFix58.fr="Je remets le devoir au professeur.";
+     particleFix58.answers=["に","を"];
+     particleFix58.explain="に marque le destinataire ; を marque le devoir remis.";
+    }
+    const mappedParticle58Index=PARTICLE_INDEX_MAP[58];
+    if(typeof mappedParticle58Index==="number"){
+     const q=data[mappedParticle58Index];
+     q.word="先生 [......] 宿題 [......] 出します。";
+     q.reading="に、を";
+     q.meaning="Je remets le devoir au professeur.";
+     q.rOptions=["に、を","を、に","が、を","へ、を"];
+     q.fOptions=["Je remets le devoir au professeur.","Le professeur remet le devoir à l’élève.","Je reçois un devoir du professeur.","Je rends un livre à la bibliothèque."];
+     q.example="先生 に 宿題 を 出します。";
+     q.exampleRomaji="Sensei ni shukudai o dashimasu.";
+     q.exampleFr="Je remets le devoir au professeur.";
+     q.isParticle=true;q.particleLevel=2;q.particleId=58;
+     delete optionOrders[mappedParticle58Index+"_r"];delete optionOrders[mappedParticle58Index+"_f"];
+    }
+    const particleFix161=PARTICLE_QUIZ.find(item=>item.id===161);
+    if(particleFix161){
+     particleFix161.level=1;
+     particleFix161.q="わたしは昨日、友達 [......] 会いました。";
+     particleFix161.romaji="Watashi wa kinō, tomodachi [___] aimashita.";
+     particleFix161.answers=["に"];
+     particleFix161.explain="に marque la personne rencontrée avec 会う. 昨日 (hier) est ici un repère temporel sans particule.";
+     delete particleFix161.alt;
+    }
+    const particleFix162=PARTICLE_QUIZ.find(item=>item.id===162);
+    if(particleFix162){
+     particleFix162.alt="は、を";
+     particleFix162.explain="は marque le thème ; が est possible avec 運転できる pour exprimer la capacité. La construction は + を est également correcte avec 運転する.";
+    }
+
     const particleProgressKey="site_japanese_particle_progress_v1";
     let particleProgress={};
     try{
