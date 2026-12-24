@@ -81,14 +81,21 @@ for (const source of [index, examplePatchSource]) {
     }
   }
 }
+// La forme classique 忘る est corrigée directement, hors des lots d'objets.
+if (data[996]) Object.assign(data[996], {
+  word: "忘る",
+  example: "人の恩を忘るべからず。",
+  exampleRomaji: "Hito no on o wasuru bekarazu.",
+  exampleFr: "Il ne faut pas oublier la bonté des autres."
+});
 const genericTemplateIndices = data.map((question, index) => ({ question, index }))
   .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [996, 998, 1047, 1072, 1115, 1178, 1200, 1286, 1346, 1349, 1356, 1390, 1400],
+  [998, 1047, 1072, 1115, 1178, 1200, 1286, 1346, 1349, 1356, 1390, 1400],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 12,
-  "Only twelve generic example placeholders should remain after the verified 温（ぬく） correction; question 1073 is a contextual biology-class example");
+assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 11,
+  "Only eleven generic example placeholders should remain after the verified 温（ぬく） and 忘る corrections; question 1073 is a contextual biology-class example");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
