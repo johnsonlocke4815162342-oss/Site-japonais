@@ -423,7 +423,7 @@
      const i=data.indexOf(q),old=q.meaning,pick=picks[i];
      q.meaning="avoir du sens, avoir une signification";
      q.fOptions=[q.meaning,"être inutile","être sans importance","être ordinaire"];
-     if(pick&&pick.f===old)pick.f=q.meaning;
+     
      delete optionOrders[i+"_f"];
     });
     // Exemples complétés/corrigés : phrase, romaji et français restent alignés.
@@ -695,7 +695,7 @@
 
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
-     const meaningIndex=data.indexOf(meaningItem),oldMeaning=meaningItem.meaning,pick=picks[meaningIndex];
+     const meaningIndex=data.indexOf(meaningItem);
      meaningItem.meaning="avoir du sens";
      meaningItem.fOptions=["avoir du sens","être sans importance","être ordinaire","être inutile"];
      // Conserver les réponses et résultats historiques sans les réécrire.
@@ -703,7 +703,7 @@
 
     const comedy=data.find(q=>q.word==="喜劇映画");
     if(comedy){
-     const comedyIndex=data.indexOf(comedy),pick=picks[comedyIndex];
+     const comedyIndex=data.indexOf(comedy);
      comedy.meaning="film comique";
      comedy.fOptions[0]="film comique";
      comedy.exampleFr="Ce week-end, j'ai prévu d'aller voir un film comique au cinéma avec ma famille.";
