@@ -2876,10 +2876,7 @@ if(typeof saveState==="function")saveState();
       const hiddenIndex = 1346;
       data[hiddenIndex].excludedForStudents = true;
       data[hiddenIndex].isGrammar = true;
-      delete picks[hiddenIndex];
-      delete results[hiddenIndex];
-      delete reversePicks[hiddenIndex];
-      delete reverseResults[hiddenIndex];
+      // Conserver les réponses et résultats déjà enregistrés des élèves.
       delete optionOrders[hiddenIndex + "_r"];
       delete optionOrders[hiddenIndex + "_f"];
       delete reverseOrders[hiddenIndex];
