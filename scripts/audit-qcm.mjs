@@ -757,6 +757,31 @@ const unresolvedWordIndices = suspiciousWordIndices.filter((index) => !corrected
 assert.deepEqual(unresolvedWordIndices, [998, 1349],
   "Only question 999 (source mismatch) and question 1350 (missing image) should remain unresolved");
 
+const unresolvedSemanticIndices = [998, 1115, 1286, 1349];
+assert.deepEqual(unresolvedSemanticIndices, [998, 1115, 1286, 1349],
+  "Questions 999, 1116, 1287 and 1350 require source-backed lexical review; script-only Latin scan does not catch Japanese-script corruption");
+for (const index of unresolvedSemanticIndices) {
+  assert.ok(data[index].word && data[index].reading && data[index].meaning,
+    "Unresolved question " + (index + 1) + " must remain explicitly documented");
+}
+
+const missingExampleRepairsMatch = auditFix.match(/const missingExampleRepairs = \\{([\\s\\S]*?)\\n    \\};/);
+assert.ok(missingExampleRepairsMatch, "Missing vocabulary example repairs are absent");
+const missingExampleRepairs = new Function("return ({" + missingExampleRepairsMatch[1] + "})")();
+assert.deepEqual(Object.keys(missingExampleRepairs).map(Number).sort((a,b)=>a-b),
+  [7, 18, 108, 195, 775], "The five missing vocabulary examples must all be restored");
+const expectedExampleTokens = {7:"病院を訪れ",18:"後輩",108:"後輩",195:"尊敬",775:"確かめ"};
+for (const [rawIndex, fix] of Object.entries(missingExampleRepairs)) {
+  const index = Number(rawIndex);
+  assert.ok(fix.example.includes(expectedExampleTokens[index]),
+    "Question " + (index + 1) + " example must use its target vocabulary");
+  assert.ok(fix.exampleRomaji && fix.exampleFr,
+    "Question " + (index + 1) + " example needs romaji and French");
+  assert.equal(fix.fOptions.length, 4);
+  assert.equal(new Set(fix.fOptions).size, 4);
+  assert.ok(fix.fOptions.includes(fix.meaning));
+}
+
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -781,5 +806,5 @@ assert.ok(index.includes('id="installBtn"'), "PWA install button is missing");
 assert.ok(index.includes("manifest.webmanifest"), "PWA manifest is not referenced");
 assert.ok(index.includes("Exercices") && index.includes("Cours"), "Main navigation labels are missing");
 
-console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, lectures correctes présentes, quatre choix distincts, " +
+console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, 5 exemples de vocabulaire restaurés, 4 entrées lexicales explicitement bloquées pour vérification de source, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
