@@ -765,7 +765,7 @@ for (const index of unresolvedSemanticIndices) {
     "Unresolved question " + (index + 1) + " must remain explicitly documented");
 }
 
-const missingExampleRepairsMatch = auditFix.match(/const missingExampleRepairs = \\{([\\s\\S]*?)\\n    \\};/);
+const missingExampleRepairsMatch = auditFix.match(/const missingExampleRepairs = \{([\s\S]*?)\n    \};/);
 assert.ok(missingExampleRepairsMatch, "Missing vocabulary example repairs are absent");
 const missingExampleRepairs = new Function("return ({" + missingExampleRepairsMatch[1] + "})")();
 assert.deepEqual(Object.keys(missingExampleRepairs).map(Number).sort((a,b)=>a-b),
