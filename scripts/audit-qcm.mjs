@@ -881,6 +881,21 @@ for (const id of ["subCoursVocab", "subCoursN1", "subCoursParticles", "vocabBloc
 for (const id of ["tabQuiz", "tabParticles", "tabClass", "tabJlptEx"]) {
   assert.ok(qcm.includes('id="' + id + '"'), "Exercise hub is missing " + id);
 }
+for (const wiring of [
+  "$('btnHomeCours').onclick = ()=>openCours('vocab')",
+  "$('btnHomeExercices').onclick = ()=>openExercices('quiz')",
+  "$('backFromCours').onclick = goHome",
+  "$('backFromEx').onclick = goHome",
+  "$('subCoursVocab').onclick = ()=>openCours('vocab')",
+  "$('subCoursN1').onclick = ()=>openCours('n1')",
+  "$('subCoursParticles').onclick = ()=>openCours('particles')",
+  "$('tabQuiz').onclick = ()=>openExercices('quiz')",
+  "$('tabParticles').onclick = ()=>openExercices('particles')",
+  "$('tabClass').onclick = ()=>openExercices('class')",
+  "$('tabJlptEx').onclick = ()=>openExercices('jlpt')"
+]) {
+  assert.ok(qcm.includes(wiring), "Navigation handler is missing: " + wiring);
+}
 const classData = extractArray(qcm, "CLASS_DATA");
 const sourceSlangWords = ["それな", "ガチ", "ガチ勢", "ガチで"];
 assert.equal(classData.filter(question => sourceSlangWords.includes(question.word)).length, 4,
