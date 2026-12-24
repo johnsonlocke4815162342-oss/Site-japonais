@@ -18,9 +18,9 @@ function parseScripts(source, label) {
   return bodies.length;
 }
 
-function extractData(source) {
-  const match = /\bdata\s*=\s*\[/.exec(source);
-  assert.ok(match, "QCM data array not found");
+function extractArray(source, variableName) {
+  const match = new RegExp("\\\\b" + variableName + "\\\\s*=\\\\s*\\\\[").exec(source);
+  assert.ok(match, variableName + " array not found");
   const start = source.indexOf("[", match.index);
   let depth = 0, inString = false, escaped = false, quote = "";
   for (let i = start; i < source.length; i++) {
@@ -37,10 +37,19 @@ function extractData(source) {
     if (ch === "[") depth++;
     if (ch === "]" && --depth === 0) return JSON.parse(source.slice(start, i + 1));
   }
-  throw new Error("QCM data array is incomplete");
+  throw new Error(variableName + " array is incomplete");
 }
 
-const data = extractData(qcm);
+const data = extractArray(qcm, "data");
+const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
+const mappedParticleIds = new Set(data.filter((q) => q.isParticle && q.particleId !== undefined).map((q) => String(q.particleId)));
+assert.equal(particleQuiz.length, 163, "Unexpected particle quiz size");
+assert.equal(mappedParticleIds.size, 100, "Expected 100 particle questions already included in the main QCM");
+assert.equal(particleQuiz.filter((q) => mappedParticleIds.has(String(q.id))).length, 100,
+  "Particle quiz overlap with main QCM has changed; review global totals");
+assert.ok(auditFix.includes("particleProgressKey"), "Particle quiz progress must persist locally");
+assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove duplicated mapped particle questions");
+assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
 assert.equal(data.length, 1451, "Unexpected number of QCM questions");
 let definitionsInserted = 0;
 const normalize = (value) => String(value ?? "").trim().toLocaleLowerCase("fr");
