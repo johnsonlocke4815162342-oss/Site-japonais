@@ -1490,6 +1490,18 @@
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
+     const verifiedEntries24={
+      930:{word:"猫",reading:"ねこ",meaning:"chat",rOptions:["ねこ","いぬ","うま","うさぎ"],options:["chat","chien","cheval","lapin"],example:"猫が窓のそばで昼寝をしています。",romaji:"Neko ga mado no soba de hirune o shite imasu.",fr:"Le chat fait la sieste près de la fenêtre."},
+      1088:{word:"正しい",reading:"ただしい",meaning:"correct, juste, exact",rOptions:["ただしい","じつぶつだい","よいとしをおむかえください","ぶじ"],options:["correct, juste, exact","faux, erroné","prudent, prudent","compliqué"],example:"この答えは正しいです。",romaji:"Kono kotae wa tadashii desu.",fr:"Cette réponse est correcte."},
+      1145:{word:"お釣り",reading:"おつり",meaning:"monnaie rendue, monnaie",rOptions:["おつり","しょうばい","かんこうきゃく","げい"],options:["monnaie rendue","prix affiché","montant total","billet de banque"],example:"千円を払って、三百円のお釣りをもらいました。",romaji:"Sen-en o haratte, sanbyaku-en no otsuri o moraimashita.",fr:"J’ai payé 1 000 yens et reçu 300 yens de monnaie."}
+     };
+     Object.entries(verifiedEntries24).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      Object.entries(verifiedEntries23).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
