@@ -85,10 +85,10 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [923, 996, 998, 1047, 1072, 1115, 1178, 1200, 1286, 1346, 1349, 1356, 1390, 1400],
+  [996, 998, 1047, 1072, 1115, 1178, 1200, 1286, 1346, 1349, 1356, 1390, 1400],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 13,
-  "Only thirteen generic example placeholders should remain; question 1073 is a contextual biology-class example");
+assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 12,
+  "Only twelve generic example placeholders should remain after the verified 温（ぬく） correction; question 1073 is a contextual biology-class example");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -374,6 +374,12 @@ const parseAuditMap = (name) => {
 };
 assert.equal(verified18Explicit["1030"].reading, "けんそんご",
   "謙遜語 must use its own reading, not the reading of 謙譲語");
+const verified23 = parseAuditMap("verifiedEntries23");
+assert.equal(verified23["923"].word, "温", "Question 924 must retain the verified historical word 温");
+assert.equal(verified23["923"].meaning, "idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",
+  "Question 924 must explain the archaic and pejorative meaning in French");
+assert.equal(verified23["923"].reading, "ぬく", "Question 924 must use the verified reading ぬく");
+assert.ok(verified23["923"].example.includes("温（ぬく）"), "Question 924 example must identify the target word");
 assert.ok(verified18Explicit["1030"].rOptions.includes("けんそんご"),
   "謙遜語 must include its matching reading option");
 assert.ok(auditFix.includes("if(fix.reading)q.reading=fix.reading"),
