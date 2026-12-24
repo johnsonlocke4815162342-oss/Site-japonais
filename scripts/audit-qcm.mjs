@@ -397,7 +397,7 @@ assert.ok(auditFix.includes('1394:{example:"屋根ありの駐車場なら、雨
   "The 屋根あり example must use a natural covered-parking context");
 
 const parseAuditMap = (name) => {
-  const match = auditFix.match(new RegExp("const\\s+" + name + "\\s*=\\s*\\{([\\s\\S]*?)\\n\\s*\\};"));
+  const match = auditFix.match(new RegExp("const\\s+" + name + "\\s*=\\s*\\{([\\s\\S]*?)\\s*\\};"));
   assert.ok(match, name + " is missing");
   return new Function("return ({" + match[1] + "})")();
 };
