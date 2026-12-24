@@ -71,6 +71,10 @@ assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove du
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
 assert.ok(auditFix.includes("Object.entries(PARTICLE_INDEX_MAP)"), "Existing saved particle answers must be synchronized with particle progress");
 assert.ok(auditFix.includes("item.level=item.answers.length"), "Particle filters must use the actual number of blanks");
+assert.ok(auditFix.includes("q.word=item.q;q.reading=correct;q.meaning=item.fr"), "Mapped particle prompts must use their Japanese sentence and exact French translation");
+assert.ok(auditFix.includes("const baseParticleAwareRender=render"), "Particle QCM must render as one four-choice particle question");
+assert.ok(auditFix.includes("picks[index].f=currentQuestion.meaning"), "Particle translation must be supplied automatically and shown after validation");
+assert.ok(auditFix.includes('columns[1].style.display=isParticle?"none":""'), "The irrelevant second French-choice column must be hidden for particle questions");
 assert.ok(auditFix.includes('particleFix58.q="先生 [......] 宿題 [......] 提出します。"'), "The duplicate generated particle question must be replaced with natural submission wording");
 assert.ok(auditFix.includes("particleFix161.level=1"), "The malformed one-particle PDF question must be corrected");
 assert.ok(auditFix.includes('particleFix162.alt="は、を"'), "The accepted alternative particle construction must be preserved");
