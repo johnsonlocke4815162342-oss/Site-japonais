@@ -1637,8 +1637,8 @@
       "se réjouir, être content",
       "s’excuser, présenter ses excuses"
     ],
-    "example": "彼は小さなことで怒らない。",
-    "romaji": "Kare wa chiisana koto de okoranai.",
+    "example": "彼は小さなことで怒ることはない。",
+    "romaji": "Kare wa chiisana koto de okoru koto wa nai.",
     "fr": "Il ne se fâche pas pour de petites choses."
   },
   "1000": {
