@@ -21,6 +21,15 @@
 
 
 
+    // Corrections des questions de particules : nombre de blancs et particules cohérents.
+    const particleQuestionFixes={"60":{"q":"試験 [......] 合格すること [......] できませんでした。","romaji":"Shiken [___] gōkaku suru koto [___] dekimasen deshita.","fr":"Je n’ai pas réussi à l’examen.","answers":["に","が"],"explain":"に marque l’examen visé par 合格する ; が marque la proposition nominalisée 合格すること avec できる."},"80":{"q":"わたし [......] 試験 [......] 合格すること [......] できませんでした。","romaji":"Watashi [___] shiken [___] gōkaku suru koto [___] dekimasen deshita.","fr":"Je n’ai pas réussi à l’examen.","answers":["は","に","が"],"explain":"は marque le thème ; に accompagne 合格する pour l’examen ; が marque 合格すること dans la construction できる."},"136":{"q":"時計の修理 [......] いつできますか。","romaji":"Tokei no shūri [___] itsu dekimasu ka?","fr":"Quand la réparation de la montre sera-t-elle prête ?","answers":["は"],"explain":"は marque le thème. いつ est ici une expression interrogative de temps et ne demande pas de particule après lui."},"140":{"q":"スキー [......] 行って、足 [......] けがしてしまいました。","romaji":"Sukī [___] itte, ashi [___] kega shite shimaimashita.","fr":"Je suis allé skier et je me suis blessé à la jambe.","answers":["に","を"],"explain":"に entre dans l’expression スキーに行く ; を marque la partie du corps touchée dans 足をけがする."},"161":{"q":"わたしは昨日、友達 [......] 会いました。","romaji":"Watashi wa kinō, tomodachi [___] aimashita.","fr":"J’ai rencontré un ami hier.","answers":["に"],"explain":"に marque la personne rencontrée avec 会う. 昨日 est une expression de temps qui ne prend pas に dans cette phrase."}};
+    if(Array.isArray(PARTICLE_QUIZ)){
+     Object.entries(particleQuestionFixes).forEach(([raw,fix])=>{
+      const item=PARTICLE_QUIZ.find(q=>q.id===Number(raw));
+      if(item)Object.assign(item,fix);
+     });
+    }
+
     // Lot 1 : remplacement contextuel des distracteurs génériques (indices du QCM source).
     const contextualOptions={
      0:["dormir suffisamment","dormir trop peu","faire une sieste","rester éveillé"],
