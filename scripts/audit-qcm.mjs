@@ -47,9 +47,12 @@ assert.equal(particleQuiz.length, 163, "Unexpected particle quiz size");
 assert.equal(mappedParticleIds.size, 100, "Expected 100 particle questions already included in the main QCM");
 assert.equal(particleQuiz.filter((q) => mappedParticleIds.has(String(q.id))).length, 100,
   "Particle quiz overlap with main QCM has changed; review global totals");
+assert.equal(particleQuiz.length - mappedParticleIds.size, 63,
+  "Expected 63 additional particle questions beyond the 100 already in the main QCM");
 assert.ok(auditFix.includes("particleProgressKey"), "Particle quiz progress must persist locally");
 assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove duplicated mapped particle questions");
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
+assert.ok(auditFix.includes("Object.entries(PARTICLE_INDEX_MAP)"), "Existing saved particle answers must be synchronized with particle progress");
 assert.equal(data.length, 1451, "Unexpected number of QCM questions");
 let definitionsInserted = 0;
 const normalize = (value) => String(value ?? "").trim().toLocaleLowerCase("fr");
