@@ -896,6 +896,8 @@
       985: { word: "盗む", reading: "ぬすむ", meaning: "voler, dérober", rOptions: ["ぬすむ", "ぬく", "ぬすめる", "ぬすんだ"], example: "人の物を盗んではいけません。", exampleRomaji: "Hito no mono o nusunde wa ikemasen.", exampleFr: "Il ne faut pas voler les affaires d’autrui." },
       993: { word: "割と", reading: "わりと", meaning: "relativement, plutôt, assez", rOptions: ["わりと", "わりに", "わりとい", "わると"], example: "この店は割と安いです。", exampleRomaji: "Kono mise wa warito yasui desu.", exampleFr: "Ce magasin est plutôt bon marché." },
       666: { word: "家元", reading: "いえもと", meaning: "chef d’une école traditionnelle, maître d’une lignée artistique", rOptions: ["いえもと", "いえのもと", "いえも", "かもと"], example: "茶道の家元が伝統を守っている。", exampleRomaji: "Sadō no iemoto ga dentō o mamotte iru.", exampleFr: "Le maître de l’école de thé préserve la tradition." },
+      998: { word: "頑", reading: "がん", meaning: "obstiné, inflexible (notamment dans 頑として)", rOptions: ["がん", "かん", "がんじょう", "がんこ"], example: "彼は頑として意見を変えなかった。", exampleRomaji: "Kare wa gan to shite iken o kaenakatta.", exampleFr: "Il a obstinément refusé de changer d’avis." },
+      1014: { word: "温", reading: "ぬく", meaning: "idiot, imbécile (terme archaïque et péjoratif, à reconnaître plutôt qu’à employer)", rOptions: ["ぬく", "ぬくい", "ぬくみ", "ぬける"], example: "古い辞書には「温」を「ぬく」と読む語が載っている。", exampleRomaji: "Furui jisho ni wa “温” o “nuku” to yomu go ga notte iru.", exampleFr: "Un ancien dictionnaire répertorie le mot 温 lu « nuku »." },
       954: { word: "世界", meaning: "monde, société, univers ; mondial" },
       956: { word: "家", meaning: "maison, foyer ; famille, lignée" },
       957: { word: "寝足りる", meaning: "dormir suffisamment" },
@@ -975,6 +977,8 @@
       985: ["voler, dérober", "emprunter, prendre à prêt", "rendre, restituer", "protéger, garder"],
       993: ["relativement, plutôt, assez", "absolument, certainement", "rarement, à peine", "immédiatement, tout de suite"],
       666: ["chef d’une école traditionnelle, maître d’une lignée artistique", "membre d’une famille ordinaire", "propriétaire d’une maison", "responsable d’une entreprise"],
+      998: ["obstiné, inflexible (notamment dans 頑として)", "malicieux, méchant", "indifférent", "souple, conciliant"],
+      1014: ["idiot, imbécile (terme archaïque et péjoratif)", "personne très intelligente", "personne timide", "personne généreuse"],
       954: ["monde, société, univers ; mondial", "époque, siècle", "région, quartier", "nature, environnement"],
       956: ["maison, foyer ; famille, lignée", "bureau, entreprise", "école, classe", "magasin, commerce"],
       957: ["dormir suffisamment", "faire une sieste", "manquer de sommeil", "rester éveillé"],
@@ -3264,7 +3268,7 @@ if(typeof saveState==="function")saveState();
       window.__siteJapaneseStudentSafeHide = true;
       // Exclure temporairement quatorze entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
-      const hiddenIndices = new Set([482, 745, 998, 1014, 1035, 1115, 1346, 1349]);
+      const hiddenIndices = new Set([482, 745, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
