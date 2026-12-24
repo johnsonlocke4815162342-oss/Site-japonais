@@ -13,13 +13,10 @@
 
     data.forEach((q,i)=>{
      if(!Array.isArray(q.fOptions)||!q.fOptions.length)return;
-     const previous=q.fOptions[0];
      const exact=q.fOptions.indexOf(q.meaning);
      if(exact>0){[q.fOptions[0],q.fOptions[exact]]=[q.fOptions[exact],q.fOptions[0]];}
      else if(exact<0){q.fOptions[0]=q.meaning;}
-     const pick=picks[i];
-     if(pick&&pick.f===previous)pick.f=q.meaning;
-     if(results[i]===false&&pick&&pick.r===q.reading&&pick.f===q.meaning)results[i]=true;
+     // Ne jamais réécrire les réponses déjà enregistrées ni leurs résultats.
     });
 
 
