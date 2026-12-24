@@ -390,6 +390,17 @@ assert.equal(verifiedExtraPatch["1047"].reading, "ふあんない", "Question 10
 assert.ok(verifiedExtraPatch["1047"].example.includes("不案内"), "Question 1048 example must contain 不案内");
 assert.equal(verifiedExtraPatch["1047"].options[0], verifiedExtraPatch["1047"].meaning,
   "Question 1048 must show its exact French meaning as the correct choice");
+const verified32 = parseAuditMap("verifiedEntries32");
+assert.equal(Object.keys(verified32).length, 14, "The new contextual correction batch must contain fourteen audited entries");
+for (const [index, fix] of Object.entries(verified32)) {
+  assert.equal(fix.rOptions.length, 4, "Question " + (Number(index) + 1) + " must have four reading choices");
+  assert.equal(new Set(fix.rOptions).size, 4, "Question " + (Number(index) + 1) + " reading choices must be distinct");
+  assert.ok(fix.rOptions.includes(fix.reading), "Question " + (Number(index) + 1) + " must include its correct reading");
+  assert.equal(fix.options.length, 4, "Question " + (Number(index) + 1) + " must have four French choices");
+  assert.equal(new Set(fix.options).size, 4, "Question " + (Number(index) + 1) + " French choices must be distinct");
+  assert.ok(fix.options.includes(fix.meaning), "Question " + (Number(index) + 1) + " must include its exact French meaning");
+  assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + " example must contain its target word");
+}
 assert.equal(verifiedExtraPatch["1200"].word, "自らの手でぶっ壊してやるっていう", "Question 1201 phrase must use the colloquial quotation particle っていう");
 assert.ok(verifiedExtraPatch["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
 assert.equal(verifiedExtraPatch["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
