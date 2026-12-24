@@ -902,27 +902,27 @@
      });
      // Exemples contextualisés supplémentaires — lot 15.
      const exampleBatch15={
-      1245:{example:"熱の兆候が見られたので、早めに休みました。",romaji:"Netsu no chōkō ga mirareta node, hayame ni yasumimashita.",fr:"Comme des signes de fièvre apparaissaient, je me suis reposé sans tarder."},
-      1256:{example:"野菜を細かく切って、スープに入れました。",romaji:"Yasai o komakaku kitte, sūpu ni iremashita.",fr:"J’ai coupé finement les légumes avant de les mettre dans la soupe."},
-      1259:{example:"花蕊を観察するために、花を拡大して撮影しました。",romaji:"Kazui o kansatsu suru tame ni, hana o kakudai shite satsuei shimashita.",fr:"J’ai photographié la fleur en gros plan pour observer ses étamines et son pistil."},
-      1260:{example:"日本語を勉強するのが楽しいです。",romaji:"Nihongo o benkyō suru no ga tanoshii desu.",fr:"J’aime étudier le japonais."},
-      1261:{example:"朝、窓を開けて新鮮な空気を入れました。",romaji:"Asa, mado o akete shinsen na kūki o iremashita.",fr:"Le matin, j’ai ouvert la fenêtre pour faire entrer de l’air frais."},
-      1265:{example:"忘れないように、ハンカチをかばんに入れました。",romaji:"Wasurenai yō ni, hankachi o kaban ni iremashita.",fr:"J’ai mis mon mouchoir dans mon sac pour ne pas l’oublier."},
-      1266:{example:"子どもは絵などを使って、自分の考えを説明しました。",romaji:"Kodomo wa e nado o tsukatte, jibun no kangae o setsumei shimashita.",fr:"L’enfant a expliqué son idée à l’aide de dessins et d’autres supports."},
-      1267:{example:"駅の近くに広い駐車場があります。",romaji:"Eki no chikaku ni hiroi chūshajō ga arimasu.",fr:"Il y a un grand parking près de la gare."},
-      1268:{example:"この道路は工事中なので、別の道を通ってください。",romaji:"Kono dōro wa kōji-chū na node, betsu no michi o tōtte kudasai.",fr:"Cette route est en travaux ; veuillez passer par un autre chemin."},
-      1269:{example:"道路に急に飛び出さないでください。",romaji:"Dōro ni kyū ni tobidasanaide kudasai.",fr:"Ne débouchez pas brusquement sur la route."},
-      1270:{example:"来年、日本へ留学する予定です。",romaji:"Rainen, Nihon e ryūgaku suru yotei desu.",fr:"J’ai prévu d’étudier au Japon l’année prochaine."},
-      1271:{example:"旅行先で素敵な景色に出会いました。",romaji:"Ryokōsaki de suteki na keshiki ni deaimashita.",fr:"Pendant mon voyage, j’ai découvert un paysage magnifique."},
-      1272:{example:"私たちは子どもの頃から仲良い友達です。",romaji:"Watashitachi wa kodomo no koro kara nakayoi tomodachi desu.",fr:"Nous sommes amis depuis l’enfance et nous nous entendons bien."},
-      1273:{example:"風邪をひいて、今日は声が枯れてるよ。",romaji:"Kaze o hiite, kyō wa koe ga kareteru yo.",fr:"J’ai attrapé un rhume et aujourd’hui, j’ai la voix enrouée."},
-      1274:{example:"先生が参考書をくださいました。",romaji:"Sensei ga sankōsho o kudasaimashita.",fr:"Le professeur a eu la gentillesse de me donner un livre de référence."},
-      1275:{example:"友達の卒業を祝って、お祝いのカードを送りました。",romaji:"Tomodachi no sotsugyō o iwatte, oiwai no kādo o okurimashita.",fr:"Pour célébrer la remise de diplôme de mon ami, je lui ai envoyé une carte de félicitations."},
-      1276:{example:"大学を卒業してから、日本で働きたいです。",romaji:"Daigaku o sotsugyō shite kara, Nihon de hatarakitai desu.",fr:"Après avoir obtenu mon diplôme universitaire, j’aimerais travailler au Japon."},
-      1277:{example:"彼は自分から進んで片付けを手伝ってくれました。",romaji:"Kare wa jibun kara susunde katazuke o tetsudatte kuremashita.",fr:"Il a spontanément proposé de m’aider à ranger."},
-      1278:{example:"危ないので、もう少し後ろに下がってください。",romaji:"Abunai node, mō sukoshi ushiro ni sagatte kudasai.",fr:"C’est dangereux, veuillez reculer encore un peu."},
-      1279:{example:"遅れようとしないで、時間に余裕を持って出発しましょう。",romaji:"Okureyō to shinaide, jikan ni yoyū o motte shuppatsu shimashō.",fr:"Ne prenez pas le risque d’être en retard ; partons avec de la marge."},
-      1280:{example:"遅れないようにして、いつもより早く家を出ました。",romaji:"Okurenai yō ni shite, itsumo yori hayaku ie o demashita.",fr:"Pour ne pas être en retard, je suis parti de chez moi plus tôt que d’habitude."}
+      1246:{example:"熱の兆候が見られたので、早めに休みました。",romaji:"Netsu no chōkō ga mirareta node, hayame ni yasumimashita.",fr:"Comme des signes de fièvre apparaissaient, je me suis reposé sans tarder."},
+      1257:{example:"野菜を細かく切って、スープに入れました。",romaji:"Yasai o komakaku kitte, sūpu ni iremashita.",fr:"J’ai coupé finement les légumes avant de les mettre dans la soupe."},
+      1260:{example:"花蕊を観察するために、花を拡大して撮影しました。",romaji:"Kazui o kansatsu suru tame ni, hana o kakudai shite satsuei shimashita.",fr:"J’ai photographié la fleur en gros plan pour observer ses étamines et son pistil."},
+      1261:{example:"日本語を勉強するのが楽しいです。",romaji:"Nihongo o benkyō suru no ga tanoshii desu.",fr:"J’aime étudier le japonais."},
+      1262:{example:"朝、窓を開けて新鮮な空気を入れました。",romaji:"Asa, mado o akete shinsen na kūki o iremashita.",fr:"Le matin, j’ai ouvert la fenêtre pour faire entrer de l’air frais."},
+      1266:{example:"忘れないように、ハンカチをかばんに入れました。",romaji:"Wasurenai yō ni, hankachi o kaban ni iremashita.",fr:"J’ai mis mon mouchoir dans mon sac pour ne pas l’oublier."},
+      1267:{example:"子どもは絵などを使って、自分の考えを説明しました。",romaji:"Kodomo wa e nado o tsukatte, jibun no kangae o setsumei shimashita.",fr:"L’enfant a expliqué son idée à l’aide de dessins et d’autres supports."},
+      1268:{example:"駅の近くに広い駐車場があります。",romaji:"Eki no chikaku ni hiroi chūshajō ga arimasu.",fr:"Il y a un grand parking près de la gare."},
+      1269:{example:"この道路は工事中なので、別の道を通ってください。",romaji:"Kono dōro wa kōji-chū na node, betsu no michi o tōtte kudasai.",fr:"Cette route est en travaux ; veuillez passer par un autre chemin."},
+      1270:{example:"道路に急に飛び出さないでください。",romaji:"Dōro ni kyū ni tobidasanaide kudasai.",fr:"Ne débouchez pas brusquement sur la route."},
+      1271:{example:"来年、日本へ留学する予定です。",romaji:"Rainen, Nihon e ryūgaku suru yotei desu.",fr:"J’ai prévu d’étudier au Japon l’année prochaine."},
+      1272:{example:"旅行先で素敵な景色に出会いました。",romaji:"Ryokōsaki de suteki na keshiki ni deaimashita.",fr:"Pendant mon voyage, j’ai découvert un paysage magnifique."},
+      1273:{example:"私たちは子どもの頃から仲良い友達です。",romaji:"Watashitachi wa kodomo no koro kara nakayoi tomodachi desu.",fr:"Nous sommes amis depuis l’enfance et nous nous entendons bien."},
+      1274:{example:"風邪をひいて、今日は声が枯れてるよ。",romaji:"Kaze o hiite, kyō wa koe ga kareteru yo.",fr:"J’ai attrapé un rhume et aujourd’hui, j’ai la voix enrouée."},
+      1275:{example:"先生が参考書をくださいました。",romaji:"Sensei ga sankōsho o kudasaimashita.",fr:"Le professeur a eu la gentillesse de me donner un livre de référence."},
+      1276:{example:"友達の卒業を祝って、お祝いのカードを送りました。",romaji:"Tomodachi no sotsugyō o iwatte, oiwai no kādo o okurimashita.",fr:"Pour célébrer la remise de diplôme de mon ami, je lui ai envoyé une carte de félicitations."},
+      1277:{example:"大学を卒業してから、日本で働きたいです。",romaji:"Daigaku o sotsugyō shite kara, Nihon de hatarakitai desu.",fr:"Après avoir obtenu mon diplôme universitaire, j’aimerais travailler au Japon."},
+      1278:{example:"彼は自分から進んで片付けを手伝ってくれました。",romaji:"Kare wa jibun kara susunde katazuke o tetsudatte kuremashita.",fr:"Il a spontanément proposé de m’aider à ranger."},
+      1279:{example:"危ないので、もう少し後ろに下がってください。",romaji:"Abunai node, mō sukoshi ushiro ni sagatte kudasai.",fr:"C’est dangereux, veuillez reculer encore un peu."},
+      1280:{example:"遅れようとしないで、時間に余裕を持って出発しましょう。",romaji:"Okureyō to shinaide, jikan ni yoyū o motte shuppatsu shimashō.",fr:"Ne prenez pas le risque d’être en retard ; partons avec de la marge."},
+      1281:{example:"遅れないようにして、いつもより早く家を出ました。",romaji:"Okurenai yō ni shite, itsumo yori hayaku ie o demashita.",fr:"Pour ne pas être en retard, je suis parti de chez moi plus tôt que d’habitude."}
      };
      Object.entries(exampleBatch15).forEach(([rawIndex,example])=>{
       const q=data[Number(rawIndex)];if(!q)return;
