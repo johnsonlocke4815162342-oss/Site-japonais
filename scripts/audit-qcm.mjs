@@ -78,6 +78,7 @@ assert.ok(auditFix.includes('["feedback","classFeedback","jlptFeedback"]'),
 assert.ok(auditFix.includes('["feedback","classFeedback","jlptFeedback","vocabGrid"]'),
   "Translation toggles must also cover vocabulary cards");
 assert.ok(auditFix.includes(".vc-fr,.vc-en"), "Vocabulary translations must be hidden behind a toggle");
+assert.ok(auditFix.includes("decorateVocabularyCards"), "Vocabulary cards must use a single combined translation toggle");
 assert.ok(auditFix.includes('fr.style.display="none"'), "Particle quiz French translation must be hidden initially");
 assert.ok(auditFix.includes('button.style.display="none"'), "Particle translation button must stay hidden until validation");
 assert.ok(auditFix.includes('translation.style.display="none"'), "Main QCM French translations must be hidden initially");
