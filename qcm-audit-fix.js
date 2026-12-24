@@ -759,9 +759,49 @@
      },true);
     });
 
+
+    // Progression persistante du QCM de particules : 100 questions sont déjà
+    // présentes dans data[] ; seules les 63 questions non mappées sont ajoutées
+    // au total global pour éviter de compter deux fois les mêmes exercices.
+    const particleProgressKey="site_japanese_particle_progress_v1";
+    let particleProgress={};
+    try{
+     const savedParticleProgress=JSON.parse(localStorage.getItem(particleProgressKey)||"{}");
+     if(savedParticleProgress&&typeof savedParticleProgress==="object")particleProgress=savedParticleProgress;
+    }catch(e){}
+    pqTotalCount=Object.keys(particleProgress).length;
+    pqOkCount=Object.values(particleProgress).filter(Boolean).length;
+    if($("pqScore"))$("pqScore").textContent="Score : "+pqOkCount+" / "+pqTotalCount;
+    const baseParticleCheck=checkParticleAnswer;
+    checkParticleAnswer=function(){
+     const list=getFilteredPQ(),item=list[pqIdx];
+     if(!item||pqLocked)return;
+     const wasLocked=pqLocked;
+     baseParticleCheck();
+     if(!wasLocked&&pqLocked){
+      const userStr=pqUserAns.join("、");
+      const expectedStr=item.answers.join("、");
+      particleProgress[item.id]=(userStr===expectedStr)||(!!item.alt&&userStr===item.alt);
+      try{localStorage.setItem(particleProgressKey,JSON.stringify(particleProgress));}catch(e){}
+      pqTotalCount=Object.keys(particleProgress).length;
+      pqOkCount=Object.values(particleProgress).filter(Boolean).length;
+      if($("pqScore"))$("pqScore").textContent="Score : "+pqOkCount+" / "+pqTotalCount;
+      if(typeof updateGlobalStats==="function")updateGlobalStats();
+     }
+    };
+
     const baseStats=updateGlobalStats;
     updateGlobalStats=function(){
      baseStats();
+     const mappedParticleCount=Object.keys(PARTICLE_INDEX_MAP).length;
+     const extraParticleIds=Object.keys(particleProgress).filter(id=>!Object.prototype.hasOwnProperty.call(PARTICLE_INDEX_MAP,id));
+     const extraParticleRight=extraParticleIds.filter(id=>particleProgress[id]).length;
+     const extraParticleWrong=extraParticleIds.length-extraParticleRight;
+     // Le total source inclut les 163 particules ; on retire les 100 déjà dans data[].
+     $("total").textContent=Number($("total").textContent)-mappedParticleCount;
+     $("done").textContent=Number($("done").textContent)+extraParticleIds.length;
+     $("right").textContent=Number($("right").textContent)+extraParticleRight;
+     $("wrong").textContent=Number($("wrong").textContent)+extraParticleWrong;
      const keys=Object.keys(classResults);
      const right=keys.filter(k=>classResults[k]).length;
      const wrong=keys.length-right;
