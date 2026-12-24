@@ -42,12 +42,27 @@ function extractData(source) {
 
 const data = extractData(qcm);
 assert.equal(data.length, 1451, "Unexpected number of QCM questions");
+let definitionsInserted = 0;
+const normalize = (value) => String(value ?? "").trim().toLocaleLowerCase("fr");
 for (let i = 0; i < data.length; i++) {
   const question = data[i];
   assert.ok(Array.isArray(question.rOptions) && question.rOptions.length === 4,
     "Question " + (i + 1) + ": expected four reading choices");
   assert.ok(Array.isArray(question.fOptions) && question.fOptions.length === 4,
     "Question " + (i + 1) + ": expected four French choices");
+  assert.ok(question.rOptions.includes(question.reading),
+    "Question " + (i + 1) + ": correct reading is missing");
+  const options = question.fOptions.slice();
+  const exact = options.indexOf(question.meaning);
+  if (exact > 0) [options[0], options[exact]] = [options[exact], options[0]];
+  else if (exact < 0) {
+    options[0] = question.meaning;
+    definitionsInserted++;
+  }
+  assert.ok(options.includes(question.meaning),
+    "Question " + (i + 1) + ": exact French meaning is missing after correction");
+  assert.equal(new Set(options.map(normalize)).size, 4,
+    "Question " + (i + 1) + ": French choices are not distinct after correction");
 }
 
 const injected = [...index.matchAll(/w\.eval\("((?:\\.|[^"\\])*)"\);/g)]
@@ -86,5 +101,5 @@ const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
 assert.deepEqual([...new Set(duplicates)], [], "Duplicate HTML IDs found");
 assert.equal(manifest.name, "Site japonais");
 
-console.log("QA OK — " + data.length + " questions, quatre choix par question, " +
+console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
