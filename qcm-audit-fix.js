@@ -1479,6 +1479,18 @@
      const verifiedEntries25={
       996:{word:"忘る",reading:"わする",meaning:"oublier, perdre de mémoire (forme ancienne/littéraire)",rOptions:["わする","わすれる","わすら","わするう"],options:["oublier, perdre de mémoire (forme ancienne/littéraire)","se souvenir, garder en mémoire","perdre ou égarer un objet","effacer, supprimer volontairement"],example:"初心忘るべからず。",romaji:"Shoshin wasuru bekarazu.",fr:"Il ne faut jamais oublier son idéal de départ."}
      };
+     const verifiedEntries27={
+      1072:{word:"精子",reading:"せいし",meaning:"spermatozoïde",rOptions:["せいし","せいじ","しょうし","じょうし"],options:["spermatozoïde","devoir, responsabilité","base, fondement","art, technique"],example:"精子は受精に関わる細胞です。",romaji:"Seishi wa jusei ni kakawaru saibō desu.",fr:"Le spermatozoïde est une cellule qui participe à la fécondation."},
+      1200:{word:"自らの手でぶっ壊してやるっていう",reading:"みずからのてでぶっこわしてやるっていう",meaning:"dire que l’on va tout détruire de ses propres mains (formulation familière)",rOptions:["みずからのてでぶっこわしてやるっていう","じぶんのてでなおしてやるっていう","みずからのてでつくってやるっていう","ひとのてをかりてなおすっていう"],options:["dire que l’on va tout détruire de ses propres mains (formulation familière)","dire que l’on va réparer soi-même","dire que l’on va tout construire soi-même","dire que l’on va demander de l’aide pour réparer"],example:"彼は「自らの手でぶっ壊してやる」と言った。",romaji:"Kare wa “mizukara no te de bukkowashite yaru” to itta.",fr:"Il a dit qu’il allait tout détruire de ses propres mains."},
+      1356:{word:"物種",reading:"ものだね",meaning:"origine, fondement d’une chose ; graine, semence",rOptions:["ものだね","じまんばなし","ものたね","ものぐさ"],options:["origine, fondement d’une chose ; graine, semence","histoire vantarde, récit où l’on se vante","graine (lecture fautive)","paresse, personne paresseuse"],example:"命あっての物種だ。",romaji:"Inochi atte no monodane da.",fr:"Tant qu’il y a de la vie, il y a de l’espoir."}
+     };
+     Object.entries(verifiedEntries27).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      Object.entries(verifiedEntries25).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
