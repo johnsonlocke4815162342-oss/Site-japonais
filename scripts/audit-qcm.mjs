@@ -96,6 +96,7 @@ assert.ok(auditFix.includes('particleFix58.q="先生 [......] 宿題 [......] �
 assert.ok(auditFix.includes("particleFix161.level=1"), "The malformed one-particle PDF question must be corrected");
 assert.ok(auditFix.includes('particleFix162.alt="は、を"'), "The accepted alternative particle construction must be preserved");
 assert.ok(auditFix.includes('particleFix157.alt="は、に"'), "The accepted destination-particle alternative must be preserved");
+assert.ok(qcm.includes("(item.alt && userStr === item.alt)"), "Particle quiz grading must accept documented alternative answers");
 assert.doesNotMatch(auditFix, /998:\{word:"意地悪"/, "Question 999 must not duplicate the existing 意地悪 entry");
 const particleBlankCount = (item) => (item.q.match(/\[\.\.\.\.\.\.\]/g) || []).length;
 const invalidParticleQuestions = particleQuiz.filter((item) =>
