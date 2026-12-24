@@ -381,14 +381,14 @@ const parseAuditMap = (name) => {
 };
 assert.equal(verified18Explicit["1030"].reading, "けんそんご",
   "謙遜語 must use its own reading, not the reading of 謙譲語");
-const verified30 = parseAuditMap("verifiedEntries30");
-assert.equal(verified30["1072"].word, "精子", "Question 1073 must retain the verified biology term 精子");
-assert.equal(verified30["1072"].reading, "せいし", "Question 1073 must use the reading せいし");
-assert.ok(verified30["1072"].example.includes("精子"), "Question 1073 example must contain 精子");
-assert.equal(verified30["1200"].word, "自らの手でぶっ壊してやるっていう", "Question 1201 phrase must use the colloquial quotation particle っていう");
-assert.ok(verified30["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
-assert.equal(verified30["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
-assert.ok(verified30["1356"].example.includes("物種"), "Question 1357 example must contain 物種");
+const verifiedExtraPatch = parseAuditMap("siteJapaneseLexicalPatchExtra");
+assert.equal(verifiedExtraPatch["1072"].word, "精子", "Question 1073 must retain the verified biology term 精子");
+assert.equal(verifiedExtraPatch["1072"].reading, "せいし", "Question 1073 must use the reading せいし");
+assert.ok(verifiedExtraPatch["1072"].example.includes("精子"), "Question 1073 example must contain 精子");
+assert.equal(verifiedExtraPatch["1200"].word, "自らの手でぶっ壊してやるっていう", "Question 1201 phrase must use the colloquial quotation particle っていう");
+assert.ok(verifiedExtraPatch["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
+assert.equal(verifiedExtraPatch["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
+assert.ok(verifiedExtraPatch["1356"].example.includes("物種"), "Question 1357 example must contain 物種");
 const verified25 = parseAuditMap("verifiedEntries25");
 assert.equal(verified25["996"].word, "忘る", "Question 997 must retain the verified classical word 忘る");
 assert.equal(verified25["996"].reading, "わする", "Question 997 must use the verified reading わする");
