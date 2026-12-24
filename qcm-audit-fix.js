@@ -945,6 +945,7 @@
       1027: { word: "上げる", meaning: "lever, augmenter, élever" },
       1028: { word: "眉", meaning: "sourcil" },
       1029: { word: "事象の地平面", meaning: "horizon des événements (physique)" },
+      1030: { word: "謙遜語", reading: "けんそんご", meaning: "langage humble (terme de grammaire, voir aussi 謙譲語)", example: "謙遜語は、自分をへりくだって表現するときに使われる言葉です。", exampleRomaji: "Kensongo wa, jibun o herikudatte hyōgen suru toki ni tsukawareru kotoba desu.", exampleFr: "Les termes d’humilité servent à parler de soi avec modestie." },
       1031: { word: "所持", meaning: "possession, détention, fait d’avoir sur soi" },
       1032: { word: "人生", meaning: "vie, existence humaine" },
       1033: { word: "鳥", meaning: "oiseau, volaille" },
@@ -1018,6 +1019,7 @@
       1027: ["lever, augmenter, élever", "baisser, diminuer", "cacher, dissimuler", "réduire, raccourcir"],
       1028: ["sourcil", "cil", "paupière", "front"],
       1029: ["horizon des événements (physique)", "orbite d’une planète", "champ gravitationnel", "espace interstellaire"],
+      1030: ["langage humble (terme de grammaire)", "langage honorifique", "langage familier", "langage technique"],
       1031: ["possession, détention, fait d’avoir sur soi", "prêt, emprunt", "vente, commerce", "location, bail"],
       1032: ["vie, existence humaine", "vie quotidienne", "durée d’un séjour", "mode de vie"],
       1033: ["oiseau, volaille", "mammifère", "reptile", "poisson"],
@@ -3248,7 +3250,7 @@ if(typeof saveState==="function")saveState();
       window.__siteJapaneseStudentSafeHide = true;
       // Exclure temporairement quatorze entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
-      const hiddenIndices = new Set([482, 666, 745, 959, 978, 985, 993, 998, 1014, 1030, 1035, 1115, 1346, 1349]);
+      const hiddenIndices = new Set([482, 666, 745, 959, 978, 985, 993, 998, 1014, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
