@@ -702,6 +702,44 @@
     if(data[726]){data[726].example="未知の世界へ飛び出すような冒険に憧れる。";data[726].exampleRomaji="Michi no sekai e tobidasu yō na bōken ni akogareru.";data[726].exampleFr="Je rêve d'une aventure qui me ferait partir vers un monde inconnu.";}
     if(data[730]){data[730].example="その映画には長い副題がついている。";data[730].exampleRomaji="Sono eiga ni wa nagai fukudai ga tsuite iru.";data[730].exampleFr="Ce film possède un long sous-titre.";}
 
+    const contextualOptions13={
+     452:["tôt le matin, à l’aube","fin de soirée","milieu de journée","après-midi"],
+     647:["style traditionnel américain (Ametora)","style vestimentaire japonais traditionnel","tenue de cérémonie formelle","mode sportive contemporaine"],
+     655:["jour de semaine (ouvré)","week-end","jour férié","vacances scolaires"],
+     659:["réveillon du Nouvel An (31 décembre)","jour de l’An (1er janvier)","veille de Noël","fête du printemps"],
+     690:["insensé, sot, stupide","sage, raisonnable","prudent, réfléchi","intelligent, perspicace"],
+     701:["du coin de l’œil, avec dédain","droit dans les yeux","avec admiration","avec inquiétude"],
+     706:["dimanche","lundi","mardi","samedi"],
+     708:["pousser, appuyer","tirer","soulever","tourner"],
+     726:["aventure","routine quotidienne","précaution","planification"],
+     732:["chauffeur, conducteur","passager","mécanicien","contrôleur"],
+     733:["transport, acheminement","stockage","emballage","tri"],
+     738:["unité principale (téléphone)","combiné secondaire","chargeur","antenne extérieure"],
+     743:["organiser, tenir (un événement)","annuler un événement","reporter un événement","participer à un événement"],
+     746:["avoir l’esprit vif, comprendre rapidement","avoir une excellente mémoire","être très bavard","être distrait"],
+     747:["position, statut social","revenu","profession","réputation"],
+     748:["du berceau à la tombe","du matin au soir","d’une année à l’autre","d’un endroit à l’autre"],
+     750:["lieu de rendez-vous","lieu de départ","point d’arrivée","lieu de repos"],
+     751:["rendre la faveur, rendre la pareille","remercier simplement","offrir un cadeau sans raison","oublier un service reçu"],
+     752:["passez une bonne année","joyeux anniversaire","bon voyage","bonne soirée"],
+     753:["banquet de bienvenue","repas d’adieu","réunion de travail","cérémonie de remise de prix"],
+     755:["information, renseignements","opinion personnelle","rumeur","conseil"],
+     758:["réflexion approfondie, prudence","décision impulsive","réflexion superficielle","intuition immédiate"],
+     759:["rassasié, avoir le ventre plein","affamé","assoiffé","fatigué"],
+     767:["poser, mettre, publier (un contenu)","retirer, enlever","cacher, dissimuler","effacer, supprimer"],
+     769:["cachet, rémunération d’un artiste","prix du billet","frais de déplacement","salaire mensuel"],
+     771:["fiabilité, crédibilité","popularité","notoriété","utilité"],
+     772:["accueil, souhaiter la bienvenue","refuser","ignorer","chasser"],
+     773:["acclamations, cris de joie","silence","murmures","sifflets de désapprobation"],
+     781:["inciter, encourager, pousser à","décourager","retarder","interdire"],
+     782:["être fondé sur, se baser sur","s’écarter de","contredire","ignorer"]
+    };
+    Object.entries(contextualOptions13).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+    });
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem);
