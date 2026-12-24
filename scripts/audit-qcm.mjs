@@ -51,6 +51,12 @@ assert.equal(originalGenericExampleIndices.length, 522,
   "The source QCM generic-example audit baseline must remain 522");
 assert.match(index, /<meta\s+name=["']viewport["']/i,
   "The site shell must declare a mobile viewport");
+assert.ok(fs.existsSync("icon.svg"), "The PWA icon file must exist");
+assert.equal(manifest.start_url, "./", "The PWA start URL must remain relative to the GitHub Pages project path");
+assert.equal(manifest.scope, "./", "The PWA scope must remain inside the GitHub Pages project path");
+assert.equal(manifest.display, "standalone", "The installed site must use standalone display mode");
+assert.ok(Array.isArray(manifest.icons) && manifest.icons.some(icon => icon.src === "./icon.svg"),
+  "The PWA manifest must reference the existing icon");
 assert.match(qcm, /<meta\s+name=["']viewport["']/i,
   "The QCM document must declare a mobile viewport");
 assert.ok(index.includes('src="./QCM_Kanji_v14_vocabulaire_corrige%20(1).html"'),
