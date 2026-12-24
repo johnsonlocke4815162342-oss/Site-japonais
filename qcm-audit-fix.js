@@ -846,6 +846,7 @@
       563: { word: "決める", reading: "きめる", meaning: "décider, fixer", rOptions: ["きめる", "きまる", "きめた", "きめよう"] },
       619: { word: "兼任", reading: "けんにん", meaning: "cumuler plusieurs fonctions", rOptions: ["けんにん", "けんむ", "けんじん", "けんに"] },
       665: { word: "山の麓", reading: "やまのふもと", meaning: "pied de la montagne", rOptions: ["やまのふもと", "やまのもと", "やまのすそ", "やまのふち"] },
+      666: { word: "家元", reading: "いえもと", meaning: "chef d’une école traditionnelle, maître d’une lignée artistique", rOptions: ["いえもと", "いえのもと", "いえも", "かもと"], example: "茶道の家元が伝統を守っている。", exampleRomaji: "Sadō no iemoto ga dentō o mamotte iru.", exampleFr: "Le maître de l’école de thé préserve la tradition." },
       692: { word: "完食しました", reading: "かんしょくしました", meaning: "finir entièrement son repas", rOptions: ["かんしょくしました", "かんしょくした", "かんしょくします", "かんしょくする"] },
       699: { word: "大盛り", reading: "おおもり", meaning: "grande portion (supplément de riz ou de nouilles)", rOptions: ["おおもり", "おおもる", "おおもりい", "おおもりょう"] },
       714: { word: "兼務", reading: "けんむ", meaning: "cumuler plusieurs fonctions", rOptions: ["けんむ", "けんにん", "けんぶ", "けんめい"] },
@@ -863,6 +864,7 @@
       563: ["décider, fixer", "hésiter", "annuler", "reporter"],
       619: ["cumuler plusieurs fonctions", "se spécialiser dans une fonction", "transférer un service", "démissionner"],
       665: ["pied de la montagne", "sommet de la montagne", "versant de la montagne", "sentier de montagne"],
+      666: ["chef d’une école traditionnelle, maître d’une lignée artistique", "membre d’une famille ordinaire", "propriétaire d’une maison", "responsable d’une entreprise"],
       692: ["finir entièrement son repas", "laisser des restes", "commencer à manger", "commander un plat"],
       699: ["grande portion (supplément de riz ou de nouilles)", "petite portion", "portion normale", "plat à emporter"],
       714: ["cumuler plusieurs fonctions", "remplacer temporairement un collègue", "partager les bénéfices", "changer de service"],
@@ -3258,7 +3260,7 @@ if(typeof saveState==="function")saveState();
       window.__siteJapaneseStudentSafeHide = true;
       // Exclure temporairement quatorze entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
-      const hiddenIndices = new Set([482, 666, 745, 998, 1014, 1035, 1115, 1346, 1349]);
+      const hiddenIndices = new Set([482, 745, 998, 1014, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
