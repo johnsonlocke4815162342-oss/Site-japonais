@@ -447,6 +447,27 @@ for (const [index, options] of Object.entries(contextual13)) {
   assert.ok(!options.slice(1).some(option => ["apparence", "aspect", "respect", "confiance", "notion"].includes(option.trim().toLowerCase())),
     "Question " + (Number(index) + 1) + " must not retain a generic placeholder distractor");
 }
+const contextual14 = parseAuditMap("contextualOptions14");
+assert.equal(Object.keys(contextual14).length, 19, "Contextual particle-translation batch 14 must cover nineteen questions");
+for (const [index, options] of Object.entries(contextual14)) {
+  assert.equal(options.length, 4, "Question " + (Number(index) + 1) + " must have four French choices");
+  assert.equal(new Set(options).size, 4, "Question " + (Number(index) + 1) + " French choices must be distinct");
+  assert.ok(!options.slice(1).some(option => ["apparence", "aspect", "respect", "confiance", "notion"].includes(option.trim().toLowerCase())),
+    "Question " + (Number(index) + 1) + " must not retain a generic placeholder distractor");
+}
+const verified35 = parseAuditMap("verifiedEntries35");
+assert.equal(Object.keys(verified35).length, 4, "The corrected particle-sentence batch must contain four questions");
+for (const [index, fix] of Object.entries(verified35)) {
+  assert.equal(fix.rOptions.length, 4);
+  assert.equal(new Set(fix.rOptions).size, 4);
+  assert.ok(fix.rOptions.includes(fix.reading));
+  assert.equal(fix.options.length, 4);
+  assert.equal(new Set(fix.options).size, 4);
+  assert.ok(fix.options.includes(fix.meaning));
+  const fragments = fix.word.split("[......]").map(part => part.trim()).filter(Boolean);
+  assert.ok(fragments.every(part => fix.example.includes(part)),
+    "Question " + (Number(index) + 1) + " example must contain the sentence fragments");
+}
 const distractorAuditBatchD = parseAuditMap("siteJapaneseDistractorAuditBatchD_20261224");
 assert.equal(Object.keys(distractorAuditBatchD).length, 4, "The fourth contextual distractor batch must cover all four audited questions");
 for (const [index, fix] of Object.entries(distractorAuditBatchD)) {
