@@ -1397,7 +1397,6 @@
      // Exemples contextualisés et corrections lexicales confirmées — lot 24.
      const exampleBatch24={
       950:{meaning:"abattre, couper (un arbre) ; attaquer (forme ancienne)",options:["abattre, couper (un arbre) ; attaquer (forme ancienne)","planter, faire pousser","protéger, préserver","réparer, reconstruire"],example:"山の木を伐つ作業は、専門家に任せました。",romaji:"Yama no ki o utsu sagyō wa, senmonka ni makasemashita.",fr:"Le travail d’abattage des arbres de la montagne a été confié à des professionnels."},
-      998:{word:"意地悪",reading:"いじわる",rOptions:["いじわる","いじわるい","いじわるな","いじわるさ"],meaning:"méchanceté, malveillance ; méchant, malveillant",options:["méchanceté, malveillance ; méchant, malveillant","bienveillance, gentillesse","honnêteté, sincérité","timidité, réserve"],example:"そんな意地悪を言わないでください。",romaji:"Sonna ijiwaru o iwanaide kudasai.",fr:"Ne dites pas des choses aussi méchantes, s’il vous plaît."},
       1058:{meaning:"court, bref ; élément de mots composés comme 短時間",options:["court, bref ; élément de mots composés comme 短時間","long, prolongé","large, étendu","profond, intense"],example:"短時間で要点をまとめました。",romaji:"Tanjikan de yōten o matomemashita.",fr:"J’ai résumé les points essentiels en peu de temps."},
       1121:{word:"炎",reading:"ほのお",rOptions:["ほのお","ほのほ","ほのおう","ほの"],meaning:"flamme, feu",options:["flamme, feu","fumée, vapeur","cendre, braise","chaleur, température"],example:"ろうそくの炎が静かに揺れていました。",romaji:"Rōsoku no honō ga shizuka ni yurete imashita.",fr:"La flamme de la bougie vacillait doucement."}
      };
