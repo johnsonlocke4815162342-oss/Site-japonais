@@ -439,7 +439,7 @@ appFrame.addEventListener('load',()=>{
    wrappedReverseRender.__meaningPromptWrapped=true;
    w.renderReverse=wrappedReverseRender;
   }
-  w.eval("(function(){const meaningIndex=data.findIndex(q=>q.word==='意味がある');if(meaningIndex>=0){const q=data[meaningIndex],oldMeaning=q.meaning;q.meaning='avoir du sens';q.fOptions=['avoir du sens','être sans importance','être ordinaire','être inutile'];q.rOptions=[...new Set(q.rOptions||[q.reading])];const saved=picks[meaningIndex];if(saved&&saved.f===oldMeaning)saved.f=q.meaning;delete optionOrders[meaningIndex+'_r'];delete optionOrders[meaningIndex+'_f'];if(results[meaningIndex]===true&&saved&&saved.r===q.reading)saved.f=q.meaning;saveState();render();}})()");
+  w.eval("(function(){const meaningIndex=data.findIndex(q=>q.word==='意味がある');if(meaningIndex>=0){const q=data[meaningIndex],oldMeaning=q.meaning;q.meaning='avoir du sens';q.fOptions=['avoir du sens','être sans importance','être ordinaire','être inutile'];q.rOptions=[...new Set(q.rOptions||[q.reading])];const saved=picks[meaningIndex];if(saved&&saved.f===oldMeaning)saved.f=q.meaning;delete optionOrders[meaningIndex+'_r'];delete optionOrders[meaningIndex+'_f'];saveState();render();}})()");
   w.eval("(function(){\n"+
    "const findAll=(word)=>data.map((q,i)=>({q,i})).filter(x=>x.q.word===word);\n"+
    "const setFrench=(word,meaning,opts)=>findAll(word).forEach(({q,i})=>{const old=q.meaning;q.meaning=meaning;q.fOptions=opts.slice();if(picks[i]&&picks[i].f===old)picks[i].f=meaning;delete optionOrders[i+'_f'];});\n"+
