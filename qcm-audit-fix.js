@@ -1453,6 +1453,7 @@
       781:{example:"駅員は、乗客に黄色い線の内側へ下がるよう促す必要があります。",romaji:"Ekiin wa, jōkyaku ni kiiroi sen no uchigawa e sagaru yō unagasu hitsuyō ga arimasu.",fr:"L’agent doit inciter les passagers à rester derrière la ligne jaune."},
       972:{example:"彼は約束を破られたことに怒るのではなく、冷静に話し合った。",romaji:"Kare wa yakusoku o yaburareta koto ni okoru no de wa naku, reisei ni hanashiatta.",fr:"Plutôt que de se mettre en colère après la promesse rompue, il en a discuté calmement."},
       1153:{example:"母は妹の絵の色使いをよく褒める。",romaji:"Haha wa imōto no e no irotsukai o yoku homeru.",fr:"Ma mère complimente souvent l’utilisation des couleurs dans les dessins de ma sœur."},
+      1390:{example:"私は新刊を見つけると、どうしても買いたくてムラムラする。",romaji:"Watashi wa shinkan o mitsukeru to, dōshitemo kaitakute muramura suru.",fr:"Quand je découvre un nouveau livre, j’ai une envie irrésistible de l’acheter."},
       1394:{example:"屋根ありの駐車場なら、雨の日でも車がぬれません。",romaji:"Yane ari no chūshajō nara, ame no hi demo kuruma ga nuremasen.",fr:"Dans un parking couvert, la voiture ne sera pas mouillée même les jours de pluie."}
      };
      Object.entries(exampleBatch25).forEach(([rawIndex,fix])=>{
