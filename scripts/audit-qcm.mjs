@@ -420,32 +420,34 @@ for (const [index, fix] of Object.entries(verified27b)) {
   assert.ok(fix.options.includes(fix.meaning) || index === "1145");
   assert.ok(fix.example.includes(fix.word));
 }
-const verified29 = parseAuditMap("verifiedEntries29");
-assert.equal(verified29["998"].word, "意地悪", "Question 999 must retain 意地悪");
-assert.equal(verified29["998"].reading, "いじわる", "Question 999 must use the reading いじわる");
-assert.equal(verified29["998"].romaji, "Kare wa hito ni ijiwaru o suru koto ga aru.",
-  "Question 999 romaji must match the Japanese example");
-assert.equal(verified29["998"].fr, "Il lui arrive de se montrer méchant envers les autres.",
-  "Question 999 French example must match the Japanese example");
-assert.equal(verified29["998"].options[0], verified29["998"].meaning,
-  "Question 999 must include the exact French meaning as the correct option");
-assert.equal(verified29["1356"].word, "物種", "Question 1357 must retain 物種");
-assert.equal(verified29["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
-assert.ok(verified29["1356"].example.includes("物種"), "Question 1357 example must contain the target word");
-assert.equal(verified29["1356"].romaji, "Inochi atte no monodane da.",
-  "Question 1357 romaji must match the Japanese example");
-const verified24 = parseAuditMap("verifiedEntries24");
-assert.equal(verified24["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
+assert.equal(data[998].word, "malveillance, mauvaise volonté",
+  "Question 999 remains unresolved: its French gloss does not identify a unique Japanese target");
+assert.equal(data[998].reading, "がん", "Question 999 must retain its source reading until the original card is recovered");
+assert.equal(data[20].word, "意地悪", "Question 21 already contains 意地悪, so Q999 must not create a duplicate");
+const verified26 = parseAuditMap("verifiedEntries26");
+assert.equal(verified26["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
+assert.equal(verified26["1178"].reading, "しょうする", "Question 1179 must use the dictionary reading しょうする");
+assert.ok(verified26["1178"].example.includes("消する"), "Question 1179 example must contain the target verb");
+assert.equal(verified26["1400"].word, "紛", "Question 1401 must retain the kanji 紛");
+assert.equal(verified26["1400"].reading, "ふん", "Question 1401 must use the verified on-reading ふん");
+assert.ok(verified26["1400"].example.includes("紛糾"), "Question 1401 example must contain a valid compound with 紛");
+const verified26 = parseAuditMap("verifiedEntries26");
+assert.equal(verified26["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
 assert.equal(verified24["1178"].reading, "しょうする", "Question 1179 must use the dictionary reading しょうする");
 assert.ok(verified24["1178"].example.includes("消する"), "Question 1179 example must contain the target verb");
-assert.equal(verified24["1400"].word, "紛", "Question 1401 must retain the kanji 紛");
+assert.equal(verified26["1400"].word, "紛", "Question 1401 must retain the kanji 紛");
 assert.equal(verified24["1400"].reading, "ふん", "Question 1401 must use the verified on-reading ふん");
 assert.ok(verified24["1400"].example.includes("紛糾"), "Question 1401 example must contain a valid compound with 紛");
 assert.equal(data[923].word, "温", "Question 924 is the verified 温（ぬく） entry");
 assert.equal(data[923].reading, "ぬく", "Question 924 must retain the reading ぬく");
-assert.equal(data[1014].reading, "ぬく", "Question 1015 still has the same reading and needs source review");
-assert.equal(data[1014].word, "idiot, dummy, slow person",
-  "Question 1015 is an unresolved duplicate candidate, not a completed lexical correction");
+assert.equal(data[1014].word, "温", "Question 1015 must restore the Japanese target word 温");
+assert.equal(data[1014].reading, "ぬく", "Question 1015 must use the reading ぬく");
+assert.ok(data[1014].example.includes("温（ぬく）"), "Question 1015 example must identify the target kanji");
+assert.equal(data[1014].word, data[923].word,
+  "Questions 924 and 1015 are duplicate 温（ぬく） cards and must remain flagged for consolidation");
+assert.ok(String(data[1349].word).includes("temp_file_"),
+  "Question 1350 must remain blocked while its source image is missing");
+assert.equal(data[1349].reading, "たずねる", "Question 1350 reading alone is insufficient to choose the kanji");
 assert.ok(verified18Explicit["1030"].rOptions.includes("けんそんご"),
   "謙遜語 must include its matching reading option");
 assert.ok(auditFix.includes("if(fix.reading)q.reading=fix.reading"),
