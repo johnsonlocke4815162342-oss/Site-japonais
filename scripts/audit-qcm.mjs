@@ -92,10 +92,10 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [998, 1047, 1115, 1286, 1346, 1349, 1390],
+  [998, 1115, 1286, 1346, 1349, 1390],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.length, 7,
-  "Seven unresolved generic example placeholders remain and each requires source-level review");
+assert.equal(genericTemplateIndices.length, 6,
+  "Six unresolved generic example placeholders remain and each requires source-level review");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -400,6 +400,14 @@ assert.equal(verified23["923"].meaning, "idiot, personne stupide (terme archaïq
   "Question 924 must explain the archaic and pejorative meaning in French");
 assert.equal(verified23["923"].reading, "ぬく", "Question 924 must use the verified reading ぬく");
 assert.ok(verified23["923"].example.includes("温（ぬく）"), "Question 924 example must identify the target word");
+const verified31 = parseAuditMap("verifiedEntries31");
+assert.equal(verified31["1047"].word, "不案内", "Question 1048 must use the dictionary word 不案内");
+assert.equal(verified31["1047"].reading, "ふあんない", "Question 1048 must use the reading ふあんない");
+assert.ok(verified31["1047"].example.includes("不案内"), "Question 1048 example must contain 不案内");
+assert.ok(verified31["1047"].options.includes(verified31["1047"].meaning),
+  "Question 1048 must include its exact French definition");
+assert.equal(verified31["1047"].romaji, "Kono machi ni wa fuannai na node, eki made no michi o oshiete kudasai.",
+  "Question 1048 romaji must match the Japanese example");
 const verified27b = parseAuditMap("verifiedEntries27");
 assert.equal(verified27b["930"].word, "猫", "Question 931 must retain 猫");
 assert.deepEqual(verified27b["930"].options, ["chat", "chien", "cheval", "lapin"],
