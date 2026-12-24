@@ -1314,6 +1314,23 @@
       const q=data[Number(rawIndex)];if(!q)return;
       q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
      });
+     // Exemples contextualisés supplémentaires — lot 22.
+     const exampleBatch22={
+      1397:{example:"彼は来年、昇進する予定です。",romaji:"Kare wa rainen, shōshin suru yotei desu.",fr:"Il devrait être promu l’année prochaine."},
+      1401:{example:"この制度では、条件を満たすと授業料が免除されます。",romaji:"Kono seido de wa, jōken o mitasu to jugyōryō ga menjo saremasu.",fr:"Dans ce système, les frais de scolarité sont exonérés lorsque les conditions sont remplies."},
+      1402:{example:"不要な項目を除外して、表を整理しました。",romaji:"Fuyō na kōmoku o jogai shite, hyō o seiri shimashita.",fr:"J’ai retiré les éléments inutiles et réorganisé le tableau."},
+      1423:{example:"高貴な雰囲気のある建物を見学しました。",romaji:"Kōki na fun'iki no aru tatemono o kengaku shimashita.",fr:"J’ai visité un bâtiment à l’atmosphère noble."},
+      1424:{example:"夏の暑さで、庭の花が枯れてしまいました。",romaji:"Natsu no atsusa de, niwa no hana ga karete shimaimashita.",fr:"À cause de la chaleur estivale, les fleurs du jardin se sont fanées."},
+      1425:{example:"友達と好きな本を交換しました。",romaji:"Tomodachi to suki na hon o kōkan shimashita.",fr:"J’ai échangé des livres que j’aimais avec un ami."},
+      1426:{example:"旅行の予算を先に決めました。",romaji:"Ryokō no yosan o saki ni kimemashita.",fr:"J’ai d’abord fixé le budget du voyage."},
+      1427:{example:"この病院には、妊婦のための待合室があります。",romaji:"Kono byōin ni wa, ninpu no tame no machiaishitsu ga arimasu.",fr:"Cet hôpital dispose d’une salle d’attente réservée aux femmes enceintes."},
+      1428:{example:"緊張すると、無意識に歯を食いしばってしまいます。",romaji:"Kinchō suru to, muishiki ni ha o kuishibatte shimaimasu.",fr:"Quand je suis tendu, je finis par serrer les dents sans m’en rendre compte."},
+      1435:{example:"案内係の指示に従ってください。",romaji:"Annaigakari no shiji ni shitagatte kudasai.",fr:"Veuillez suivre les indications du personnel d’accueil."}
+     };
+     Object.entries(exampleBatch22).forEach(([rawIndex,example])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
+     });
      Object.entries(verifiedEntries18).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
