@@ -53,6 +53,26 @@ assert.match(index, /<meta\s+name=["']viewport["']/i,
   "The site shell must declare a mobile viewport");
 assert.match(qcm, /<meta\s+name=["']viewport["']/i,
   "The QCM document must declare a mobile viewport");
+assert.ok(index.includes('src="./QCM_Kanji_v14_vocabulaire_corrige%20(1).html"'),
+  "The learning iframe must keep its exact deployed QCM path");
+for (const asset of [
+  "'./manifest.webmanifest'",
+  "'./icon.svg'",
+  "'./QCM_Kanji_v14_vocabulaire_corrige%20(1).html'",
+  "'./qcm-audit-fix.js'"
+]) {
+  assert.ok(sw.includes(asset), "Offline core cache is missing " + asset);
+}
+assert.ok(sw.includes("cache.addAll(CORE_ASSETS)"),
+  "The PWA must precache the QCM and its runtime corrections");
+assert.ok(sw.includes("cache.put(request,response.clone())"),
+  "Successful same-origin requests must be stored for later offline use");
+assert.ok(sw.includes("if(url.origin!==self.location.origin)return"),
+  "The service worker must not cache third-party requests");
+assert.ok(sw.includes("return cached"),
+  "Cached learning resources must remain available when offline");
+assert.ok(sw.includes("site-japonais-shell-v2"),
+  "The PWA cache version must be incremented when the offline core changes");
 assert.ok((index.match(/@media\b/g) || []).length >= 3,
   "The site shell must retain its small-screen responsive breakpoints");
 assert.ok((qcm.match(/@media\b/g) || []).length >= 3,
