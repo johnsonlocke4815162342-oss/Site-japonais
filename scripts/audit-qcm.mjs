@@ -41,6 +41,11 @@ function extractArray(source, variableName) {
 }
 
 const data = extractArray(qcm, "data");
+const originalGenericExampleIndices = data.map((question, index) => ({ question, index }))
+  .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
+  .map(({ index }) => index);
+assert.equal(originalGenericExampleIndices.length, 522,
+  "The source QCM generic-example audit baseline must remain 522");
 assert.match(index, /<meta\s+name=["']viewport["']/i,
   "The site shell must declare a mobile viewport");
 assert.match(qcm, /<meta\s+name=["']viewport["']/i,
@@ -170,6 +175,19 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices, [],
   "No unresolved generic example placeholder may remain visible to students");
+const visibleGenericExampleIndices = originalGenericExampleIndices
+  .filter(index => !hiddenStudentQuestionSet.has(index));
+assert.equal(visibleGenericExampleIndices.length, 518,
+  "Exactly 518 generic source examples must be repaired and visible to students");
+for (const index of visibleGenericExampleIndices) {
+  const question = data[index];
+  assert.ok(question.example && !/この書類には|先生は|授業で|私も時々/.test(question.example),
+    "Question " + (index + 1) + " must have a contextual replacement example");
+  assert.ok(typeof question.exampleRomaji === "string" && question.exampleRomaji.trim(),
+    "Question " + (index + 1) + " replacement example needs romaji");
+  assert.ok(typeof question.exampleFr === "string" && question.exampleFr.trim(),
+    "Question " + (index + 1) + " replacement example needs French");
+}
 assert.equal(hiddenStudentQuestionIndices.length, 4);
 for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
