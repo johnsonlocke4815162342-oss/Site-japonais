@@ -1500,6 +1500,295 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     const verifiedEntries32={
+  "943": {
+    "word": "初",
+    "reading": "うぶ",
+    "meaning": "innocent, naïf, inexpérimenté",
+    "rOptions": [
+      "うぶ",
+      "はつ",
+      "しょ",
+      "うい"
+    ],
+    "options": [
+      "innocent, naïf, inexpérimenté",
+      "expérimenté, averti",
+      "sophistiqué, raffiné",
+      "méfiant, soupçonneux"
+    ],
+    "example": "彼女は初なところがあり、何でも信じてしまう。",
+    "romaji": "Kanojo wa ubuna tokoro ga ari, nandemo shinjite shimau.",
+    "fr": "Elle est encore naïve et croit tout ce qu’on lui dit."
+  },
+  "946": {
+    "word": "又しても",
+    "reading": "またしても",
+    "meaning": "encore une fois, une nouvelle fois",
+    "rOptions": [
+      "またしても",
+      "またもや",
+      "また",
+      "またたく"
+    ],
+    "options": [
+      "encore une fois, une nouvelle fois",
+      "à l’avance, par avance",
+      "au lieu de, à la place de",
+      "par hasard, accidentellement"
+    ],
+    "example": "彼は又しても同じ間違いをした。",
+    "romaji": "Kare wa matashitemo onaji machigai o shita.",
+    "fr": "Il a encore une fois commis la même erreur."
+  },
+  "958": {
+    "word": "合わない答え",
+    "reading": "あわないこたえ",
+    "meaning": "réponse qui ne convient pas, réponse inadaptée",
+    "rOptions": [
+      "あわないこたえ",
+      "あわないこと",
+      "あわないかたち",
+      "あわないことば"
+    ],
+    "options": [
+      "réponse qui ne convient pas, réponse inadaptée",
+      "réponse correcte",
+      "réponse incomplète",
+      "réponse hors sujet"
+    ],
+    "example": "この質問に合わない答えを選んでしまった。",
+    "romaji": "Kono shitsumon ni awanai kotae o erande shimatta.",
+    "fr": "J’ai choisi une réponse qui ne convenait pas à cette question."
+  },
+  "966": {
+    "word": "不都合",
+    "reading": "ふつごう",
+    "meaning": "inconvénient, désagrément, problème",
+    "rOptions": [
+      "ふつごう",
+      "ふつう",
+      "ふこう",
+      "ふごう"
+    ],
+    "options": [
+      "inconvénient, désagrément, problème",
+      "avantage, bénéfice",
+      "commodité, facilité",
+      "convenance, compatibilité"
+    ],
+    "example": "予定に不都合があれば、早めに知らせてください。",
+    "romaji": "Yotei ni futsugō ga areba, hayame ni shirasete kudasai.",
+    "fr": "S’il y a un problème avec l’horaire, prévenez-moi rapidement."
+  },
+  "968": {
+    "word": "気分",
+    "reading": "きぶん",
+    "meaning": "humeur, état d’esprit, sensation",
+    "rOptions": [
+      "きぶん",
+      "きもち",
+      "きぶんがよい",
+      "きぶんてき"
+    ],
+    "options": [
+      "humeur, état d’esprit, sensation",
+      "souvenir, mémoire",
+      "opinion, avis",
+      "habitude, coutume"
+    ],
+    "example": "今日は気分がいいので、散歩に行きたい。",
+    "romaji": "Kyō wa kibun ga ii node, sanpo ni ikitai.",
+    "fr": "Aujourd’hui, je suis de bonne humeur, alors j’ai envie d’aller me promener."
+  },
+  "970": {
+    "word": "気分がよい",
+    "reading": "きぶんがよい",
+    "meaning": "se sentir bien, être de bonne humeur",
+    "rOptions": [
+      "きぶんがよい",
+      "きぶんがわるい",
+      "きぶんがいい",
+      "きぶんがすぐれない"
+    ],
+    "options": [
+      "se sentir bien, être de bonne humeur",
+      "se sentir mal",
+      "être fatigué",
+      "être inquiet"
+    ],
+    "example": "よく眠れたので、今朝は気分がよい。",
+    "romaji": "Yoku nemureta node, kesa wa kibun ga yoi.",
+    "fr": "J’ai bien dormi, donc je me sens bien ce matin."
+  },
+  "972": {
+    "word": "怒る",
+    "reading": "おこる",
+    "meaning": "se mettre en colère, se fâcher, gronder",
+    "rOptions": [
+      "おこる",
+      "おこす",
+      "おきる",
+      "おくる"
+    ],
+    "options": [
+      "se mettre en colère, se fâcher, gronder",
+      "se calmer, s’apaiser",
+      "se réjouir, être content",
+      "s’excuser, présenter ses excuses"
+    ],
+    "example": "彼は小さなことで怒らない。",
+    "romaji": "Kare wa chiisana koto de okoranai.",
+    "fr": "Il ne se fâche pas pour de petites choses."
+  },
+  "1000": {
+    "word": "時",
+    "reading": "とき",
+    "meaning": "moment, instant, époque ; lorsque",
+    "rOptions": [
+      "とき",
+      "とし",
+      "とぎ",
+      "とく"
+    ],
+    "options": [
+      "moment, instant, époque ; lorsque",
+      "lieu, endroit",
+      "personne, individu",
+      "raison, motif"
+    ],
+    "example": "困った時は、先生に相談してください。",
+    "romaji": "Komatta toki wa, sensei ni sōdan shite kudasai.",
+    "fr": "Quand vous avez un problème, consultez votre professeur."
+  },
+  "1003": {
+    "word": "話",
+    "reading": "はなし",
+    "meaning": "conversation, récit, histoire",
+    "rOptions": [
+      "はなし",
+      "はなす",
+      "はな",
+      "はなび"
+    ],
+    "options": [
+      "conversation, récit, histoire",
+      "lettre, courrier",
+      "question, interrogation",
+      "annonce, notification"
+    ],
+    "example": "昨日、先生から面白い話を聞きました。",
+    "romaji": "Kinō, sensei kara omoshiroi hanashi o kikimashita.",
+    "fr": "Hier, j’ai entendu une histoire intéressante de la part du professeur."
+  },
+  "1009": {
+    "word": "運",
+    "reading": "うん",
+    "meaning": "chance, destin, fortune",
+    "rOptions": [
+      "うん",
+      "うんどう",
+      "うんてん",
+      "うんめい"
+    ],
+    "options": [
+      "chance, destin, fortune",
+      "expérience, vécu",
+      "habitude, coutume",
+      "intention, objectif"
+    ],
+    "example": "運がよければ、試合に勝てるかもしれない。",
+    "romaji": "Un ga yokereba, shiai ni kateru kamoshirenai.",
+    "fr": "Si j’ai de la chance, je pourrai peut-être gagner le match."
+  },
+  "1010": {
+    "word": "駅に着く",
+    "reading": "えきにつく",
+    "meaning": "arriver à la gare",
+    "rOptions": [
+      "えきにつく",
+      "えきにいく",
+      "えきでまつ",
+      "えきからでる"
+    ],
+    "options": [
+      "arriver à la gare",
+      "quitter la gare",
+      "changer de train",
+      "attendre sur le quai"
+    ],
+    "example": "約束の時間より早く駅に着きました。",
+    "romaji": "Yakusoku no jikan yori hayaku eki ni tsukimashita.",
+    "fr": "Je suis arrivé à la gare plus tôt que l’heure convenue."
+  },
+  "1011": {
+    "word": "園芸",
+    "reading": "えんげい",
+    "meaning": "horticulture, jardinage",
+    "rOptions": [
+      "えんげい",
+      "えんけい",
+      "えんぎ",
+      "えんげ"
+    ],
+    "options": [
+      "horticulture, jardinage",
+      "agriculture céréalière",
+      "architecture",
+      "peinture"
+    ],
+    "example": "祖母は園芸が好きで、庭に花を育てています。",
+    "romaji": "Sobo wa engei ga suki de, niwa ni hana o sodatete imasu.",
+    "fr": "Ma grand-mère aime le jardinage et fait pousser des fleurs dans son jardin."
+  },
+  "1026": {
+    "word": "服を着る",
+    "reading": "ふくをきる",
+    "meaning": "s’habiller, mettre un vêtement",
+    "rOptions": [
+      "ふくをきる",
+      "ふくをぬぐ",
+      "ふくをかう",
+      "ふくをあらう"
+    ],
+    "options": [
+      "s’habiller, mettre un vêtement",
+      "se déshabiller",
+      "se coiffer",
+      "se chausser"
+    ],
+    "example": "外出する前に、上着を着てください。",
+    "romaji": "Gaishutsu suru mae ni, uwagi o kite kudasai.",
+    "fr": "Avant de sortir, mettez votre veste."
+  },
+  "1036": {
+    "word": "調子",
+    "reading": "ちょうし",
+    "meaning": "état, condition ; ton, rythme",
+    "rOptions": [
+      "ちょうし",
+      "ちょうじ",
+      "ちょうさ",
+      "ちょうせい"
+    ],
+    "options": [
+      "état, condition ; ton, rythme",
+      "cause, origine",
+      "résultat, conclusion",
+      "habitude, coutume"
+    ],
+    "example": "今日は体の調子がいいです。",
+    "romaji": "Kyō wa karada no chōshi ga ii desu.",
+    "fr": "Aujourd’hui, je me sens en forme."
+  }
+};
+    Object.entries(verifiedEntries32).forEach(([rawIndex,fix])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+     q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+     q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+     delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+    });
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
