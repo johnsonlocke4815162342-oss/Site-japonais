@@ -2979,8 +2979,8 @@ if(typeof saveState==="function")saveState();
     });
     if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      // Exclure temporairement les cinq entrées qui ne sont pas sûres à réviser :
-      // quatre sources lexicales corrompues et l’entrée déjà réservée aux adultes.
+      // Exclure temporairement quatre entrées du parcours élève :
+      // trois cartes lexicales sans source fiable et une entrée réservée aux adultes.
       const hiddenIndices = new Set([998, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
