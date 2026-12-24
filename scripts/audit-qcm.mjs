@@ -414,7 +414,13 @@ for (const [index, fix] of Object.entries(verified33)) {
   assert.equal(fix.options.length, 4, "Question " + (Number(index) + 1) + " must have four French choices");
   assert.equal(new Set(fix.options).size, 4, "Question " + (Number(index) + 1) + " French choices must be distinct");
   assert.ok(fix.options.includes(fix.meaning), "Question " + (Number(index) + 1) + " must include its exact French meaning");
-  assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + " example must contain its target word or sentence");
+  if (fix.word.includes("[......]")) {
+    const expectedSentence = fix.word.replace(/\\s*\\[\\.\\.\\.\\.\\.\\.\\]\\s*/g, fix.reading);
+    assert.equal(expectedSentence.replace(/\\s+/g, ""), fix.example.replace(/\\s+/g, ""),
+      "Question " + (Number(index) + 1) + " example must match the particle sentence after filling its blank");
+  } else {
+    assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + " example must contain its target word or sentence");
+  }
 }
 assert.equal(verified33["692"].word, "完食しました", "Question 693 must correct the mistaken 感触しました entry");
 assert.equal(verified33["735"].word, "開始", "Question 736 must use 開始, not 喉越し");
