@@ -155,7 +155,7 @@ for (const source of [index, examplePatchSource]) {
   }
 }
 // Entrées masquées aux élèves par qcm-audit-fix.js (index zéro-based).
-const hiddenStudentQuestionIndices = [998, 1115, 1286, 1346, 1349];
+const hiddenStudentQuestionIndices = [998, 1115, 1346, 1349];
 const hiddenStudentQuestionSet = new Set(hiddenStudentQuestionIndices);
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
@@ -175,8 +175,8 @@ for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
 assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
-  [998, 1115, 1286, 1349],
-  "All four unresolved lexical entries must be excluded from student-facing exercises");
+  [998, 1115, 1349],
+  "All three unresolved lexical entries must be excluded from student-facing exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -371,7 +371,7 @@ assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
 assert.match(auditFix, /hiddenIndices\.forEach\(\(hiddenIndex\) => \{[\s\S]*?excludedForStudents\s*=\s*true/,
   "Every unresolved and age-sensitive entry must be excluded from student-facing exercises");
-assert.match(auditFix, /const hiddenIndices = new Set\(\[998, 1115, 1286, 1346, 1349\]\)/,
+assert.match(auditFix, /const hiddenIndices = new Set\(\[998, 1115, 1346, 1349\]\)/,
   "The exact five blocked entries must be configured");
 assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
   "Visible question total must exclude all five blocked entries");
@@ -804,8 +804,17 @@ const unresolvedWordIndices = suspiciousWordIndices.filter((index) => !corrected
 assert.deepEqual(unresolvedWordIndices, [998, 1349],
   "Only question 999 (source mismatch) and question 1350 (missing image) should remain unresolved");
 
-const unresolvedSemanticIndices = [998, 1115, 1286, 1349];
-assert.deepEqual(unresolvedSemanticIndices, [998, 1115, 1286, 1349],
+const verified36Match = auditFix.match(/const verifiedEntries36 = \{([\s\S]*?)\n    \};/);
+assert.ok(verified36Match, "Source-backed correction for さず / 左図 is missing");
+const verified36 = new Function("return ({" + verified36Match[1] + "})")();
+assert.equal(verified36[1286].word, "左図", "Question 1287 must identify 左図");
+assert.equal(verified36[1286].reading, "さず", "Question 1287 must retain the verified reading さず");
+assert.match(verified36[1286].meaning, /figure de gauche/);
+assert.ok(verified36[1286].example.includes("左図"));
+assert.equal(verified36[1286].fOptions.length, 4);
+assert.ok(verified36[1286].fOptions.includes(verified36[1286].meaning));
+const unresolvedSemanticIndices = [998, 1115, 1349];
+assert.deepEqual(unresolvedSemanticIndices, [998, 1115, 1349],
   "Questions 999, 1116, 1287 and 1350 require source-backed lexical review; script-only Latin scan does not catch Japanese-script corruption");
 for (const index of unresolvedSemanticIndices) {
   assert.ok(data[index].word && data[index].reading && data[index].meaning,
@@ -888,5 +897,5 @@ assert.ok(auditFix.includes('dispute.example="争いは、話し合いで解決�
   auditFix.includes('dispute.exampleFr="Je voudrais résoudre les conflits par le dialogue."'),
   "争い must have a reviewed example and matching French translation");
 
-console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, 5 exemples de vocabulaire restaurés, 4 entrées lexicales explicitement bloquées pour vérification de source, lectures correctes présentes, quatre choix distincts, " +
+console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, 5 exemples de vocabulaire restaurés, 3 entrées lexicales explicitement bloquées pour vérification de source, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
