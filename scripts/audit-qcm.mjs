@@ -74,9 +74,18 @@ assert.ok(auditFix.includes("item.level=item.answers.length"), "Particle filters
 assert.ok(auditFix.includes('particleFix58.q="先生 [......] 宿題 [......] 提出します。"'), "The duplicate generated particle question must be replaced with natural submission wording");
 assert.ok(auditFix.includes("particleFix161.level=1"), "The malformed one-particle PDF question must be corrected");
 assert.ok(auditFix.includes('particleFix162.alt="は、を"'), "The accepted alternative particle construction must be preserved");
-const particleBlankCount = (item) => (item.q.match(/\\[\\.\\.\\.\\.\\.\\.\\]/g) || []).length;
-assert.ok(particleQuiz.every((item) => item.answers.length >= 1 && item.answers.length <= 3 &&
-  particleBlankCount(item) === item.answers.length), "Every particle question must have one to three blanks matching its answers");
+const particleBlankCount = (item) => (item.q.match(/\[\.\.\.\.\.\.\]/g) || []).length;
+const invalidParticleQuestions = particleQuiz.filter((item) =>
+  item.answers.length < 1 || item.answers.length > 3 ||
+  particleBlankCount(item) !== item.answers.length
+).map((item) => ({
+  id: item.id,
+  blankCount: particleBlankCount(item),
+  answerCount: item.answers.length,
+  level: item.level
+}));
+assert.deepEqual(invalidParticleQuestions, [],
+  "Particle blank/answer mismatches: " + JSON.stringify(invalidParticleQuestions));
 const duplicateParticleTexts = new Map();
 particleQuiz.forEach((item) => {
   const key = item.q.replace(/\\s+/g, " ").trim();
