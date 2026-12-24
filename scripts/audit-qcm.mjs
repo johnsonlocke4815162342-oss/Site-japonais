@@ -250,5 +250,23 @@ const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
 assert.deepEqual([...new Set(duplicates)], [], "Duplicate HTML IDs found");
 assert.equal(manifest.name, "Site japonais");
 
+// Vérifications statiques des fonctions de profil et de l’atelier avatar.
+const facesBlock = index.match(/const faces=\\[([\\s\\S]*?)\\];/);
+assert.ok(facesBlock, "Avatar face-shape definitions are missing");
+const faceCount = (facesBlock[1].match(/<path/g) || []).length;
+assert.equal(faceCount, 12, "The avatar atelier must expose twelve face shapes");
+assert.ok(index.includes('id="avatarAtelier"'), "Avatar atelier container is missing");
+assert.ok(index.includes('id="avatarFavorites"'), "Avatar favorites container is missing");
+assert.ok(index.includes("profile.avatarFavorites=favs"), "Avatar favorites are not stored in the profile");
+assert.ok(index.includes("localStorage.setItem(profileStoreKey,JSON.stringify(profile))"),
+  "Profile preferences are not persisted locally");
+assert.ok(index.includes("profile.theme=b.dataset.theme"), "Theme selection is not connected to the profile");
+assert.ok(index.includes("profile.furigana=e.target.checked"), "Furigana toggle is not connected to the profile");
+assert.ok(index.includes("id='furiganaToggle'") || index.includes('id="furiganaToggle"'),
+  "Furigana toggle control is missing");
+assert.ok(index.includes('id="installBtn"'), "PWA install button is missing");
+assert.ok(index.includes("manifest.webmanifest"), "PWA manifest is not referenced");
+assert.ok(index.includes("Exercices") && index.includes("Cours"), "Main navigation labels are missing");
+
 console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
