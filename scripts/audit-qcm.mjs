@@ -419,7 +419,9 @@ for (const [index, fix] of Object.entries(verified33)) {
     assert.equal(expectedSentence.replace(/\\s+/g, ""), fix.example.replace(/\\s+/g, ""),
       "Question " + (Number(index) + 1) + " example must match the particle sentence after filling its blank");
   } else {
-    assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + " example must contain its target word or sentence");
+    const targetFragments = fix.word.split("[......]").map(part => part.trim()).filter(Boolean);
+  assert.ok(targetFragments.every(part => fix.example.includes(part)),
+    "Question " + (Number(index) + 1) + " example must contain the target sentence fragments");
   }
 }
 assert.equal(verified33["692"].word, "完食しました", "Question 693 must correct the mistaken 感触しました entry");
