@@ -41,6 +41,13 @@ function extractArray(source, variableName) {
 }
 
 const data = extractArray(qcm, "data");
+const hiddenStudentQuestionIndex = 1346;
+assert.ok(auditFix.includes("data[hiddenIndex].excludedForStudents = true"),
+  "The age-inappropriate source entry must be hidden from the student-facing quiz");
+assert.ok(auditFix.includes("option.hidden = true") && auditFix.includes("option.disabled = true"),
+  "The hidden entry must not be selectable from the question dropdown");
+assert.ok(auditFix.includes("const visibleTotal = data.length - 1"),
+  "Student-facing progress must exclude the hidden entry");
 
 // Rejoue les lots d'exemples intégrés afin de mesurer les modèles génériques restants.
 function collectExampleMaps(source) {
@@ -89,13 +96,14 @@ if (data[996]) Object.assign(data[996], {
   exampleFr: "Il ne faut pas oublier la bonté des autres."
 });
 const genericTemplateIndices = data.map((question, index) => ({ question, index }))
-  .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
+  .filter(({ question, index }) => index !== hiddenStudentQuestionIndex &&
+    /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [998, 1115, 1286, 1346, 1349],
+  [998, 1115, 1286, 1349],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.length, 5,
-  "Five unresolved generic example placeholders remain and each requires source-level review");
+assert.equal(genericTemplateIndices.length, 4,
+  "Four unresolved generic example placeholders remain; the fifth source entry is intentionally hidden from the student-facing quiz");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
