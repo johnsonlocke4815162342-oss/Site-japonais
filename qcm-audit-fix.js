@@ -740,6 +740,33 @@
      delete optionOrders[i+"_f"];
     });
 
+    const contextualOptions14={
+     812:["Je bois du jus tous les jours.","Je bois du café chaque matin.","Je mange des fruits tous les jours.","Je prépare du jus pour mes amis."],
+     813:["J’écris un rapport.","Je lis un rapport.","Je corrige un rapport.","Je remets un rapport."],
+     814:["J’ai besoin d’un dictionnaire.","J’ai acheté un dictionnaire.","J’ai emprunté un dictionnaire.","J’ai perdu un dictionnaire."],
+     815:["J’ai fermé la fenêtre.","J’ai ouvert la fenêtre.","J’ai nettoyé la fenêtre.","J’ai regardé par la fenêtre."],
+     816:["Veuillez apposer votre sceau.","Veuillez signer le document.","Veuillez remplir ce formulaire.","Veuillez remettre ce dossier."],
+     817:["J’appuie sur le bouton.","Je tourne le bouton.","Je retire le bouton.","Je répare le bouton."],
+     818:["Veuillez éteindre la lumière.","Veuillez allumer la lumière.","Veuillez ouvrir la porte.","Veuillez fermer la fenêtre."],
+     819:["J’ai passé un examen.","J’ai préparé un examen.","J’ai corrigé un examen.","J’ai annulé un examen."],
+     820:["Je veux un ordinateur.","J’utilise un ordinateur.","J’ai acheté un ordinateur.","Je répare un ordinateur."],
+     821:["La clé a été retrouvée.","La clé a été perdue.","La clé a été cassée.","La clé a été cachée."],
+     822:["On voit la montagne.","La montagne est cachée par les nuages.","Je monte à la montagne.","La montagne est très proche."],
+     823:["Des fleurs sont écloses.","Les fleurs sont tombées.","Les fleurs sont fanées.","Les fleurs ont été plantées."],
+     824:["Un bébé est né.","Un bébé dort.","Un bébé sourit.","Un bébé grandit."],
+     825:["La cérémonie de mariage commence.","La cérémonie de mariage est terminée.","La cérémonie de mariage est reportée.","La cérémonie de mariage est annulée."],
+     826:["Le train s’est arrêté.","Le train est parti.","Le train est arrivé.","Le train est en retard."],
+     827:["L’immeuble a été construit.","L’immeuble a été démoli.","L’immeuble a été rénové.","L’immeuble est en vente."],
+     828:["J’étudie le japonais.","J’enseigne le japonais.","Je parle japonais.","Je traduis le japonais."],
+     829:["Je comprends les kanji.","J’écris les kanji.","Je lis les kanji.","J’apprends les kanji par cœur."],
+     830:["Je m’absente du travail.","Je commence le travail.","Je quitte mon emploi.","Je travaille à domicile."]
+    };
+    Object.entries(contextualOptions14).forEach(([rawIndex,options])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.fOptions=options.slice();q.fOptions[0]=q.meaning;
+     delete optionOrders[i+"_f"];
+    });
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem);
@@ -2128,6 +2155,19 @@
   }
 };
      Object.entries(verifiedEntries34).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
+     const verifiedEntries35={
+      811:{word:"車 [......] 注意してください。",reading:"に",meaning:"Faites attention aux voitures.",rOptions:["に","が","へ","を"],options:["Faites attention aux voitures.","Faites attention aux piétons.","Traversez la rue.","Attendez le bus."],example:"車に注意してください。",romaji:"Kuruma ni chūi shite kudasai.",fr:"Faites attention aux voitures."},
+      831:{word:"大学 [......] 通っています。",reading:"に",meaning:"Je fréquente l’université.",rOptions:["に","が","へ","を"],options:["Je fréquente l’université.","Je travaille à l’université.","Je visite l’université.","J’enseigne à l’université."],example:"大学に通っています。",romaji:"Daigaku ni kayotte imasu.",fr:"Je fréquente l’université."},
+      832:{word:"ミーティング [......] 出席します。",reading:"に",meaning:"J’assiste à la réunion.",rOptions:["に","が","へ","を"],options:["J’assiste à la réunion.","J’organise la réunion.","J’annule la réunion.","Je quitte la réunion."],example:"ミーティングに出席します。",romaji:"Mītingu ni shusseki shimasu.",fr:"J’assiste à la réunion."},
+      833:{word:"読書会 [......] 参加します。",reading:"に",meaning:"Je participe au club de lecture.",rOptions:["に","が","へ","を"],options:["Je participe au club de lecture.","J’organise un club de lecture.","Je quitte le club de lecture.","Je lis seul à la maison."],example:"読書会に参加します。",romaji:"Dokusho-kai ni sanka shimasu.",fr:"Je participe au club de lecture."}
+     };
+     Object.entries(verifiedEntries35).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
       q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
