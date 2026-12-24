@@ -949,6 +949,81 @@
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
      
+     // Exemples contextualisés supplémentaires — lot 16.
+     const exampleBatch16={
+      1290:{example:"雨が降った後は、道が滑りやすくなります。",romaji:"Ame ga futta ato wa, michi ga suberiyasuku narimasu.",fr:"Après la pluie, la route devient glissante."},
+      1291:{example:"必要なら、喜んで手伝います。",romaji:"Hitsuyō nara, yorokonde tetsudaimasu.",fr:"Si nécessaire, je vous aiderai volontiers."},
+      1292:{example:"毎日少しずつ日本語を読むようにしています。",romaji:"Mainichi sukoshi zutsu Nihongo o yomu yō ni shite imasu.",fr:"Je fais en sorte de lire un peu de japonais chaque jour."},
+      1293:{example:"家を出ようとしたとき、電話が鳴りました。",romaji:"Ie o deyō to shita toki, denwa ga narimashita.",fr:"Au moment où j’allais sortir, le téléphone a sonné."},
+      1294:{example:"財布を机の上に置き忘れました。",romaji:"Saifu o tsukue no ue ni okiwasuremashita.",fr:"J’ai oublié mon portefeuille sur le bureau."},
+      1296:{example:"リュックを背中に背負いました。",romaji:"Ryukku o senaka ni seoi mashita.",fr:"J’ai porté mon sac à dos sur le dos."},
+      1297:{example:"台風が近づいているので、学校は休みになりました。",romaji:"Taifū ga chikazuite iru node, gakkō wa yasumi ni narimashita.",fr:"L’école a été fermée parce qu’un typhon approchait."},
+      1298:{example:"よく考えてから答えを選びましょう。",romaji:"Yoku kangaete kara kotae o erabimashō.",fr:"Réfléchissons bien avant de choisir la réponse."},
+      1299:{example:"三日以内に返事をします。",romaji:"Mikka inai ni henji o shimasu.",fr:"Je vous répondrai dans les trois jours."},
+      1301:{example:"この店の売りは新鮮な野菜です。",romaji:"Kono mise no uri wa shinsen na yasai desu.",fr:"Le point fort de ce magasin, ce sont ses légumes frais."},
+      1302:{example:"病の原因を調べる研究が進んでいます。",romaji:"Yamai no gen'in o shiraberu kenkyū ga susunde imasu.",fr:"Les recherches visant à comprendre les causes de la maladie progressent."},
+      1303:{example:"この製品は質が高いです。",romaji:"Kono seihin wa shitsu ga takai desu.",fr:"Ce produit est de bonne qualité."},
+      1304:{example:"机の上に新しいパソコンが一台あります。",romaji:"Tsukue no ue ni atarashii pasokon ga ichidai arimasu.",fr:"Il y a un nouvel ordinateur sur le bureau."},
+      1305:{example:"大学院で研究を続けています。",romaji:"Daigakuin de kenkyū o tsuzukete imasu.",fr:"Je poursuis mes recherches à l’université."},
+      1306:{example:"答えをノートに書きました。",romaji:"Kotae o nōto ni kakimashita.",fr:"J’ai écrit la réponse dans mon cahier."},
+      1307:{example:"彼は静かに部屋を去りました。",romaji:"Kare wa shizuka ni heya o sarimashita.",fr:"Il a quitté la pièce calmement."},
+      1308:{example:"カップにお茶を注ぎました。",romaji:"Kappu ni ocha o sosogimashita.",fr:"J’ai versé du thé dans la tasse."},
+      1309:{example:"電車が線路の上を走っています。",romaji:"Densha ga senro no ue o hashitte imasu.",fr:"Le train roule sur les rails."},
+      1310:{example:"先生から日本語を習っています。",romaji:"Sensei kara Nihongo o naratte imasu.",fr:"J’apprends le japonais avec un professeur."},
+      1311:{example:"兄は毎朝早く起きます。",romaji:"Ani wa maiasa hayaku okimasu.",fr:"Mon grand frère se lève tôt chaque matin."},
+      1312:{example:"新しい服を買いました。",romaji:"Atarashii fuku o kaimashita.",fr:"J’ai acheté de nouveaux vêtements."},
+      1313:{example:"春になると桜が咲きます。",romaji:"Haru ni naru to sakura ga sakimasu.",fr:"Les cerisiers fleurissent au printemps."},
+      1314:{example:"旅の思い出を写真に残しました。",romaji:"Tabi no omoide o shashin ni nokoshimashita.",fr:"J’ai gardé des souvenirs de voyage en photo."},
+      1315:{example:"友達に本を貸しました。",romaji:"Tomodachi ni hon o kashimashita.",fr:"J’ai prêté un livre à un ami."},
+      1316:{example:"講堂で卒業式が行われました。",romaji:"Kōdō de sotsugyōshiki ga okonawaremashita.",fr:"La cérémonie de remise des diplômes a eu lieu dans l’auditorium."},
+      1317:{example:"夏休みに家族と旅行しました。",romaji:"Natsuyasumi ni kazoku to ryokō shimashita.",fr:"J’ai voyagé avec ma famille pendant les vacances d’été."},
+      1318:{example:"庭に花の種をまきました。",romaji:"Niwa ni hana no tane o makimashita.",fr:"J’ai semé des graines de fleurs dans le jardin."},
+      1320:{example:"電車が遅れて、授業に遅刻してしまいました。",romaji:"Densha ga okurete, jugyō ni chikoku shite shimaimashita.",fr:"Le train a eu du retard et je suis arrivé en retard en cours."},
+      1321:{example:"図書館を利用して資料を調べました。",romaji:"Toshokan o riyō shite shiryō o shirabemashita.",fr:"J’ai utilisé la bibliothèque pour consulter des documents."},
+      1323:{example:"この店は海外から果物を輸入しています。",romaji:"Kono mise wa kaigai kara kudamono o yunyū shite imasu.",fr:"Ce magasin importe des fruits de l’étranger."},
+      1324:{example:"祖母は庭で花を育てています。",romaji:"Sobo wa niwa de hana o sodてています.",fr:"Ma grand-mère fait pousser des fleurs dans son jardin."},
+      1326:{example:"子どもたちは公園でボールを追いかけています。",romaji:"Kodomotachi wa kōen de bōru o oikakete imasu.",fr:"Les enfants courent après un ballon dans le parc."},
+      1328:{example:"物語の主人公は多くの災厄に遭いました。",romaji:"Monogatari no shujinkō wa ōku no saiyaku ni aimashita.",fr:"Le personnage principal de l’histoire a subi de nombreux malheurs."},
+      1329:{example:"朝の散歩は私の日課です。",romaji:"Asa no sanpo wa watashi no nikka desu.",fr:"Ma promenade matinale fait partie de ma routine quotidienne."},
+      1331:{example:"この時計は偽物だと分かりました。",romaji:"Kono tokei wa nisemono da to wakarimashita.",fr:"J’ai découvert que cette montre était une contrefaçon."},
+      1332:{example:"その言い方だと誤解されるかもしれないね。",romaji:"Sono iikata da to gokai sareru kamo shirenai ne.",fr:"Présenté de cette façon, cela pourrait être mal compris."},
+      1334:{example:"旅行の日程はまだ未定です。",romaji:"Ryokō no nittei wa mada mitei desu.",fr:"Les dates du voyage ne sont pas encore fixées."}
+     };
+     Object.entries(exampleBatch16).forEach(([rawIndex,example])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
+     });
+
+     // Lectures et définitions grammaticales vérifiées — lot 17.
+     const verifiedEntries17={
+      1261:{meaning:"le fait de… ; nominalise une action ou met le sujet en relief",options:["le fait de… ; nominalise une action ou met le sujet en relief","bien que, même si","parce que, puisque","dans le but de"],example:"日本語を勉強するのが楽しいです。",romaji:"Nihongo o benkyō suru no ga tanoshii desu.",fr:"Le fait d’étudier le japonais est amusant."},
+      1262:{meaning:"fenêtre",options:["fenêtre","porte","mur","plafond"],example:"窓を開けると、涼しい風が入ってきました。",romaji:"Mado o akeru to, suzushii kaze ga haitte kimashita.",fr:"Quand j’ai ouvert la fenêtre, une brise fraîche est entrée."},
+      1263:{word:"なので・ので",reading:"なので・ので",meaning:"parce que, puisque ; exprime la cause ou la raison",rOptions:["なので・ので","のに・なのに","のが・のは","から・けれど"],options:["parce que, puisque ; exprime la cause ou la raison","bien que, même si","le fait de…","afin de, dans le but de"],example:"雨が降っているので、家にいます。",romaji:"Ame ga futte iru node, ie ni imasu.",fr:"Comme il pleut, je reste à la maison."},
+      1264:{word:"のに・なのに",reading:"のに・なのに",meaning:"bien que, même si ; exprime la concession ou le contraste",rOptions:["のに・なのに","ので・なので","のが・のは","から・ので"],options:["bien que, même si ; exprime la concession ou le contraste","parce que, puisque","le fait de…","afin de, dans le but de"],example:"雨が降っているのに、彼は傘を持っていません。",romaji:"Ame ga futte iru noni, kare wa kasa o motte imasen.",fr:"Bien qu’il pleuve, il n’a pas de parapluie."},
+      1265:{word:"ことに〜なった／ことにした",reading:"ことになった・ことにした",meaning:"il a été décidé que… ; décider de faire…",rOptions:["ことになった・ことにした","ことがある・ことができる","ことにする・ことになる","ことはない・ことではない"],options:["il a été décidé que… ; décider de faire…","avoir déjà fait quelque chose","être capable de faire quelque chose","ne pas avoir besoin de faire quelque chose"],example:"来月から日本語の授業を受けることにしました。",romaji:"Raigetsu kara Nihongo no jugyō o ukeru koto ni shimashita.",fr:"J’ai décidé de suivre des cours de japonais à partir du mois prochain."},
+      1267:{meaning:"dessins, illustrations, etc.",options:["dessins, illustrations, etc.","photos, portraits, etc.","lettres, documents, etc.","sons, voix, etc."],example:"壁に絵などを飾りました。",romaji:"Kabe ni e nado o kazarimashita.",fr:"J’ai décoré le mur avec des dessins et d’autres illustrations."},
+      1268:{reading:"ちゅうしゃじょう",rOptions:["ちゅうしゃじょう","ちゅしゃじょう","ちゅうしゃじょ","ちゅうじょう"],example:"駅の近くに大きな駐車場があります。",romaji:"Eki no chikaku ni ōkina chūshajō ga arimasu.",fr:"Il y a un grand parking près de la gare."},
+      1269:{meaning:"route, chaussée, voie de circulation",options:["route, chaussée, voie de circulation","chemin de fer","trottoir","passage piéton"],example:"この道路は工事中です。",romaji:"Kono dōro wa kōji-chū desu.",fr:"Cette route est en travaux."},
+      1273:{meaning:"bien s’entendre, être proche (forme courante : 仲が良い)",options:["bien s’entendre, être proche (forme courante : 仲が良い)","être en désaccord","être éloigné","être indifférent"}},
+      1277:{meaning:"fin d’études, diplôme ; obtenir son diplôme, terminer ses études",options:["fin d’études, diplôme ; obtenir son diplôme, terminer ses études","inscription, admission","redoublement, échec scolaire","rentrée des classes"]},
+      1284:{meaning:"à une jeune fille ; に marque le destinataire",options:["à une jeune fille ; に marque le destinataire","par une jeune fille","avec une jeune fille","depuis une jeune fille"}},
+      1285:{meaning:"être censé, devoir probablement ; exprime une attente fondée",options:["être censé, devoir probablement ; exprime une attente fondée","être interdit de","avoir déjà fini","ne pas pouvoir"}},
+      1288:{word:"〜てしまう",reading:"てしまう",meaning:"faire complètement ; finir par faire ; faire par inadvertance ou avec regret",rOptions:["てしまう","ておく","てみる","てある"],options:["faire complètement ; finir par faire ; faire par inadvertance ou avec regret","faire à l’avance et laisser tel quel","essayer de faire","être dans un état résultant d’une action"],example:"財布を家に忘れてしまいました。",romaji:"Saifu o ie ni wasurete shimaimashita.",fr:"J’ai malheureusement oublié mon portefeuille à la maison."},
+      1289:{word:"〜ておく",reading:"ておく",meaning:"faire à l’avance ; faire et laisser tel quel pour plus tard",rOptions:["ておく","てしまう","てみる","てある"],options:["faire à l’avance ; faire et laisser tel quel pour plus tard","faire complètement ou avec regret","essayer de faire","être dans un état résultant d’une action"],example:"明日のために、宿題をしておきます。",romaji:"Ashita no tame ni, shukudai o shite okimasu.",fr:"Je fais mes devoirs à l’avance pour demain."}
+     };
+     Object.entries(verifiedEntries17).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      if(fix.word)q.word=fix.word;
+      if(fix.reading)q.reading=fix.reading;
+      if(fix.meaning)q.meaning=fix.meaning;
+      if(fix.rOptions)q.rOptions=fix.rOptions.slice();
+      if(fix.options)q.fOptions=fix.options.slice();
+      if(fix.example)q.example=fix.example;
+      if(fix.romaji)q.exampleRomaji=fix.romaji;
+      if(fix.fr)q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
+
      // Forme classique confirmée par la lecture わする.
      const classicalForget=data[996];
      if(classicalForget){
