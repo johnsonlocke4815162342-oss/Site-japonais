@@ -175,6 +175,13 @@ try { new Function(embeddedPatch[1]); }
 catch (error) { throw new Error("Injected iframe patch: " + error.message); }
 assert.ok(index.includes("qcm-audit-fix.js"), "QCM correction script is not loaded by index.html");
 
+// Les furigana ne doivent pas révéler la lecture du mot demandé avant validation.
+assert.ok(index.includes("answeredForFurigana&&!word.querySelector('ruby.site-furigana')"),
+  "The quiz prompt must hide furigana until the answer is submitted");
+assert.ok(index.includes("!answeredForFurigana&&(n.parentElement?.closest('#word')||n.parentElement?.closest('#exampleDisplay'))"),
+  "Prompt and example text must not leak the target reading before validation");
+
+
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
