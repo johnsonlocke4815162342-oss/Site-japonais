@@ -1490,7 +1490,7 @@
       q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
-     });
+     });}
      Object.entries(verifiedEntries25).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
