@@ -1465,11 +1465,11 @@
      const verifiedEntries22={
       972:{word:"怒る",reading:"おこる",meaning:"se mettre en colère, se fâcher, gronder",rOptions:["おこる","おこす","おきる","おくる"],options:["se mettre en colère, se fâcher, gronder","se produire, arriver","se réveiller, se lever","envoyer, expédier"],example:"彼は約束を破られたことに怒るのではなく、冷静に話し合った。",romaji:"Kare wa yakusoku o yaburareta koto ni okoru no de wa naku, reisei ni hanashiatta.",fr:"Plutôt que de se mettre en colère après la promesse rompue, il en a discuté calmement."}
      };
-     const verifiedEntries24={
+     const verifiedEntries26={
       1178:{word:"消する",reading:"しょうする",meaning:"disparaître, s'effacer (verbe littéraire ancien)",rOptions:["しょうする","しょうずる","けす","きえる"],options:["disparaître, s'effacer (verbe littéraire ancien)","effacer, supprimer","s'éteindre, disparaître","dissoudre, défaire"],example:"この恨みを消するすべなし。",romaji:"Kono urami o shōsuru sube nashi.",fr:"Il n'existe aucun moyen d'effacer cette rancune."},
       1400:{word:"紛",reading:"ふん",meaning:"désordre, confusion, enchevêtrement",rOptions:["ふん","ぶん","ふう","ふく"],options:["désordre, confusion, enchevêtrement","progrès, développement","chaleur, température","effort, persévérance"],example:"意見が紛糾し、会議は予定より長引いた。",romaji:"Iken ga funkyū shi, kaigi wa yotei yori nagabita.",fr:"Les avis se sont embrouillés et la réunion a duré plus longtemps que prévu."}
      };
-     Object.entries(verifiedEntries24).forEach(([rawIndex,fix])=>{
+     Object.entries(verifiedEntries26).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
       q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
@@ -1490,12 +1490,12 @@
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
-     const verifiedEntries24={
+     const verifiedEntries26={
       930:{word:"猫",reading:"ねこ",meaning:"chat",rOptions:["ねこ","いぬ","うま","うさぎ"],options:["chat","chien","cheval","lapin"],example:"猫が窓のそばで昼寝をしています。",romaji:"Neko ga mado no soba de hirune o shite imasu.",fr:"Le chat fait la sieste près de la fenêtre."},
-      1088:{word:"正しい",reading:"ただしい",meaning:"correct, juste, exact",rOptions:["ただしい","じつぶつだい","よいとしをおむかえください","ぶじ"],options:["correct, juste, exact","faux, erroné","prudent, prudent","compliqué"],example:"この答えは正しいです。",romaji:"Kono kotae wa tadashii desu.",fr:"Cette réponse est correcte."},
-      1145:{word:"お釣り",reading:"おつり",meaning:"monnaie rendue, monnaie",rOptions:["おつり","しょうばい","かんこうきゃく","げい"],options:["monnaie rendue","prix affiché","montant total","billet de banque"],example:"千円を払って、三百円のお釣りをもらいました。",romaji:"Sen-en o haratte, sanbyaku-en no otsuri o moraimashita.",fr:"J’ai payé 1 000 yens et reçu 300 yens de monnaie."}
+      1088:{word:"正しい",reading:"ただしい",meaning:"correct, juste, exact",rOptions:["ただしい","ただす","たしか","たのしい"],options:["correct, juste, exact","faux, erroné","certain, sûr","agréable, amusant"],example:"この答えは正しいです。",romaji:"Kono kotae wa tadashii desu.",fr:"Cette réponse est correcte."},
+      1145:{word:"お釣り",reading:"おつり",meaning:"monnaie rendue, monnaie",rOptions:["おつり","おつかい","つりあい","おつとめ"],options:["monnaie rendue","prix affiché","montant total","billet de banque"],example:"千円を払って、三百円のお釣りをもらいました。",romaji:"Sen-en o haratte, sanbyaku-en no otsuri o moraimashita.",fr:"J’ai payé 1 000 yens et reçu 300 yens de monnaie."}
      };
-     Object.entries(verifiedEntries24).forEach(([rawIndex,fix])=>{
+     Object.entries(verifiedEntries26).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
       q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
