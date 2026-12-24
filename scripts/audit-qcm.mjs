@@ -262,6 +262,47 @@ for (const [index, fix] of Object.entries(verified19)) {
   assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + ": example must contain target word");
 }
 
+const lexicalScript = injected.find((source) => source.includes("const repairs="));
+assert.ok(lexicalScript, "Targeted lexical restoration map is missing");
+const lexicalMatch = lexicalScript.match(/const repairs=(\{[\s\S]*?\});/);
+assert.ok(lexicalMatch, "Targeted lexical restoration map cannot be parsed");
+const lexicalRepairs = JSON.parse(lexicalMatch[1]);
+assert.equal(Object.keys(lexicalRepairs).length, 74, "Unexpected number of targeted lexical restorations");
+for (const [index, fix] of Object.entries(lexicalRepairs)) {
+  assert.equal(fix.fOptions.length, 4, "Question " + (Number(index) + 1) + ": expected four restored French choices");
+  assert.ok(fix.fOptions.includes(fix.meaning), "Question " + (Number(index) + 1) + ": restored French meaning missing");
+  assert.equal(new Set(fix.fOptions.map(normalize)).size, 4,
+    "Question " + (Number(index) + 1) + ": restored French choices must be distinct");
+  if (fix.reading) assert.ok(fix.rOptions.includes(fix.reading),
+    "Question " + (Number(index) + 1) + ": restored reading missing");
+}
+const verified16Match = auditFix.match(/const verifiedEntries16=\{([\s\S]*?)\n\s*\};/);
+assert.ok(verified16Match, "Verified vocabulary batch 16 is missing");
+const verified16 = new Function("return ({" + verified16Match[1] + "})")();
+assert.equal(verified16[1014].word, "温", "The archaic ぬく entry must retain its source-backed kanji");
+assert.match(verified16[1014].meaning, /archaïque et péjoratif/,
+  "The archaic insult must be clearly labelled as dated and pejorative");
+assert.ok(verified16[1014].example.includes("温（ぬく）"),
+  "The archaic ぬく example must identify the historical form");
+const verified18Match = auditFix.match(/const verifiedEntries18=\{([\s\S]*?)\n\s*\};/);
+assert.ok(verified18Match, "Verified vocabulary batch 18 is missing");
+const verified18 = new Function("return ({" + verified18Match[1] + "})")();
+assert.equal(verified18[978].word, "結果", "Reading けっか must map to 結果");
+assert.equal(verified18[1030].word, "謙遜語", "Reading けんそんご must map to 謙遜語");
+assert.ok(auditFix.includes('classicalForget.word="忘る"'),
+  "The classical form 忘る must be retained for reading わする");
+const verified21Match = auditFix.match(/const verifiedEntries21=\{([\s\S]*?)\n\s*\};/);
+assert.ok(verified21Match, "Verified vocabulary batch 21 is missing");
+const verified21 = new Function("return ({" + verified21Match[1] + "})")();
+assert.equal(verified21[1396].word, "格", "The corrected 格 entry must be retained");
+assert.equal(verified21[1396].reading, "かく", "The corrected 格 reading must be かく");
+const verified22Match = auditFix.match(/const verifiedEntries22=\{([\s\S]*?)\n\s*\};/);
+assert.ok(verified22Match, "Verified vocabulary batch 22 is missing");
+const verified22 = new Function("return ({" + verified22Match[1] + "})")();
+assert.equal(verified22[972].word, "怒る", "The angry verb entry must be 怒る");
+assert.equal(verified22[972].reading, "おこる", "The angry verb reading must be おこる");
+assert.ok(auditFix.includes('1394:{example:"屋根ありの駐車場なら、雨の日でも車がぬれません。"'),
+  "The 屋根あり example must use a natural covered-parking context");
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
