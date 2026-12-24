@@ -3223,6 +3223,34 @@ if(typeof saveState==="function")saveState();
       const question = data[Number(rawIndex)];
       if (question) Object.assign(question, fix);
     });
+    const duplicateExampleRepairs = {
+      370: {
+        example: "日本は世界有数の長寿国として知られています。",
+        exampleRomaji: "Nihon wa sekai yūsū no chōjukoku to shite shirarete imasu.",
+        exampleFr: "Le Japon est connu comme l’un des pays où l’espérance de vie est la plus élevée au monde."
+      },
+      472: {
+        example: "困ったときに助けてくれた友人の恩を忘れません。",
+        exampleRomaji: "Komatta toki ni tasukete kureta yūjin no on o wasuremasen.",
+        exampleFr: "Je n’oublierai pas le bienfait de cet ami qui m’a aidé quand j’en avais besoin."
+      },
+      934: {
+        exampleRomaji: "Eki made sukoshi tōi node, chari de ikimashita.",
+        exampleFr: "Comme la gare était un peu loin, j’y suis allé à vélo."
+      },
+      958: {
+        exampleRomaji: "Kono shitsumon ni awanai kotae o erande shimatta.",
+        exampleFr: "J’ai choisi une réponse qui ne correspondait pas à cette question."
+      },
+      1040: {
+        exampleRomaji: "Tenki ga ii hi wa, chari de kawazoi o hashirimasu.",
+        exampleFr: "Quand il fait beau, je roule à vélo le long de la rivière."
+      }
+    };
+    Object.entries(duplicateExampleRepairs).forEach(([rawIndex, fix]) => {
+      const question = data[Number(rawIndex)];
+      if (question) Object.assign(question, fix);
+    });
     saveState();
     render();
 
