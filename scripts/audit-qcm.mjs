@@ -476,6 +476,17 @@ for (const [index, fix] of Object.entries(verified35)) {
   assert.ok(fragments.every(part => fix.example.includes(part)),
     "Question " + (Number(index) + 1) + " example must contain the sentence fragments");
 }
+const distractorAuditBatchE = parseAuditMap("siteJapaneseDistractorAuditBatchE_20261224");
+assert.equal(Object.keys(distractorAuditBatchE).length, 3, "The fifth contextual correction batch must cover three questions");
+for (const [index, fix] of Object.entries(distractorAuditBatchE)) {
+  assert.equal(fix.rOptions.length, 4);
+  assert.equal(new Set(fix.rOptions).size, 4);
+  assert.ok(fix.rOptions.includes(fix.reading));
+  assert.equal(fix.options.length, 4);
+  assert.equal(new Set(fix.options).size, 4);
+  assert.ok(fix.options.includes(fix.meaning));
+  assert.ok(fix.example.includes(fix.word));
+}
 const distractorAuditBatchD = parseAuditMap("siteJapaneseDistractorAuditBatchD_20261224");
 assert.equal(Object.keys(distractorAuditBatchD).length, 4, "The fourth contextual distractor batch must cover all four audited questions");
 for (const [index, fix] of Object.entries(distractorAuditBatchD)) {
