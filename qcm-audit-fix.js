@@ -1449,7 +1449,7 @@
       781:{example:"駅員は乗客に、黄色い線の内側へ下がるよう促した。",romaji:"Ekiin wa jōkyaku ni, kiiroi sen no uchigawa e sagaru yō unagashita.",fr:"L’agent de gare a demandé aux voyageurs de reculer derrière la ligne jaune."},
       972:{example:"彼は約束を破られたことに怒るのではなく、冷静に話し合った。",romaji:"Kare wa yakusoku o yaburareta koto ni okoru no de wa naku, reisei ni hanashiatta.",fr:"Plutôt que de se mettre en colère après la promesse rompue, il en a discuté calmement."},
       1153:{example:"母は妹の絵の色使いをよく褒める。",romaji:"Haha wa imōto no e no irotsukai o yoku homeru.",fr:"Ma mère complimente souvent l’utilisation des couleurs dans les dessins de ma sœur."},
-      1394:{example:"屋根ありの市場なら、雨の日でも買い物ができます。",romaji:"Yane ari no ichiba nara, ame no hi demo kaimono ga dekimasu.",fr:"Dans un marché couvert, on peut faire ses achats même les jours de pluie."}
+      1394:{example:"屋根ありの駐車場なら、雨の日でも車がぬれません。",romaji:"Yane ari no chūshajō nara, ame no hi demo kuruma ga nuremasen.",fr:"Dans un parking couvert, la voiture ne sera pas mouillée même les jours de pluie."}
      };
      Object.entries(exampleBatch25).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
@@ -1458,6 +1458,16 @@
      const verifiedEntries21={
       1396:{word:"格",reading:"かく",meaning:"rang, statut, classe, qualité",rOptions:["かく","こう","きゃく","ごう"],options:["rang, statut, classe, qualité","grille, treillis","prix, valeur","caractère, personnalité"],example:"格式の高いホテルでは、接客にも品格が求められる。",romaji:"Kakushiki no takai hoteru de wa, sekkyaku ni mo hinkaku ga motomerareru.",fr:"Dans un hôtel prestigieux, un service raffiné est également attendu."}
      };
+     const verifiedEntries22={
+      972:{word:"怒る",reading:"おこる",meaning:"se mettre en colère, se fâcher, gronder",rOptions:["おこる","おこす","おきる","おくる"],options:["se mettre en colère, se fâcher, gronder","se produire, arriver","se réveiller, se lever","envoyer, expédier"],example:"彼は約束を破られたことに怒るのではなく、冷静に話し合った。",romaji:"Kare wa yakusoku o yaburareta koto ni okoru no de wa naku, reisei ni hanashiatta.",fr:"Plutôt que de se mettre en colère après la promesse rompue, il en a discuté calmement."}
+     };
+     Object.entries(verifiedEntries22).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      Object.entries(verifiedEntries21).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
