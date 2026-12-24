@@ -3246,7 +3246,7 @@ if(typeof saveState==="function")saveState();
     });
     if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      // Exclure temporairement seize entrées du parcours élève :
+      // Exclure temporairement quatorze entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
       const hiddenIndices = new Set([482, 666, 745, 959, 978, 985, 993, 998, 1014, 1030, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
