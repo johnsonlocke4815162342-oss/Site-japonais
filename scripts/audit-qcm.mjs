@@ -658,8 +658,8 @@ assert.ok(auditFix.includes('word: "満ちる"') && auditFix.includes('reading: 
 assert.ok(auditFix.includes('data[1114]') && auditFix.includes('au pied de l’arbre'),
   "Question 1115 must retain the dictionary-supported sense of 木の本");
 const contextualOptions16Check = parseAuditMap("contextualOptions16");
-assert.equal(Object.keys(contextualOptions16Check).length, 14,
-  "All 14 additional contextual distractor repairs must be present");
+assert.equal(Object.keys(contextualOptions16Check).length, 15,
+  "All 15 additional contextual distractor repairs must be present");
 const genericFrenchPlaceholders = new Set([
   "apparence", "aspect", "respect", "notion", "autre", "autre chose",
   "large tree", "paysage", "rapidement, vite", "quickly", "murder",
