@@ -767,6 +767,79 @@
      delete optionOrders[i+"_f"];
     });
 
+    // Entrée 741 : retirer la note parasite et rétablir le lemme 満ちる.
+    if (data[740]) Object.assign(data[740], {
+      word: "満ちる",
+      reading: "みちる",
+      meaning: "être plein, se remplir ; atteindre son comble",
+      rOptions: ["みちる", "みたす", "みちた", "みつる"],
+      example: "会場は期待と喜びに満ちていた。",
+      exampleRomaji: "Kaijō wa kitai to yorokobi ni michite ita.",
+      exampleFr: "La salle était remplie d’attente et de joie."
+    });
+    // 木の本（きのもと） : sens confirmé « au pied / à la racine de l’arbre ».
+    if (data[1114]) Object.assign(data[1114], {
+      meaning: "au pied de l’arbre, à la racine de l’arbre",
+      example: "木の本に小さな花が咲いている。",
+      exampleRomaji: "Ki no moto ni chiisana hana ga saite iru.",
+      exampleFr: "De petites fleurs poussent au pied de l’arbre."
+    });
+    const contextualOptions15 = {
+      70: ["étonnamment, merveilleusement, à un point incroyable", "progressivement", "rarement", "à peine"],
+      110: ["proche, intime, en bons termes", "en conflit", "éloigné", "indifférent"],
+      120: ["bagages, cargaison, charge", "conteneur", "emballage", "livraison"],
+      125: ["prière, vœu, souhait", "plainte", "réponse", "interdiction"],
+      133: ["indemne", "blessé", "malade", "absent"],
+      159: ["contradiction", "accord", "cohérence", "concordance"],
+      215: ["remplacer, succéder à", "accompagner", "imiter", "rester à sa place"],
+      265: ["interprétation", "composition", "répétition", "partition"],
+      289: ["société savante, congrès académique", "association sportive", "entreprise commerciale", "établissement scolaire"],
+      292: ["allié, partisan, ami", "adversaire", "rival", "opposant"],
+      361: ["puissance, impact, force expressive", "faiblesse", "monotonie", "insignifiance"],
+      390: ["meurtrier", "victime", "témoin", "enquêteur"],
+      413: ["être inférieur à, le céder à", "être supérieur à", "être égal à", "dépasser"],
+      423: ["stade expérimental", "phase de préparation", "phase de validation", "phase de commercialisation"],
+      428: ["bananier (à fruits)", "palmier", "bambou", "érable"],
+      461: ["agitation, trouble, émotion", "calme", "stabilité", "sérénité"],
+      470: ["faveur, bienfait, gratitude", "reproche", "rancune", "ingratitude"],
+      526: ["examen, test", "cours", "diplôme", "bulletin scolaire"],
+      533: ["attacher, fixer, allumer", "détacher", "éteindre", "enlever"],
+      597: ["conquérir, soumettre", "protéger", "libérer", "négocier"],
+      599: ["déficit, manque, trou financier", "excédent", "bénéfice", "réserve"],
+      626: ["observation (astronomique/météo)", "observation biologique", "étude géologique", "analyse historique"],
+      740: ["être plein, se remplir ; atteindre son comble", "se vider", "se refroidir", "diminuer progressivement"],
+      749: ["division (unité militaire)", "service administratif", "équipe sportive", "association civile"],
+      764: ["champ de bataille", "terrain de jeu", "lieu de travail", "zone de rassemblement"],
+      778: ["pitoyable, honteux, lamentable", "admirable", "courageux", "impressionnant"],
+      783: ["mariage, se marier", "divorce", "célibat", "séparation"],
+      784: ["assez, plutôt ; très (selon le contexte)", "à peine", "rarement", "presque pas"],
+      785: ["finalement, au bout du compte", "au départ", "entre-temps", "provisoirement"],
+      786: ["jeunes, jeunesse", "personnes âgées", "adultes", "parents"],
+      787: ["publication, publier (en ligne)", "consulter", "supprimer", "enregistrer"],
+      788: ["habitué, client régulier", "nouveau client", "client occasionnel", "visiteur de passage"],
+      789: ["service à la clientèle, accueil des clients", "gestion des stocks", "comptabilité", "livraison"],
+      791: ["prendre du temps, coûter", "être gratuit", "être disponible", "être terminé"],
+      792: ["apparition, jouer dans un film ou une émission", "réalisation", "montage", "production"],
+      794: ["anonyme, anonymat", "identifié", "officiel", "public"],
+      796: ["système de valeurs, vision des choses", "habitudes", "emploi du temps", "mémoire"],
+      797: ["acuité visuelle, vue", "ouïe", "odorat", "goût"],
+      799: ["déclaration officielle, communiqué", "rumeur", "conversation privée", "question"],
+      800: ["du même âge (familier)", "plus âgé", "plus jeune", "supérieur hiérarchique"],
+      801: ["administration de médicaments, traitement médicamenteux", "diagnostic", "examen", "prévention"],
+      802: ["administrer (un médicament, un vaccin, etc.)", "retirer", "interrompre", "refuser"],
+      803: ["grave, sérieux, critique", "superficiel", "léger", "anodin"],
+      805: ["quotidien, vie de tous les jours", "exceptionnel", "occasionnel", "inhabituel"],
+      1114: ["au pied de l’arbre, à la racine de l’arbre", "tronc", "branche", "écorce"],
+      1259: ["pas appétissant, désagréable", "délicieux", "savoureux", "appétissant"]
+    };
+    Object.entries(contextualOptions15).forEach(([rawIndex, options]) => {
+      const i = Number(rawIndex), q = data[i];
+      if (!q) return;
+      q.fOptions = options.slice();
+      q.fOptions[0] = q.meaning;
+      delete optionOrders[i + "_f"];
+    });
+
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem);
@@ -2979,9 +3052,9 @@ if(typeof saveState==="function")saveState();
     });
     if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      // Exclure temporairement quatre entrées du parcours élève :
-      // trois cartes lexicales sans source fiable et une entrée réservée aux adultes.
-      const hiddenIndices = new Set([998, 1115, 1346, 1349]);
+      // Exclure temporairement cinq entrées du parcours élève :
+      // quatre cartes lexicales sans source suffisamment fiable et une entrée réservée aux adultes.
+      const hiddenIndices = new Set([666, 998, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
