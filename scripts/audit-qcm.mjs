@@ -258,7 +258,7 @@ if (meaningWithValue) {
   meaningWithValue.fOptions = ["avoir du sens", "être sans importance", "être ordinaire", "être inutile"];
 }
 // Entrées masquées aux élèves par qcm-audit-fix.js (index zéro-based).
-const hiddenStudentQuestionIndices = [482, 745, 1035, 1115, 1346, 1349];
+const hiddenStudentQuestionIndices = [482, 745, 1014, 1035, 1115, 1346, 1349];
 const hiddenStudentQuestionSet = new Set(hiddenStudentQuestionIndices);
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
@@ -287,7 +287,7 @@ assert.deepEqual(genericFrenchIndices, [],
   "No generic template French translation may remain on visible example cards");
 const visibleGenericExampleIndices = originalGenericExampleIndices
   .filter(index => !hiddenStudentQuestionSet.has(index));
-assert.equal(visibleGenericExampleIndices.length, 518,
+assert.equal(visibleGenericExampleIndices.length, 517,
   "Exactly 512 generic source examples must be repaired and visible to students");
 for (const index of visibleGenericExampleIndices) {
   const question = data[index];
@@ -298,7 +298,7 @@ for (const index of visibleGenericExampleIndices) {
   assert.ok(typeof question.exampleFr === "string" && question.exampleFr.trim(),
     "Question " + (index + 1) + " replacement example needs French");
 }
-assert.equal(hiddenStudentQuestionIndices.length, 6);
+assert.equal(hiddenStudentQuestionIndices.length, 7);
 const emptyExampleIndices = data.map((question, index) => ({ question, index }))
   .filter(({ question }) => !String(question.example || "").trim())
   .map(({ index }) => index);
@@ -316,10 +316,10 @@ const suspiciousVisibleWordIndices = visibleQuestions.map((question, index) => (
   .map(({index}) => index);
 assert.deepEqual(suspiciousVisibleWordIndices, [],
   "No visible vocabulary card may use a Latin/French gloss instead of its Japanese headword");
-assert.equal(visibleQuestions.length, 1445,
-  "Exactly 1,445 source questions must remain visible to students");
+assert.equal(visibleQuestions.length, 1444,
+  "Exactly 1,444 source questions must remain visible to students");
 const visibleExampleQuestions = visibleQuestions.filter(question => String(question.example || "").trim());
-assert.equal(visibleExampleQuestions.length, 1430,
+assert.equal(visibleExampleQuestions.length, 1429,
   "All but the fifteen grammar sentence-completion prompts must have a separate example");
 for (const question of visibleExampleQuestions) {
   assert.ok(String(question.exampleRomaji || "").trim(),
@@ -331,7 +331,7 @@ for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
 assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
-  [482, 745, 1035, 1115, 1349],
+  [482, 745, 1014, 1035, 1115, 1349],
   "All temporarily excluded unresolved lexical entries must be excluded from student-facing exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
@@ -527,10 +527,10 @@ assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
 assert.match(auditFix, /hiddenIndices\.forEach\(\(hiddenIndex\) => \{[\s\S]*?excludedForStudents\s*=\s*true/,
   "Every unresolved and age-sensitive entry must be excluded from student-facing exercises");
-assert.match(auditFix, /const hiddenIndices = new Set\(\[482, 745, 1035, 1115, 1346, 1349\]\)/,
+assert.match(auditFix, /const hiddenIndices = new Set\(\[482, 745, 1014, 1035, 1115, 1346, 1349\]\)/,
   "The exact five blocked entries must be configured");
 assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
-  "Visible question total must exclude all six blocked entries");
+  "Visible question total must exclude all seven blocked entries");
 assert.match(auditFix, /originalReverseIndices\(\)\.filter\(\(i\) => !isHidden\(i\)\)/,
   "French-to-Japanese navigation must skip every blocked entry");
 assert.match(auditFix, /const candidates = data\.filter\(\(x, j\) => j !== i && !isHidden\(j\)/,
