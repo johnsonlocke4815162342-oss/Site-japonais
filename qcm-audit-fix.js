@@ -885,6 +885,151 @@
       if (data[i]) data[i].excludedForStudents = true;
     });
 
+    const lexicalCorrections17 = {
+      954: { word: "世界", meaning: "monde, société, univers ; mondial" },
+      956: { word: "家", meaning: "maison, foyer ; famille, lignée" },
+      957: { word: "寝足りる", meaning: "dormir suffisamment" },
+      960: { word: "画質", meaning: "qualité d’image (photo, vidéo, film)" },
+      962: { word: "見える", meaning: "être visible, être vu ; sembler, paraître" },
+      964: { word: "困る", meaning: "être en difficulté, être embarrassé, ne pas savoir quoi faire" },
+      965: { word: "色々", meaning: "divers, varié, de toutes sortes" },
+      967: { word: "俺", meaning: "je, moi (registre familier, généralement masculin)" },
+      968: { word: "気分", meaning: "humeur, état d’esprit, sensation" },
+      971: { word: "怒った顔", meaning: "visage en colère, expression fâchée" },
+      972: { word: "怒る", meaning: "se mettre en colère, se fâcher ; gronder" },
+      973: { word: "喜劇映画", meaning: "film comique" },
+      974: { word: "喜劇的", meaning: "comique, digne d’une comédie" },
+      975: { word: "喜劇", meaning: "comédie, œuvre comique" },
+      977: { word: "意味がある", meaning: "avoir du sens, être significatif" },
+      979: { word: "桜", meaning: "cerisier ; fleurs de cerisier" },
+      980: { word: "魔法使い", meaning: "magicien, sorcier" },
+      981: { word: "写真", meaning: "photographie, photo" },
+      982: { word: "取る", meaning: "prendre, saisir, obtenir (selon le contexte)" },
+      983: { word: "終わる", meaning: "finir, se terminer, prendre fin" },
+      984: { word: "散る", meaning: "tomber (pour les fleurs ou les feuilles), se disperser" },
+      986: { word: "話す", meaning: "parler, converser" },
+      987: { word: "咲く", meaning: "fleurir, s’épanouir" },
+      988: { word: "撮る", meaning: "photographier, filmer, enregistrer" },
+      989: { word: "大丈夫", meaning: "tout va bien ; être en sécurité, aller bien" },
+      991: { word: "仕事", meaning: "travail, emploi, tâche" },
+      992: { word: "一人", meaning: "une personne ; seul, tout seul" },
+      994: { word: "休み中", meaning: "pendant la pause, en congé, temporairement fermé" },
+      995: { word: "忘れる", meaning: "oublier, laisser derrière soi" },
+      997: { word: "告知板", meaning: "panneau d’affichage, tableau d’annonces" },
+      999: { word: "時間", meaning: "temps, durée, intervalle" },
+      1000: { word: "時", meaning: "moment, temps, occasion" },
+      1001: { word: "お酒", meaning: "alcool, saké" },
+      1002: { word: "鱈", meaning: "morue, cabillaud (poisson)" },
+      1003: { word: "話", meaning: "conversation, histoire, propos" },
+      1005: { word: "愛情", meaning: "affection, amour" },
+      1006: { word: "愛する", meaning: "aimer, chérir" },
+      1007: { word: "愛す", meaning: "aimer" },
+      1008: { word: "運ぶ", meaning: "transporter, porter, déplacer" },
+      1009: { word: "運", meaning: "chance, fortune, destin" },
+      1010: { word: "駅に着く", meaning: "arriver à la gare" },
+      1011: { word: "園芸", meaning: "jardinage, horticulture" },
+      1012: { word: "遠く", meaning: "loin, au loin, endroit éloigné" },
+      1013: { word: "横", meaning: "côté, horizontal, latéral" },
+      1015: { word: "館", meaning: "bâtiment public, hall, établissement" },
+      1016: { word: "深夜", meaning: "tard dans la nuit, milieu de la nuit" },
+      1017: { word: "無意識", meaning: "inconscient, inconscience" },
+      1018: { word: "君", meaning: "toi, tu (registre familier, selon le contexte)" },
+      1019: { word: "脳", meaning: "cerveau" },
+      1020: { word: "夜", meaning: "nuit, soirée" },
+      1021: { word: "昨日", meaning: "hier" },
+      1022: { word: "出かける", meaning: "sortir, partir quelque part" },
+      1024: { word: "朝", meaning: "matin" },
+      1025: { word: "店長", meaning: "gérant de magasin, responsable du magasin" },
+      1027: { word: "上げる", meaning: "lever, augmenter, élever" },
+      1028: { word: "眉", meaning: "sourcil" },
+      1029: { word: "事象の地平面", meaning: "horizon des événements (physique)" },
+      1031: { word: "所持", meaning: "possession, détention, fait d’avoir sur soi" },
+      1032: { word: "人生", meaning: "vie, existence humaine" },
+      1033: { word: "鳥", meaning: "oiseau, volaille" },
+      1034: { word: "馬", meaning: "cheval" },
+      1036: { word: "調子", meaning: "état, condition, forme ; rythme, ton" },
+      1037: { word: "目標", meaning: "objectif, but, cible" },
+      1038: { word: "気にしないで", meaning: "ne t’en fais pas, n’y prête pas attention" },
+      1039: { word: "ごめん", meaning: "désolé, pardon" }
+    };
+    Object.entries(lexicalCorrections17).forEach(([rawIndex, correction]) => {
+      const q = data[Number(rawIndex)];
+      if (q) Object.assign(q, correction);
+    });
+    const contextualOptions17 = {
+      954: ["monde, société, univers ; mondial", "époque, siècle", "région, quartier", "nature, environnement"],
+      956: ["maison, foyer ; famille, lignée", "bureau, entreprise", "école, classe", "magasin, commerce"],
+      957: ["dormir suffisamment", "faire une sieste", "manquer de sommeil", "rester éveillé"],
+      960: ["qualité d’image (photo, vidéo, film)", "résolution sonore", "format de fichier", "vitesse de lecture"],
+      962: ["être visible, être vu ; sembler, paraître", "regarder attentivement", "montrer, présenter", "surveiller, observer"],
+      964: ["être en difficulté, être embarrassé, ne pas savoir quoi faire", "être soulagé", "être enthousiaste", "être convaincu"],
+      965: ["divers, varié, de toutes sortes", "identique, uniforme", "rare, exceptionnel", "simple, unique"],
+      967: ["je, moi (registre familier masculin)", "je, moi (registre formel)", "nous, notre groupe", "vous, votre groupe"],
+      968: ["humeur, état d’esprit, sensation", "température corporelle", "apparence extérieure", "souvenir ancien"],
+      971: ["visage en colère, expression fâchée", "visage souriant", "expression surprise", "visage fatigué"],
+      972: ["se mettre en colère, se fâcher ; gronder", "se calmer, s’apaiser", "rire, plaisanter", "s’excuser, remercier"],
+      973: ["film comique", "film dramatique", "film documentaire", "film d’aventure"],
+      974: ["comique, digne d’une comédie", "tragique, dramatique", "sérieux, solennel", "réaliste, documentaire"],
+      975: ["comédie, œuvre comique", "tragédie, œuvre dramatique", "documentaire, reportage", "mélodrame, drame sentimental"],
+      977: ["avoir du sens, être significatif", "être inutile, ne rien signifier", "être ambigu, prêter à confusion", "être hors sujet"],
+      979: ["cerisier ; fleurs de cerisier", "prunier ; fleurs de prunier", "érable ; feuilles d’érable", "ginkgo ; feuilles de ginkgo"],
+      980: ["magicien, sorcier", "médecin, guérisseur", "explorateur, aventurier", "astronome, scientifique"],
+      981: ["photographie, photo", "peinture, tableau", "dessin, croquis", "vidéo, film"],
+      982: ["prendre, saisir, obtenir (selon le contexte)", "rendre, restituer", "jeter, abandonner", "cacher, dissimuler"],
+      983: ["finir, se terminer, prendre fin", "commencer, débuter", "continuer, poursuivre", "reprendre, recommencer"],
+      984: ["tomber (pour les fleurs ou les feuilles), se disperser", "pousser, germer", "fleurir, s’épanouir", "s’enraciner, se fixer"],
+      986: ["parler, converser", "écouter, entendre", "écrire, rédiger", "lire, parcourir"],
+      987: ["fleurir, s’épanouir", "se faner, se flétrir", "tomber, se disperser", "germer, pousser"],
+      988: ["photographier, filmer, enregistrer", "imprimer, publier", "dessiner, peindre", "écouter, enregistrer un son"],
+      989: ["tout va bien ; être en sécurité, aller bien", "être dangereux", "être impossible", "être malade"],
+      991: ["travail, emploi, tâche", "loisir, passe-temps", "vacances, congé", "repos, détente"],
+      992: ["une personne ; seul, tout seul", "deux personnes, un couple", "un groupe, une équipe", "une famille, un foyer"],
+      994: ["pendant la pause, en congé, temporairement fermé", "ouvert en permanence", "en pleine activité", "en période de forte affluence"],
+      995: ["oublier, laisser derrière soi", "se souvenir, se rappeler", "apprendre, mémoriser", "rappeler, faire penser à"],
+      997: ["panneau d’affichage, tableau d’annonces", "boîte aux lettres", "panneau de signalisation routière", "annuaire téléphonique"],
+      999: ["temps, durée, intervalle", "lieu, emplacement", "date, calendrier", "distance, longueur"],
+      1000: ["moment, temps, occasion", "durée totale", "date précise", "distance parcourue"],
+      1001: ["alcool, saké", "boisson gazeuse", "eau minérale", "jus de fruits"],
+      1002: ["morue, cabillaud (poisson)", "saumon", "thon", "maquereau"],
+      1003: ["conversation, histoire, propos", "silence, absence de parole", "question, interrogation", "réponse, explication"],
+      1005: ["affection, amour", "haine, hostilité", "indifférence", "jalousie, envie"],
+      1006: ["aimer, chérir", "détester, haïr", "éviter, fuir", "craindre, redouter"],
+      1007: ["aimer", "détester", "ignorer", "craindre"],
+      1008: ["transporter, porter, déplacer", "abandonner, laisser", "retenir, immobiliser", "détruire, casser"],
+      1009: ["chance, fortune, destin", "effort, travail", "talent, compétence", "habitude, coutume"],
+      1010: ["arriver à la gare", "quitter la gare", "changer de train", "acheter un billet"],
+      1011: ["jardinage, horticulture", "agriculture céréalière", "élevage, zootechnie", "pêche, aquaculture"],
+      1012: ["loin, au loin, endroit éloigné", "près, à proximité", "au centre, au milieu", "à côté, tout près"],
+      1013: ["côté, horizontal, latéral", "dessus, partie supérieure", "dessous, partie inférieure", "vertical, debout"],
+      1015: ["bâtiment public, hall, établissement", "maison individuelle", "gare ferroviaire", "usine industrielle"],
+      1016: ["tard dans la nuit, milieu de la nuit", "tôt le matin", "en plein midi", "en début de soirée"],
+      1017: ["inconscient, inconscience", "conscient, lucide", "volontaire, délibéré", "attentif, vigilant"],
+      1018: ["toi, tu (registre familier, selon le contexte)", "je, moi", "nous, notre groupe", "vous, votre groupe"],
+      1019: ["cerveau", "cœur", "poumon", "foie"],
+      1020: ["nuit, soirée", "matin, aube", "midi, milieu de journée", "après-midi"],
+      1021: ["hier", "aujourd’hui", "demain", "avant-hier"],
+      1022: ["sortir, partir quelque part", "rentrer, revenir", "rester chez soi", "arriver, parvenir"],
+      1024: ["matin", "soir", "nuit", "midi"],
+      1025: ["gérant de magasin, responsable du magasin", "vendeur, employé", "client, acheteur", "livreur, coursier"],
+      1027: ["lever, augmenter, élever", "baisser, diminuer", "cacher, dissimuler", "réduire, raccourcir"],
+      1028: ["sourcil", "cil", "paupière", "front"],
+      1029: ["horizon des événements (physique)", "orbite d’une planète", "champ gravitationnel", "espace interstellaire"],
+      1031: ["possession, détention, fait d’avoir sur soi", "prêt, emprunt", "vente, commerce", "location, bail"],
+      1032: ["vie, existence humaine", "vie quotidienne", "durée d’un séjour", "mode de vie"],
+      1033: ["oiseau, volaille", "mammifère", "reptile", "poisson"],
+      1034: ["cheval", "âne", "vache", "mouton"],
+      1036: ["état, condition, forme ; rythme, ton", "température, chaleur", "apparence, aspect", "taille, dimension"],
+      1037: ["objectif, but, cible", "méthode, procédé", "résultat, bilan", "obstacle, difficulté"],
+      1038: ["ne t’en fais pas, n’y prête pas attention", "fais attention, sois prudent", "n’oublie pas, souviens-toi", "excuse-moi, pardonne-moi"],
+      1039: ["désolé, pardon", "merci, je te remercie", "bravo, félicitations", "bienvenue, enchanté"]
+    };
+    Object.entries(contextualOptions17).forEach(([rawIndex, options]) => {
+      const i = Number(rawIndex), q = data[i];
+      if (!q) return;
+      q.fOptions = options.slice();
+      q.fOptions[0] = q.meaning;
+      delete optionOrders[i + "_f"];
+    });
     const meaningItem=data.find(q=>q.word==="意味がある");
     if(meaningItem){
      const meaningIndex=data.indexOf(meaningItem);
@@ -3097,9 +3242,9 @@ if(typeof saveState==="function")saveState();
     });
     if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      // Exclure temporairement huit entrées du parcours élève :
-      // sept cartes lexicales à vérifier à la source et une entrée réservée aux adultes.
-      const hiddenIndices = new Set([482, 596, 666, 745, 998, 1115, 1346, 1349]);
+      // Exclure temporairement seize entrées du parcours élève :
+      // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
+      const hiddenIndices = new Set([482, 596, 666, 745, 959, 978, 985, 990, 993, 998, 1014, 1030, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
