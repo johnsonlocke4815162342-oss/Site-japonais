@@ -65,6 +65,42 @@ for (let i = 0; i < data.length; i++) {
     "Question " + (i + 1) + ": French choices are not distinct after correction");
 }
 
+function readStringLiteral(source, start) {
+  const quote = source[start];
+  assert.ok(quote === '"' || quote === "'", "Injected patches must use string literals");
+  let value = "";
+  for (let i = start + 1; i < source.length; i++) {
+    const ch = source[i];
+    if (ch === quote) return { value, end: i + 1 };
+    if (ch !== "\\") { value += ch; continue; }
+    i++;
+    const escaped = source[i];
+    if (escaped === "n") value += "\n";
+    else if (escaped === "r") value += "\r";
+    else if (escaped === "t") value += "\t";
+    else if (escaped === "b") value += "\b";
+    else if (escaped === "f") value += "\f";
+    else if (escaped === "v") value += "\v";
+    else if (escaped === "0") value += "\0";
+    else if (escaped === "x") {
+      const hex = source.slice(i + 1, i + 3);
+      assert.match(hex, /^[0-9a-f]{2}$/i, "Invalid hexadecimal escape");
+      value += String.fromCharCode(parseInt(hex, 16));
+      i += 2;
+    } else if (escaped === "u") {
+      const hex = source.slice(i + 1, i + 5);
+      assert.match(hex, /^[0-9a-f]{4}$/i, "Invalid Unicode escape");
+      value += String.fromCharCode(parseInt(hex, 16));
+      i += 4;
+    } else if (escaped === "\n") {
+      // Continuation de ligne JavaScript : aucun caractère n’est ajouté.
+    } else {
+      value += escaped;
+    }
+  }
+  throw new Error("Unterminated injected patch string");
+}
+
 function extractInjected(source) {
   const scripts = [];
   let cursor = 0;
@@ -75,19 +111,9 @@ function extractInjected(source) {
     const pieces = [];
     while (true) {
       while (/\s/.test(source[i] || "")) i++;
-      assert.equal(source[i], '"', "Injected patches must use string literals");
-      const start = i;
-      i++;
-      let escaped = false;
-      for (; i < source.length; i++) {
-        const ch = source[i];
-        if (escaped) escaped = false;
-        else if (ch === "\\") escaped = true;
-        else if (ch === '"') break;
-      }
-      assert.ok(i < source.length, "Unterminated injected patch string");
-      pieces.push(JSON.parse(source.slice(start, i + 1)));
-      i++;
+      const literal = readStringLiteral(source, i);
+      pieces.push(literal.value);
+      i = literal.end;
       while (/\s/.test(source[i] || "")) i++;
       if (source[i] === "+") { i++; continue; }
       assert.equal(source[i], ")", "Unexpected expression in injected patch");
