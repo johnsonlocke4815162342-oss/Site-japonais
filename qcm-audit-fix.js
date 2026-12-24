@@ -2963,6 +2963,7 @@ if(typeof saveState==="function")saveState();
         hiddenOption.textContent = "Entrée indisponible";
       }
       saveState();
+      render();
     }
 
 })();
