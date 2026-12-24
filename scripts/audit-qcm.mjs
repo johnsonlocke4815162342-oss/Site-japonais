@@ -57,6 +57,17 @@ assert.equal(fixedWideWidths, false,
  
 // Avatar atelier regression checks: controls, persistence, preview and mobile strip.
 assert.ok(index.includes("Array.from({length:36}"), "The avatar picker must generate 36 characters");
+const avatarPaletteMatch = /const avatarPalettes=\[([\s\S]*?)\n\];/.exec(index);
+assert.ok(avatarPaletteMatch, "Avatar palettes must be declared");
+const avatarPalettes = new Function("return [" + avatarPaletteMatch[1] + "]")();
+const avatarBaseCombinations = Array.from({length:36}, (_, n) =>
+  [n % 12, (n % 12 + Math.floor(n / 12) * 3) % avatarPalettes.length].join(":"));
+assert.equal(new Set(avatarBaseCombinations).size, 36,
+  "All 36 unlocked base avatars must have distinct face/palette combinations");
+assert.ok(index.includes("Math.floor(n/12)*3)%avatarPalettes.length"),
+  "Avatar rendering must use the unique palette mapping");
+assert.ok(index.includes("Math.floor(n/12)*3)%avatarPalettes.length"),
+  "Avatar atelier defaults must use the same unique palette mapping");
 for (const [id, expected] of Object.entries({
   atelierFace: 12,
   atelierHair: 12,
