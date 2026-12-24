@@ -405,6 +405,21 @@ assert.equal(verifiedExtraPatch["1200"].word, "自らの手でぶっ壊してや
 assert.ok(verifiedExtraPatch["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
 assert.equal(verifiedExtraPatch["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
 assert.ok(verifiedExtraPatch["1356"].example.includes("物種"), "Question 1357 example must contain 物種");
+const verified33 = parseAuditMap("verifiedEntries33");
+assert.equal(Object.keys(verified33).length, 9, "The word-alignment and particle correction batch must contain nine audited entries");
+for (const [index, fix] of Object.entries(verified33)) {
+  assert.equal(fix.rOptions.length, 4, "Question " + (Number(index) + 1) + " must have four reading choices");
+  assert.equal(new Set(fix.rOptions).size, 4, "Question " + (Number(index) + 1) + " reading choices must be distinct");
+  assert.ok(fix.rOptions.includes(fix.reading), "Question " + (Number(index) + 1) + " must include its correct reading");
+  assert.equal(fix.options.length, 4, "Question " + (Number(index) + 1) + " must have four French choices");
+  assert.equal(new Set(fix.options).size, 4, "Question " + (Number(index) + 1) + " French choices must be distinct");
+  assert.ok(fix.options.includes(fix.meaning), "Question " + (Number(index) + 1) + " must include its exact French meaning");
+  assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + " example must contain its target word or sentence");
+}
+assert.equal(verified33["692"].word, "完食しました", "Question 693 must correct the mistaken 感触しました entry");
+assert.equal(verified33["735"].word, "開始", "Question 736 must use 開始, not 喉越し");
+assert.equal(verified33["807"].word, "電車 [......] 乗ります。", "Question 808 must be a train-boarding particle exercise");
+assert.equal(verified33["809"].word, "お風呂 [......] 入ります。", "Question 810 must be a bath-entry particle exercise");
 const distractorAuditBatchB = parseAuditMap("siteJapaneseDistractorAuditBatchB_20261224");
 assert.equal(Object.keys(distractorAuditBatchB).length, 21, "The second contextual distractor batch must cover all 21 audited questions");
 for (const [index, fix] of Object.entries(distractorAuditBatchB)) {
