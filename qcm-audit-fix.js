@@ -3072,6 +3072,51 @@ if(typeof saveState==="function")saveState();
       render();
     }
 
+    // Exemples manquants rétablis pour les entrées de vocabulaire vérifiées.
+    const missingExampleRepairs = {
+      7: {
+        meaning: "se rendre à l’hôpital, visiter l’hôpital",
+        fOptions: ["se rendre à l’hôpital, visiter l’hôpital", "quitter l’hôpital", "consulter un médecin", "être hospitalisé"],
+        example: "祖父が入院したので、病院を訪れました。",
+        exampleRomaji: "Sofu ga nyūin shita node, byōin o otozuremashita.",
+        exampleFr: "Comme mon grand-père était hospitalisé, je me suis rendu à l’hôpital."
+      },
+      18: {
+        meaning: "cadet, élève ou collègue moins ancien",
+        fOptions: ["cadet, élève ou collègue moins ancien", "aîné, personne plus ancienne", "professeur principal", "nouvel arrivant dans une autre école"],
+        example: "私の後輩は毎日熱心に日本語を勉強しています。",
+        exampleRomaji: "Watashi no kōhai wa mainichi nesshin ni Nihongo o benkyō shite imasu.",
+        exampleFr: "Mon cadet étudie le japonais avec assiduité chaque jour."
+      },
+      108: {
+        meaning: "cadet, élève ou collègue moins ancien",
+        fOptions: ["cadet, élève ou collègue moins ancien", "aîné, personne plus ancienne", "directeur de l’école", "personne chargée de donner un cours"],
+        example: "部活の後輩に練習方法を教えました。",
+        exampleRomaji: "Bukatsu no kōhai ni renshū hōhō o oshiemashita.",
+        exampleFr: "J’ai expliqué une méthode d’entraînement à un élève plus jeune de mon club."
+      },
+      195: {
+        meaning: "respect, estime, admiration",
+        fOptions: ["respect, estime, admiration", "mépris, dédain", "jalousie, envie", "colère, irritation"],
+        example: "私は努力を続ける彼を尊敬しています。",
+        exampleRomaji: "Watashi wa doryoku o tsuzukeru kare o sonkei shite imasu.",
+        exampleFr: "J’admire cet homme parce qu’il continue à faire des efforts."
+      },
+      775: {
+        meaning: "vérifier, s’assurer de",
+        fOptions: ["vérifier, s’assurer de", "oublier volontairement", "deviner sans vérifier", "négliger, laisser de côté"],
+        example: "出かける前に、窓の鍵を確かめました。",
+        exampleRomaji: "Dekakeru mae ni, mado no kagi o tashikamemashita.",
+        exampleFr: "Avant de sortir, j’ai vérifié la serrure de la fenêtre."
+      }
+    };
+    Object.entries(missingExampleRepairs).forEach(([rawIndex, fix]) => {
+      const question = data[Number(rawIndex)];
+      if (question) Object.assign(question, fix);
+    });
+    saveState();
+    render();
+
 })();
   `;
   doc.body.appendChild(patch);
