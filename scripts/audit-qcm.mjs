@@ -389,6 +389,17 @@ assert.equal(verifiedExtraPatch["1200"].word, "自らの手でぶっ壊してや
 assert.ok(verifiedExtraPatch["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
 assert.equal(verifiedExtraPatch["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
 assert.ok(verifiedExtraPatch["1356"].example.includes("物種"), "Question 1357 example must contain 物種");
+const distractorAuditBatchA = parseAuditMap("siteJapaneseDistractorAuditBatchA_20261224");
+assert.equal(Object.keys(distractorAuditBatchA).length, 33, "The contextual distractor batch must cover all 33 audited questions");
+for (const [index, fix] of Object.entries(distractorAuditBatchA)) {
+  assert.equal(fix.rOptions.length, 4, "Question " + (Number(index) + 1) + " must have four reading choices");
+  assert.equal(new Set(fix.rOptions).size, 4, "Question " + (Number(index) + 1) + " must have distinct reading choices");
+  assert.ok(fix.rOptions.includes(fix.reading), "Question " + (Number(index) + 1) + " must include its correct reading");
+  assert.equal(fix.options.length, 4, "Question " + (Number(index) + 1) + " must have four French choices");
+  assert.equal(new Set(fix.options).size, 4, "Question " + (Number(index) + 1) + " must have distinct French choices");
+  assert.ok(fix.options.includes(fix.meaning), "Question " + (Number(index) + 1) + " must include its exact French meaning");
+  assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + " example must contain the target word");
+}
 const readingDistractorRepairs = parseAuditMap("siteJapaneseReadingDistractorRepairs_20261224");
 for (const [index, expectedReading] of [["596", "もうら"], ["665", "やまのふもと"], ["714", "けんむ"]]) {
   const fix = readingDistractorRepairs[index];
