@@ -815,8 +815,12 @@ assert.equal(verified36[1286].word, "左図", "Question 1287 must identify 左�
 assert.equal(verified36[1286].reading, "さず", "Question 1287 must retain the verified reading さず");
 assert.match(verified36[1286].meaning, /figure de gauche/);
 assert.ok(verified36[1286].example.includes("左図"));
+assert.equal(verified36[1286].rOptions.length, 4);
+assert.ok(verified36[1286].rOptions.includes("さず"));
+assert.equal(new Set(verified36[1286].rOptions).size, 4);
 assert.equal(verified36[1286].fOptions.length, 4);
 assert.ok(verified36[1286].fOptions.includes(verified36[1286].meaning));
+assert.equal(new Set(verified36[1286].fOptions).size, 4);
 const unresolvedSemanticIndices = [998, 1115, 1349];
 assert.deepEqual(unresolvedSemanticIndices, [998, 1115, 1349],
   "Questions 999, 1116, 1287 and 1350 require source-backed lexical review; script-only Latin scan does not catch Japanese-script corruption");
