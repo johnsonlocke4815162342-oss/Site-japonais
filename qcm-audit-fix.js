@@ -1465,6 +1465,17 @@
      const verifiedEntries22={
       972:{word:"怒る",reading:"おこる",meaning:"se mettre en colère, se fâcher, gronder",rOptions:["おこる","おこす","おきる","おくる"],options:["se mettre en colère, se fâcher, gronder","se produire, arriver","se réveiller, se lever","envoyer, expédier"],example:"彼は約束を破られたことに怒るのではなく、冷静に話し合った。",romaji:"Kare wa yakusoku o yaburareta koto ni okoru no de wa naku, reisei ni hanashiatta.",fr:"Plutôt que de se mettre en colère après la promesse rompue, il en a discuté calmement."}
      };
+     const verifiedEntries24={
+      1178:{word:"消する",reading:"しょうする",meaning:"disparaître, s'effacer (verbe littéraire ancien)",rOptions:["しょうする","しょうずる","けす","きえる"],options:["disparaître, s'effacer (verbe littéraire ancien)","effacer, supprimer","s'éteindre, disparaître","dissoudre, défaire"],example:"この恨みを消するすべなし。",romaji:"Kono urami o shōsuru sube nashi.",fr:"Il n'existe aucun moyen d'effacer cette rancune."},
+      1400:{word:"紛",reading:"ふん",meaning:"désordre, confusion, enchevêtrement",rOptions:["ふん","ぶん","ふう","ふく"],options:["désordre, confusion, enchevêtrement","progrès, développement","chaleur, température","effort, persévérance"],example:"意見が紛糾し、会議は予定より長引いた。",romaji:"Iken ga funkyū shi, kaigi wa yotei yori nagabita.",fr:"Les avis se sont embrouillés et la réunion a duré plus longtemps que prévu."}
+     };
+     Object.entries(verifiedEntries24).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
