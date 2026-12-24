@@ -130,6 +130,12 @@ const injected = extractInjected(index);
 assert.equal(injected.length, (index.match(/w\.eval\(/g) || []).length,
   "Every injected patch must be parsed and checked");
 for (let i = 0; i < injected.length; i++) {
+  assert.doesNotMatch(injected[i], /results\s*\[[^\]]+\]\s*(?:=|delete)/,
+    "Injected patch " + (i + 1) + " must not rewrite historical results");
+  assert.doesNotMatch(injected[i], /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
+    "Injected patch " + (i + 1) + " must not delete saved answers");
+}
+for (let i = 0; i < injected.length; i++) {
   try {
     new Function("data", "saveState", "render", "picks", "results", "optionOrders", injected[i]);
   } catch (error) {
