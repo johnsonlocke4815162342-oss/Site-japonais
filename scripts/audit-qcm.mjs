@@ -200,7 +200,7 @@ for (const source of [index, examplePatchSource]) {
   }
 }
 // Entrées masquées aux élèves par qcm-audit-fix.js (index zéro-based).
-const hiddenStudentQuestionIndices = [998, 1115, 1346, 1349];
+const hiddenStudentQuestionIndices = [666, 998, 1115, 1346, 1349];
 const hiddenStudentQuestionSet = new Set(hiddenStudentQuestionIndices);
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
@@ -240,7 +240,7 @@ for (const index of visibleGenericExampleIndices) {
   assert.ok(typeof question.exampleFr === "string" && question.exampleFr.trim(),
     "Question " + (index + 1) + " replacement example needs French");
 }
-assert.equal(hiddenStudentQuestionIndices.length, 4);
+assert.equal(hiddenStudentQuestionIndices.length, 5);
 const emptyExampleIndices = data.map((question, index) => ({ question, index }))
   .filter(({ question }) => !String(question.example || "").trim())
   .map(({ index }) => index);
@@ -251,10 +251,10 @@ for (const index of emptyExampleIndices) {
     "Grammar question " + (index + 1) + " must retain its visible sentence-completion blank");
 }
 const visibleQuestions = data.filter((question, index) => !hiddenStudentQuestionSet.has(index));
-assert.equal(visibleQuestions.length, 1447,
-  "Exactly 1,447 source questions must remain visible to students");
+assert.equal(visibleQuestions.length, 1446,
+  "Exactly 1,446 source questions must remain visible to students");
 const visibleExampleQuestions = visibleQuestions.filter(question => String(question.example || "").trim());
-assert.equal(visibleExampleQuestions.length, 1432,
+assert.equal(visibleExampleQuestions.length, 1431,
   "All but the fifteen grammar sentence-completion prompts must have a separate example");
 for (const question of visibleExampleQuestions) {
   assert.ok(String(question.exampleRomaji || "").trim(),
@@ -266,8 +266,8 @@ for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
 assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
-  [998, 1115, 1349],
-  "All three unresolved lexical entries must be excluded from student-facing exercises");
+  [666, 998, 1115, 1349],
+  "All four unresolved lexical entries must be excluded from student-facing exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -462,7 +462,7 @@ assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
 assert.match(auditFix, /hiddenIndices\.forEach\(\(hiddenIndex\) => \{[\s\S]*?excludedForStudents\s*=\s*true/,
   "Every unresolved and age-sensitive entry must be excluded from student-facing exercises");
-assert.match(auditFix, /const hiddenIndices = new Set\(\[998, 1115, 1346, 1349\]\)/,
+assert.match(auditFix, /const hiddenIndices = new Set\(\[666, 998, 1115, 1346, 1349\]\)/,
   "The exact five blocked entries must be configured");
 assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
   "Visible question total must exclude all five blocked entries");
@@ -578,6 +578,54 @@ const parseAuditMap = (name) => {
   assert.ok(match, name + " is missing");
   return new Function("return ({" + match[1] + "})")();
 };
+const genericDistractorMapNames = ["contextualOptions", ...Array.from({length:14}, (_, i) => "contextualOptions" + (i + 2))];
+for (const name of genericDistractorMapNames) {
+  const map = parseAuditMap(name);
+  for (const [rawIndex, options] of Object.entries(map)) {
+    const question = data[Number(rawIndex)];
+    if (question && Array.isArray(options) && options.length === 4) {
+      question.fOptions = options.slice();
+      question.fOptions[0] = question.meaning;
+    }
+  }
+}
+const contextualOptions15 = parseAuditMap("contextualOptions15");
+assert.equal(Object.keys(contextualOptions15).length, 47,
+  "All 47 remaining non-particle distractor repairs must be present");
+for (const [rawIndex, options] of Object.entries(contextualOptions15)) {
+  const question = data[Number(rawIndex)];
+  assert.ok(question, "Contextual distractor target " + (Number(rawIndex) + 1) + " must exist");
+  assert.equal(options.length, 4, "Question " + (Number(rawIndex) + 1) + " must have four French options");
+  question.fOptions = options.slice();
+  question.fOptions[0] = question.meaning;
+  assert.equal(new Set(question.fOptions.map(normalize)).size, 4,
+    "Question " + (Number(rawIndex) + 1) + " must have four distinct French choices");
+  assert.ok(question.fOptions.includes(question.meaning),
+    "Question " + (Number(rawIndex) + 1) + " must retain its exact French answer");
+}
+if (data[740]) Object.assign(data[740], {
+  word: "満ちる", meaning: "être plein, se remplir ; atteindre son comble"
+});
+if (data[1114]) data[1114].meaning = "au pied de l’arbre, à la racine de l’arbre";
+assert.ok(auditFix.includes('word: "満ちる"') && auditFix.includes('reading: "みちる"'),
+  "Question 741 must be restored to the verified lemma 満ちる");
+assert.ok(auditFix.includes('data[1114]') && auditFix.includes('au pied de l’arbre'),
+  "Question 1115 must retain the dictionary-supported sense of 木の本");
+const genericFrenchPlaceholders = new Set([
+  "apparence", "aspect", "respect", "notion", "autre", "autre chose",
+  "large tree", "paysage", "rapidement, vite", "quickly", "murder",
+  "freckles", "song", "close", "tremolo", "driver", "hence",
+  "younger sibling", "novel", "warm rice", "biological parent",
+  "société savante", "vêtement", "unreality"
+]);
+const remainingGenericDistractors = data.map((question, index) => ({question, index}))
+  .filter(({question, index}) => !hiddenStudentQuestionSet.has(index) && !question.isParticle &&
+    (question.fOptions || []).some(option =>
+      genericFrenchPlaceholders.has(String(option).trim().toLocaleLowerCase("fr")) &&
+      String(option).trim().toLocaleLowerCase("fr") !== String(question.meaning || "").trim().toLocaleLowerCase("fr")))
+  .map(({index}) => index);
+assert.deepEqual(remainingGenericDistractors, [],
+  "No generic placeholder distractor may remain in visible non-particle questions");
 const particleFrenchDistractors = parseAuditMap("particleFrenchDistractorsById");
 const particleFrenchMeaningCorrections = parseAuditMap("particleFrenchMeaningCorrections");
 const particleWordCorrections = parseAuditMap("particleWordCorrections");
@@ -937,9 +985,9 @@ assert.ok(verified36[1286].fOptions.includes(verified36[1286].meaning));
 assert.equal(new Set(verified36[1286].fOptions).size, 4);
 assert.ok(auditFix.includes('delete reverseOrders[rawIndex]'),
   "Cached reverse-mode choices must be regenerated after the correction of question 1287");
-const unresolvedSemanticIndices = [998, 1115, 1349];
-assert.deepEqual(unresolvedSemanticIndices, [998, 1115, 1349],
-  "Questions 999, 1116, 1287 and 1350 require source-backed lexical review; script-only Latin scan does not catch Japanese-script corruption");
+const unresolvedSemanticIndices = [666, 998, 1115, 1349];
+assert.deepEqual(unresolvedSemanticIndices, [666, 998, 1115, 1349],
+  "Questions 667, 999, 1116 and 1350 require source-backed lexical review; script-only Latin scan does not catch Japanese-script corruption");
 for (const index of unresolvedSemanticIndices) {
   assert.ok(data[index].word && data[index].reading && data[index].meaning,
     "Unresolved question " + (index + 1) + " must remain explicitly documented");
