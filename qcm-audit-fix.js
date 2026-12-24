@@ -813,6 +813,24 @@
 
     // Le filtre 1/2/3 particules doit suivre le nombre réel de blancs/réponses.
     PARTICLE_QUIZ.forEach(item=>{item.level=item.answers.length;});
+    // Réparer les 100 questions de particules déjà présentes dans le QCM principal.
+    PARTICLE_QUIZ.forEach(item=>{
+     const dataIndex=PARTICLE_INDEX_MAP[item.id];
+     if(typeof dataIndex!=="number")return;
+     const q=data[dataIndex],answers=item.answers.slice(),correct=answers.join("、");
+     q.word=item.q;q.reading=correct;q.meaning=item.fr;
+     let answerIndex=0;
+     q.example=item.q.replace(/\[\.\.\.\.\.\.\]/g,()=>answers[answerIndex++]||"");
+     answerIndex=0;
+     q.exampleRomaji=item.romaji.replace(/\[___\]/g,()=>answers[answerIndex++]||"");
+     q.exampleFr=item.fr;
+     const oldReadings=Array.isArray(q.rOptions)?q.rOptions:[];
+     q.rOptions=[correct,...oldReadings.filter(value=>value!==correct)].slice(0,4);
+     const oldFrench=Array.isArray(q.fOptions)?q.fOptions:[];
+     q.fOptions=[item.fr,...oldFrench.filter(value=>value!==item.fr)].slice(0,4);
+     q.isParticle=true;q.particleId=item.id;q.particleLevel=answers.length;
+     delete optionOrders[dataIndex+"_r"];delete optionOrders[dataIndex+"_f"];
+    });
     const particleProgressKey="site_japanese_particle_progress_v1";
     let particleProgress={};
     try{
@@ -869,6 +887,32 @@
      $("bar").style.width=(Number($("done").textContent)/Math.max(1,Number($("total").textContent))*100).toFixed(1)+"%";
     };
     updateStats=updateGlobalStats;
+    // Pour les questions de particules, les quatre choix portent sur les particules.
+    // La traduction française est affichée après validation, pas comme une seconde question.
+    const baseParticleAwareRender=render;
+    render=function(){
+     const currentQuestion=data[index];
+     const locked=Object.prototype.hasOwnProperty.call(results,index);
+     if(!reverseMode&&currentQuestion&&currentQuestion.isParticle&&!locked){
+      picks[index]=picks[index]||{};
+      picks[index].f=currentQuestion.meaning;
+     }
+     baseParticleAwareRender();
+     if(reverseMode||!currentQuestion)return;
+     const isParticle=!!currentQuestion.isParticle;
+     const columns=document.querySelectorAll("#quiz .columns .col");
+     const grid=document.querySelector("#quiz .columns");
+     if(columns[1])columns[1].style.display=isParticle?"none":"";
+     if(grid)grid.style.gridTemplateColumns=isParticle?"1fr":"";
+     if(isParticle){
+      const sub=document.querySelector("#quiz .sub");
+      if(sub)sub.textContent="Choisis la ou les particules qui complètent la phrase.";
+      const check=$("check");
+      if(check)check.textContent=locked?"Réponse enregistrée":"Valider la réponse";
+      const status=$("status"),pick=picks[index]||{};
+      if(status&&!locked)status.textContent=pick.r?"Prêt à valider":"Choisis la ou les particules.";
+     }
+    };
     const baseRenderClass=renderClass;
     renderClass=function(){baseRenderClass();updateGlobalStats();};
 
