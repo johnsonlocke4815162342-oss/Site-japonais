@@ -1331,6 +1331,25 @@
       const q=data[Number(rawIndex)];if(!q)return;
       q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
      });
+     // Exemples contextualisés et lectures corrigées — lot 23.
+     const exampleBatch23={
+      1055:{meaning:"champ, plaine, campagne ; espace naturel",options:["champ, plaine, campagne ; espace naturel","centre-ville, quartier urbain","bâtiment, immeuble","route, chaussée"],example:"野に咲く花を見つけました。",romaji:"No ni saku hana o mitsukemashita.",fr:"J’ai trouvé des fleurs qui poussaient dans les champs."},
+      1319:{word:"努める",reading:"つとめる",rOptions:["つとめる","つとまる","つとめた","つとめ"],meaning:"s’efforcer de, faire des efforts pour",options:["s’efforcer de, faire des efforts pour","abandonner, renoncer","se reposer, faire une pause","hésiter, remettre à plus tard"],example:"目標を達成するために、毎日努力するよう努めています。",romaji:"Mokuhyō o tassei suru tame ni, mainichi doryoku suru yō ni tsutomete imasu.",fr:"Je m’efforce chaque jour de faire des efforts pour atteindre mon objectif."},
+      1343:{word:"俺について来い",reading:"おれについてこい",rOptions:["おれについてこい","おれについていく","おれについてくる","おれについてきた"],meaning:"suis-moi, viens avec moi (ordre familier et direct)",options:["suis-moi, viens avec moi (ordre familier et direct)","attends-moi ici (poli)","je vais te suivre (neutre)","rentre chez toi immédiatement"],example:"彼は「俺について来い」と言って、先に歩き始めた。",romaji:"Kare wa “ore ni tsuite koi” to itte, saki ni arukihajimeta.",fr:"Il a dit « Suis-moi » et s’est mis à marcher devant."},
+      1397:{meaning:"monter, s’élever ; élément de mots composés comme 昇進",options:["monter, s’élever ; élément de mots composés comme 昇進","descendre, baisser","rester immobile","se déplacer latéralement"],example:"新しい会社で昇進を目指しています。",romaji:"Atarashii kaisha de shōshin o mezashite imasu.",fr:"Je vise une promotion dans ma nouvelle entreprise."},
+      1398:{reading:"とりのぞく",rOptions:["とりのぞく","とりのこす","とりのぞける","とりのこされる"],meaning:"retirer, enlever, éliminer",options:["retirer, enlever, éliminer","ajouter, introduire","rassembler, réunir","laisser en place"],example:"作業の前に、机の上の不要な物を取り除きました。",romaji:"Sagyou no mae ni, tsukue no ue no fuyō na mono o torinozokimashita.",fr:"Avant de commencer, j’ai retiré les objets inutiles qui se trouvaient sur le bureau."},
+      1401:{meaning:"exemption, dispense ; être exempté de",options:["exemption, dispense ; être exempté de","obligation, devoir","punition, sanction","autorisation, permission"],example:"条件を満たせば、授業料の一部が免除されます。",romaji:"Jōken o mitaseba, jugyōryō no ichibu ga menjo saremasu.",fr:"Si les conditions sont remplies, une partie des frais de scolarité est exonérée."},
+      1402:{meaning:"exclure, retirer, éliminer (élément de composés comme 除外)",options:["exclure, retirer, éliminer (élément de composés comme 除外)","inclure, ajouter","conserver, garder","réunir, rassembler"],example:"不要な項目を除外して、一覧を作りました。",romaji:"Fuyō na kōmoku o jogai shite, ichiran o tsukurimashita.",fr:"J’ai exclu les éléments inutiles pour établir une liste."}
+     };
+     Object.entries(exampleBatch23).forEach(([rawIndex,fix])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      if(fix.word)q.word=fix.word;
+      if(fix.reading)q.reading=fix.reading;
+      if(fix.rOptions)q.rOptions=fix.rOptions.slice();
+      if(fix.meaning){q.meaning=fix.meaning;q.fOptions=fix.options.slice();delete optionOrders[rawIndex+"_f"];}
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      if(fix.reading)delete optionOrders[rawIndex+"_r"];
+     });
      Object.entries(verifiedEntries18).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
