@@ -158,22 +158,14 @@ assert.doesNotMatch(auditFix, /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
 assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
 
-// Only two explicit inline migrations may touch saved answers/results:
-// canonical wording for 意味がある and the known wrong がん answer for 意地悪.
+// Aucune correction de contenu ne doit réécrire les réponses ou résultats historiques.
 const historyMutationPatches = injected.map((source, index) => ({
   index: index + 1,
-  answer: /\b(?:saved|p|pick)\.(?:r|f)\s*=(?!=)|\bpicks\s*\[[^\]]+\]\s*(?:=|delete)|delete\s+picks\s*\[/.test(source),
-  result: /\bresults\s*\[[^\]]+\]\s*=(?!=)|delete\s+results\s*\[/.test(source)
+  answer: /\b(?:saved|p|pick)\.(?:r|f)\s*=(?!=)|\bpicks\s*\[[^\]]+\](?:\.(?:r|f))?\s*=(?!=)|delete\s+picks\s*\[[^\]]+\](?:\.(?:r|f))?/.test(source),
+  result: /\bresults\s*\[[^\]]+\]\s*=(?!=)|delete\s+results\s*\[[^\]]+\]/.test(source)
 })).filter((item) => item.answer || item.result).map((item) => item.index);
-assert.deepEqual(historyMutationPatches, [1, 5],
-  "Unexpected inline patch modifies saved QCM answers/results");
-assert.match(injected[0], /saved\.f===oldMeaning\)saved\.f=q\.meaning/,
-  "Meaning migration must only update the exact old saved definition");
-assert.doesNotMatch(injected[0], /results\[meaningIndex\]===true&&saved/,
-  "Meaning migration must not overwrite an unrelated saved answer");
-assert.match(injected[4], /i===998&&p&&p\.r==='がん'&&results\[i\]===true\)results\[i\]=false/,
-  "The 意地悪 correction must keep the known wrong historical reading incorrect");
-
+assert.deepEqual(historyMutationPatches, [],
+  "Inline patches must not rewrite or delete saved QCM answers/results");
 
 // Vérifier aussi le JavaScript réellement injecté dans l’iframe.
 // Compiler seulement le chargeur externe ne détecte pas les erreurs dans cette chaîne.
