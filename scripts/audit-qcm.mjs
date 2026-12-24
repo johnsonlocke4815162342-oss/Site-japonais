@@ -95,6 +95,21 @@ assert.ok(index.includes("document.getElementById('profileBigAvatar').innerHTML=
   "The live profile avatar preview must update after profile changes");
 assert.ok(index.includes("if(favs.length>=12)favs.shift()"),
   "Avatar favorites must remain capped at twelve");
+const frameChoiceMatch = /buildOptionButtons\('frameChoices',\[([\s\S]*?)\],profile\.frame/.exec(index);
+assert.ok(frameChoiceMatch, "Profile frame shape choices are missing");
+assert.equal((frameChoiceMatch[1].match(/label:/g) || []).length, 5,
+  "The profile must offer five frame shapes");
+const bannerPatternMatch = /buildOptionButtons\('bannerPatternChoices',\[([\s\S]*?)\],profile\.bannerPattern/.exec(index);
+assert.ok(bannerPatternMatch, "Japanese banner patterns are missing");
+assert.equal((bannerPatternMatch[1].match(/label:/g) || []).length, 4,
+  "The profile must offer four Japanese banner patterns");
+const bannerColorsMatch = /const bannerColors=\[([\s\S]*?)\];/.exec(index);
+assert.ok(bannerColorsMatch, "Banner color palette is missing");
+assert.equal((bannerColorsMatch[1].match(/#[0-9a-f]{6}/gi) || []).length, 5,
+  "The profile must offer five banner colors");
+assert.ok(index.includes("profile.bannerPattern=v;saveProfile();") &&
+  index.includes("profile.bannerColor=v;saveProfile();"),
+  "Banner pattern and color choices must persist immediately");
 assert.ok(index.includes("#avatarChoices{display:flex;gap:9px;overflow-x:auto"),
   "The avatar selector must remain horizontally scrollable on mobile");
 assert.ok(index.includes("ids.forEach(id=>{const el=document.getElementById(id),key=fields[id];el.addEventListener('change'"),
