@@ -2295,6 +2295,19 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });}
+     {const siteJapaneseDistractorAuditBatchD_20261224={
+      1180:{word:"餌食",reading:"えじき",meaning:"proie, victime",rOptions:["えじき","えさき","えしき","えじぎ"],options:["proie, victime","protecteur, défenseur","allié, partenaire","spectateur, témoin"],example:"彼は詐欺の餌食になった。",romaji:"Kare wa sagi no ejiki ni natta.",fr:"Il est devenu la victime d’une escroquerie."},
+      1193:{word:"脅す",reading:"おどす",meaning:"menacer, intimider",rOptions:["おどす","おろす","おとす","おどる"],options:["menacer, intimider","rassurer, calmer","féliciter, complimenter","remercier"],example:"相手を脅すような言い方はやめましょう。",romaji:"Aite o odosu yō na iikata wa yamemashō.",fr:"Évitons de parler d’une manière qui intimide l’autre personne."},
+      1332:{word:"誤解されるかもしれないね",reading:"ごかいされるかもしれないね",meaning:"il pourrait y avoir un malentendu",rOptions:["ごかいされるかもしれないね","ごかいするかもしれないね","ごかいされているね","ごかいされないようにね"],options:["il pourrait y avoir un malentendu","tout a déjà été confirmé","il n’y aura aucun problème","il faut partir immédiatement"],example:"その言い方だと、誤解されるかもしれないね。",romaji:"Sono iikata da to, gokai sareru kamoshirenai ne.",fr:"Avec cette formulation, il pourrait y avoir un malentendu."},
+      1394:{word:"屋根あり",reading:"やねあり",meaning:"couvert, avec un toit",rOptions:["やねあり","やねなし","やねいり","やねありい"],options:["couvert, avec un toit","à ciel ouvert","à l’intérieur, fermé","sans accès"],example:"屋根ありの場所なら、雨の日も安心です。",romaji:"Yane ari no basho nara, ame no hi mo anshin desu.",fr:"Dans un endroit couvert, on est à l’abri même les jours de pluie."}
+     };
+     Object.entries(siteJapaneseDistractorAuditBatchD_20261224).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });}
 if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
