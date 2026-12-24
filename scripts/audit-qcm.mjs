@@ -891,6 +891,21 @@ assert.equal(originalSuspiciousWordIndices.length - unresolvedWordIndices.length
 assert.deepEqual(suspiciousWordIndices, [998, 1349],
   "Only the two source fields without a verified Japanese word may remain suspicious after corrections");
 
+const duplicateExampleMatch = auditFix.match(/const duplicateExampleRepairs = \{([\s\S]*?)\n    \};/);
+assert.ok(duplicateExampleMatch, "Duplicate example repairs are missing");
+const duplicateExampleRepairs = new Function("return ({" + duplicateExampleMatch[1] + "})")();
+assert.deepEqual(Object.keys(duplicateExampleRepairs).map(Number).sort((a,b)=>a-b),
+  [370, 472, 934, 958, 1040], "Unexpected duplicate-example repair set");
+assert.notEqual(data[370].example, data[368].example,
+  "Question 371 must no longer repeat question 369's example");
+assert.notEqual(data[472].example, data[470].example,
+  "Question 473 must no longer repeat question 471's example");
+assert.equal(data[934].exampleRomaji, "Eki made sukoshi tōi node, chari de ikimashita.");
+assert.match(data[934].exampleFr, /à vélo/);
+assert.equal(data[958].exampleRomaji, "Kono shitsumon ni awanai kotae o erande shimatta.");
+assert.match(data[958].exampleFr, /réponse qui ne correspondait pas/);
+assert.equal(data[1040].exampleRomaji, "Tenki ga ii hi wa, chari de kawazoi o hashirimasu.");
+assert.match(data[1040].exampleFr, /à vélo le long de la rivière/);
 const verified36Match = auditFix.match(/const verifiedEntries36 = \{([\s\S]*?)\n    \};/);
 assert.ok(verified36Match, "Source-backed correction for さず / 左図 is missing");
 const verified36 = new Function("return ({" + verified36Match[1] + "})")();
