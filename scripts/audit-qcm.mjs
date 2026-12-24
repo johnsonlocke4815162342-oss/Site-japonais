@@ -48,6 +48,11 @@ assert.ok(auditFix.includes("option.hidden = true") && auditFix.includes("option
   "The hidden entry must not be selectable from the question dropdown");
 assert.ok(auditFix.includes("const visibleTotal = data.length - 1"),
   "Student-facing progress must exclude the hidden entry");
+assert.ok(auditFix.includes("const hiddenIndex = 1346"), "The hidden entry index must remain explicit and stable");
+assert.ok(auditFix.includes("goToQuestion = function(targetIdx)"), "Direct navigation must skip the hidden entry");
+assert.ok(auditFix.includes("render = function()"), "Previous/next navigation must skip the hidden entry");
+assert.ok(auditFix.includes("const originalShowFinish = showFinish"), "Final results must exclude the hidden entry");
+assert.ok(auditFix.includes("finishReverse = function()"), "Reverse-mode results must exclude the hidden entry");
 
 // Rejoue les lots d'exemples intégrés afin de mesurer les modèles génériques restants.
 function collectExampleMaps(source) {
