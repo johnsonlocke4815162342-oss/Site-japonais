@@ -1247,7 +1247,7 @@
       1354:{example:"彼は重い箱を軽々と持ち上げました。",romaji:"Kare wa omoi hako o karugaru to mochiagemashita.",fr:"Il a soulevé le lourd carton sans effort."},
       1355:{example:"来週、会社の面接を受ける予定です。",romaji:"Raishū, kaisha no mensetsu o ukeru yotei desu.",fr:"Je dois passer un entretien d’embauche la semaine prochaine."},
       1357:{example:"彼女の小さな仕草が、ずっと印象に残っています。",romaji:"Kanojo no chiisana shigusa ga, zutto inshō ni nokotte imasu.",fr:"Ses petits gestes m’ont laissé un souvenir durable."},
-      1358:{example:"彼女は上品な言葉遣いをします。",romaji:"Kanojo wa jōhin na kotづかい o shimasu.",fr:"Elle s’exprime avec élégance."},
+      1358:{example:"彼女は上品な言葉遣いをします。",romaji:"Kanojo wa jōhin na kotobazukai o shimasu.",fr:"Elle s’exprime avec élégance."},
       1359:{example:"快速に乗れば、次の駅まで早く着きます。",romaji:"Kaisoku ni noreba, tsugi no eki made hayaku tsukimasu.",fr:"En prenant le train rapide, on arrive plus vite à la prochaine gare."},
       1360:{example:"京都では、伝統的な旅館に泊まりました。",romaji:"Kyōto de wa, dentōteki na ryokan ni tomarimashita.",fr:"À Kyoto, j’ai séjourné dans une auberge japonaise traditionnelle."},
       1361:{example:"急ぎの書類を速達で送りました。",romaji:"Isogi no shorui o sokutatsu de okurimashita.",fr:"J’ai envoyé les documents urgents en courrier express."},
