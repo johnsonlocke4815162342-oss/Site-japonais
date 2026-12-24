@@ -189,6 +189,15 @@ for (const index of visibleGenericExampleIndices) {
     "Question " + (index + 1) + " replacement example needs French");
 }
 assert.equal(hiddenStudentQuestionIndices.length, 4);
+const emptyExampleIndices = data.map((question, index) => ({ question, index }))
+  .filter(({ question }) => !String(question.example || "").trim())
+  .map(({ index }) => index);
+assert.deepEqual(emptyExampleIndices, Array.from({length:15}, (_, offset) => 1436 + offset),
+  "Only the fifteen sentence-completion grammar prompts may omit a separate example");
+for (const index of emptyExampleIndices) {
+  assert.ok(String(data[index].word || "").includes("（　　　）"),
+    "Grammar question " + (index + 1) + " must retain its visible sentence-completion blank");
+}
 for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
