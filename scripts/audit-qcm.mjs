@@ -895,11 +895,13 @@ const duplicateExampleMatch = auditFix.match(/const duplicateExampleRepairs = \{
 assert.ok(duplicateExampleMatch, "Duplicate example repairs are missing");
 const duplicateExampleRepairs = new Function("return ({" + duplicateExampleMatch[1] + "})")();
 assert.deepEqual(Object.keys(duplicateExampleRepairs).map(Number).sort((a,b)=>a-b),
-  [370, 472, 934, 958, 1040], "Unexpected duplicate-example repair set");
+  [370, 472, 934, 958, 1037, 1040], "Unexpected duplicate-example repair set");
 assert.notEqual(data[370].example, data[368].example,
   "Question 371 must no longer repeat question 369's example");
 assert.notEqual(data[472].example, data[470].example,
   "Question 473 must no longer repeat question 471's example");
+assert.notEqual(data[1037].example, data[58].example,
+  "Question 1038 must no longer repeat question 59's example");
 assert.equal(data[934].exampleRomaji, "Eki made sukoshi tōi node, chari de ikimashita.");
 assert.match(data[934].exampleFr, /à vélo/);
 assert.equal(data[958].exampleRomaji, "Kono shitsumon ni awanai kotae o erande shimatta.");
