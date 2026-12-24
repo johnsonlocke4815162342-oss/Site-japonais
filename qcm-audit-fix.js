@@ -3175,6 +3175,7 @@ if(typeof saveState==="function")saveState();
         Object.assign(question, fix);
         delete optionOrders[rawIndex + "_r"];
         delete optionOrders[rawIndex + "_f"];
+        delete reverseOrders[rawIndex];
       }
     });
     saveState();
