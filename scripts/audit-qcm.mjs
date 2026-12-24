@@ -92,10 +92,10 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [1047, 1072, 1115, 1200, 1286, 1346, 1349, 1356, 1390],
+  [998, 1047, 1072, 1115, 1200, 1286, 1346, 1349, 1356, 1390],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 8,
-  "Only eight generic example placeholders should remain after the verified lexical corrections; question 1073 is a contextual biology-class example");
+assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 9,
+  "Only nine generic example placeholders should remain after the verified lexical corrections; question 1073 is a contextual biology-class example");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -385,9 +385,7 @@ const verified25 = parseAuditMap("verifiedEntries25");
 assert.equal(verified25["996"].word, "忘る", "Question 997 must retain the verified classical word 忘る");
 assert.equal(verified25["996"].reading, "わする", "Question 997 must use the verified reading わする");
 assert.ok(verified25["996"].example.includes("忘る"), "Question 997 example must contain the target word");
-assert.equal(verified25["998"].word, "意地悪", "Question 999 must map reading いじわる to 意地悪");
-assert.equal(verified25["998"].reading, "いじわる", "Question 999 must use the verified reading いじわる");
-assert.ok(verified25["998"].example.includes("意地悪"), "Question 999 example must contain the target word");
+assert.ok(!("998" in verified25), "Question 999 must not duplicate the existing 意地悪 entry");
 const verified23 = parseAuditMap("verifiedEntries23");
 assert.equal(verified23["923"].word, "温", "Question 924 must retain the verified historical word 温");
 assert.equal(verified23["923"].meaning, "idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",
