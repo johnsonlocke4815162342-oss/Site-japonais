@@ -3244,6 +3244,11 @@ if(typeof saveState==="function")saveState();
         exampleRomaji: "Kono shitsumon ni awanai kotae o erande shimatta.",
         exampleFr: "J’ai choisi une réponse qui ne correspondait pas à cette question."
       },
+      1037: {
+        example: "彼女は毎月、達成したい目標をノートに書いています。",
+        exampleRomaji: "Kanojo wa maitsuki, tassei shitai mokuhyō o nōto ni kaite imasu.",
+        exampleFr: "Chaque mois, elle note dans un carnet les objectifs qu’elle souhaite atteindre."
+      },
       1040: {
         example: "天気がいい日は、チャリで川沿いを走ります。",
         exampleRomaji: "Tenki ga ii hi wa, chari de kawazoi o hashirimasu.",
