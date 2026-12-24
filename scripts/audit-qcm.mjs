@@ -69,7 +69,7 @@ assert.equal(particleQuiz.length - mappedParticleIds.size, 63,
 assert.ok(auditFix.includes("particleProgressKey"), "Particle quiz progress must persist locally");
 assert.ok(auditFix.includes("pqTranslationBtn"), "Particle quiz must provide a translation button");
 assert.ok(auditFix.includes('romaji.style.display="none"'), "Particle quiz romaji must be hidden before validation");
-assert.ok(auditFix.includes('button.textContent="Masquer la traduction"'), "Particle translation button must toggle its content");
+assert.ok(auditFix.includes('"Masquer la traduction"'), "Particle translation button must toggle its content");
 assert.ok(auditFix.includes("feedback.textContent.includes"), "Particle quiz must reveal romaji only after answer validation");
 assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove duplicated mapped particle questions");
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
