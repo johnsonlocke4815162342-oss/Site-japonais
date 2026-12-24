@@ -201,7 +201,7 @@ for (const source of [index, examplePatchSource]) {
 }
 // Rejouer les corrections lexicales et les choix contextuels avant les assertions.
 function readAuditObject(name) {
-  const start = auditFix.indexOf("const " + name + " = {");
+  const start = auditFix.indexOf("const " + name);
   assert.ok(start >= 0, name + " is missing from the iframe patch");
   const open = auditFix.indexOf("{", start);
   let depth = 0, inString = false, escaped = false, quote = "";
