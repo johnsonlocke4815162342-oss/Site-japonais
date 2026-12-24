@@ -67,6 +67,10 @@ assert.equal(particleQuiz.filter((q) => mappedParticleIds.has(String(q.id))).len
 assert.equal(particleQuiz.length - mappedParticleIds.size, 63,
   "Expected 63 additional particle questions beyond the 100 already in the main QCM");
 assert.ok(auditFix.includes("particleProgressKey"), "Particle quiz progress must persist locally");
+assert.ok(auditFix.includes("pqTranslationBtn"), "Particle quiz must provide a translation button");
+assert.ok(auditFix.includes('romaji.style.display="none"'), "Particle quiz romaji must be hidden before validation");
+assert.ok(auditFix.includes('button.textContent="Masquer la traduction"'), "Particle translation button must toggle its content");
+assert.ok(auditFix.includes("feedback.textContent.includes"), "Particle quiz must reveal romaji only after answer validation");
 assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove duplicated mapped particle questions");
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
 assert.ok(auditFix.includes("Object.entries(PARTICLE_INDEX_MAP)"), "Existing saved particle answers must be synchronized with particle progress");
