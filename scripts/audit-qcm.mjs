@@ -508,10 +508,10 @@ assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
 assert.match(auditFix, /hiddenIndices\.forEach\(\(hiddenIndex\) => \{[\s\S]*?excludedForStudents\s*=\s*true/,
   "Every unresolved and age-sensitive entry must be excluded from student-facing exercises");
-assert.match(auditFix, /const hiddenIndices = new Set\(\[666, 998, 1115, 1346, 1349\]\)/,
+assert.match(auditFix, /const hiddenIndices = new Set\(\[482, 596, 666, 745, 998, 1115, 1346, 1349\]\)/,
   "The exact five blocked entries must be configured");
 assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
-  "Visible question total must exclude all five blocked entries");
+  "Visible question total must exclude all eight blocked entries");
 assert.match(auditFix, /originalReverseIndices\(\)\.filter\(\(i\) => !isHidden\(i\)\)/,
   "French-to-Japanese navigation must skip every blocked entry");
 assert.match(auditFix, /const candidates = data\.filter\(\(x, j\) => j !== i && !isHidden\(j\)/,
