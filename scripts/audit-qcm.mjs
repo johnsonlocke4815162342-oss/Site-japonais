@@ -65,6 +65,14 @@ parseScripts(qcm, "QCM");
 new Function(sw);
 new Function(auditFix);
 
+// Vérifier aussi le JavaScript réellement injecté dans l’iframe.
+// Compiler seulement le chargeur externe ne détecte pas les erreurs dans cette chaîne.
+const embeddedPatch = auditFix.match(/patch\.textContent\s*=\s*`([\s\S]*?)`;/);
+assert.ok(embeddedPatch, "Injected QCM patch not found in qcm-audit-fix.js");
+try { new Function(embeddedPatch[1]); }
+catch (error) { throw new Error("Injected iframe patch: " + error.message); }
+assert.ok(index.includes("qcm-audit-fix.js"), "QCM correction script is not loaded by index.html");
+
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
