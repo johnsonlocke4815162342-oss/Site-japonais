@@ -190,9 +190,11 @@ for (const source of [index, examplePatchSource]) {
   for (const map of collectExampleMaps(source)) {
     for (const [rawIndex, fix] of Object.entries(map || {})) {
       const sourceIndex = Number(rawIndex);
-      if (Number.isInteger(sourceIndex) && data[sourceIndex] &&
-          fix && typeof fix.example === "string") {
+      if (Number.isInteger(sourceIndex) && data[sourceIndex] && fix && typeof fix === "object" &&
+          ["example", "exampleRomaji", "exampleFr", "romaji", "fr"].some(key => typeof fix[key] === "string")) {
         Object.assign(data[sourceIndex], fix);
+        if (typeof fix.romaji === "string") data[sourceIndex].exampleRomaji = fix.romaji;
+        if (typeof fix.fr === "string") data[sourceIndex].exampleFr = fix.fr;
       }
     }
   }
@@ -213,6 +215,18 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices, [],
   "No unresolved generic example placeholder may remain visible to students");
+const genericRomajiIndices = data.map((question, index) => ({ question, index }))
+  .filter(({ question, index }) => !hiddenStudentQuestionSet.has(index) &&
+    question.example && /Kono shorui ni wa|Sensei wa .*to iu hyōgen no tsukaikata o setsumei shimashita/i.test(question.exampleRomaji || ""))
+  .map(({ index }) => index);
+assert.deepEqual(genericRomajiIndices, [],
+  "No generic template romaji may remain on visible example cards");
+const genericFrenchIndices = data.map((question, index) => ({ question, index }))
+  .filter(({ question, index }) => !hiddenStudentQuestionSet.has(index) &&
+    question.example && /Le mot «.*» est utilisé dans ce document|L’expression «.*» est utilisée dans ce document/i.test(question.exampleFr || ""))
+  .map(({ index }) => index);
+assert.deepEqual(genericFrenchIndices, [],
+  "No generic template French translation may remain on visible example cards");
 const visibleGenericExampleIndices = originalGenericExampleIndices
   .filter(index => !hiddenStudentQuestionSet.has(index));
 assert.equal(visibleGenericExampleIndices.length, 518,
