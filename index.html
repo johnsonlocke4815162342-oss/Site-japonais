@@ -426,6 +426,19 @@ appFrame.addEventListener('load',()=>{
    decorate();
   };
   installFurigana();
+
+  // Le mode inverse doit afficher la définition enregistrée, pas le premier distracteur.
+  const originalReverseRender=w.renderReverse;
+  if(typeof originalReverseRender==='function'&&!originalReverseRender.__meaningPromptWrapped){
+   const wrappedReverseRender=function(){
+    let q=null,originalOptions=null;
+    try{q=w.eval('data[index]');if(q&&Array.isArray(q.fOptions)&&q.meaning){originalOptions=q.fOptions;q.fOptions=[q.meaning,...originalOptions.filter(option=>option!==q.meaning)];}}catch(e){}
+    try{return originalReverseRender.apply(this,arguments);}
+    finally{if(q&&originalOptions)q.fOptions=originalOptions;}
+   };
+   wrappedReverseRender.__meaningPromptWrapped=true;
+   w.renderReverse=wrappedReverseRender;
+  }
   w.eval("(function(){const meaningIndex=data.findIndex(q=>q.word==='意味がある');if(meaningIndex>=0){const q=data[meaningIndex],oldMeaning=q.meaning;q.meaning='avoir du sens';q.fOptions=['avoir du sens','être sans importance','être ordinaire','être inutile'];q.rOptions=[...new Set(q.rOptions||[q.reading])];const saved=picks[meaningIndex];if(saved&&saved.f===oldMeaning)saved.f=q.meaning;delete optionOrders[meaningIndex+'_r'];delete optionOrders[meaningIndex+'_f'];if(results[meaningIndex]===true&&saved&&saved.r===q.reading)saved.f=q.meaning;saveState();render();}})()");
   w.eval("(function(){\n"+
    "const findAll=(word)=>data.map((q,i)=>({q,i})).filter(x=>x.q.word===word);\n"+
