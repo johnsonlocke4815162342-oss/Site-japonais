@@ -825,6 +825,10 @@ const suspiciousWordIndices = data.map((question, index) => index).filter((index
 const unresolvedWordIndices = suspiciousWordIndices.filter((index) => !correctedSourceIndices.has(index));
 assert.deepEqual(unresolvedWordIndices, [998, 1349],
   "Only question 999 (source mismatch) and question 1350 (missing image) should remain unresolved");
+assert.equal(suspiciousWordIndices.length, 77,
+  "The source audit baseline for Latin/French-only word fields must remain 77");
+assert.equal(suspiciousWordIndices.length - unresolvedWordIndices.length, 75,
+  "Exactly 75 of the 77 Latin/French-only word fields must have source-backed corrections");
 
 const verified36Match = auditFix.match(/const verifiedEntries36 = \{([\s\S]*?)\n    \};/);
 assert.ok(verified36Match, "Source-backed correction for さず / 左図 is missing");
