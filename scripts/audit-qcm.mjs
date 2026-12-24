@@ -56,9 +56,7 @@ assert.equal(fixedWideWidths, false,
 
  
 // Avatar atelier regression checks: controls, persistence, preview and mobile strip.
-const avatarCountMatch = index.match(/Array\\.from\\(\\{length:(\\d+)\\}/);
-assert.ok(avatarCountMatch, "The avatar picker must generate its character list");
-assert.equal(Number(avatarCountMatch[1]), 36, "The avatar picker must keep 36 characters");
+assert.ok(index.includes("Array.from({length:36}"), "The avatar picker must generate 36 characters");
 for (const [id, expected] of Object.entries({
   atelierFace: 12,
   atelierHair: 12,
@@ -69,25 +67,28 @@ for (const [id, expected] of Object.entries({
   atelierEyeColor: 5,
   atelierAccessory: 3
 })) {
-  const control = new RegExp('<select\\\\s+id=["\\\\']' + id + '["\\\\']([\\\\s\\\\S]*?)<\\\\/select>');
-  const match = control.exec(index);
-  assert.ok(match, "Avatar atelier control " + id + " must exist");
-  assert.equal((match[0].match(/<option\\\\b/g) || []).length, expected,
+  const startTag = '<select id="' + id + '"';
+  const startAt = index.indexOf(startTag);
+  assert.notEqual(startAt, -1, "Avatar atelier control " + id + " must exist");
+  const closeAt = index.indexOf("</select>", startAt);
+  assert.notEqual(closeAt, -1, "Avatar atelier control " + id + " must close");
+  const controlHtml = index.slice(startAt, closeAt);
+  assert.equal(controlHtml.split("<option").length - 1, expected,
     "Avatar atelier control " + id + " has an unexpected option count");
 }
 for (const id of ["atelierGlasses", "atelierBeard"]) {
-  assert.match(index, new RegExp('<input\\\\s+id=["\\\\']' + id + '["\\\\']\\\\s+type=["\\\\']checkbox["\\\\']'),
+  assert.ok(index.includes('<input id="' + id + '" type="checkbox"'),
     "Avatar atelier checkbox " + id + " must exist");
 }
-assert.match(index, /localStorage\\.setItem\\(profileStoreKey,JSON\\.stringify\\(profile\\)\\)/,
+assert.ok(index.includes("localStorage.setItem(profileStoreKey,JSON.stringify(profile))"),
   "Avatar and profile preferences must persist locally");
-assert.match(index, /profileBigAvatar['"]\\)\\.innerHTML=avatarMarkup\\(profile\\.avatar\\)/,
+assert.ok(index.includes("document.getElementById('profileBigAvatar').innerHTML=avatarMarkup(profile.avatar)"),
   "The live profile avatar preview must update after profile changes");
-assert.match(index, /if\\(favs\\.length>=12\\)favs\\.shift\\(\\)/,
+assert.ok(index.includes("if(favs.length>=12)favs.shift()"),
   "Avatar favorites must remain capped at twelve");
-assert.match(index, /#avatarChoices\\{[^}]*overflow-x:auto/,
+assert.ok(index.includes("#avatarChoices{display:flex;gap:9px;overflow-x:auto"),
   "The avatar selector must remain horizontally scrollable on mobile");
-assert.match(index, /function setupAvatarAtelier\\([\\s\\S]*?el\\.addEventListener\\('change'/,
+assert.ok(index.includes("ids.forEach(id=>{const el=document.getElementById(id),key=fields[id];el.addEventListener('change'"),
   "Avatar atelier controls must save changes when changed");
 
 // Rejoue les lots d'exemples intégrés afin de mesurer les modèles génériques restants.
