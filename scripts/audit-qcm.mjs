@@ -19,7 +19,7 @@ function parseScripts(source, label) {
 }
 
 function extractArray(source, variableName) {
-  const match = new RegExp("\\\\b" + variableName + "\\\\s*=\\\\s*\\\\[").exec(source);
+  const match = new RegExp("\\b" + variableName + "\\s*=\\s*\\[").exec(source);
   assert.ok(match, variableName + " array not found");
   const start = source.indexOf("[", match.index);
   let depth = 0, inString = false, escaped = false, quote = "";
