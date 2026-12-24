@@ -1789,6 +1789,24 @@
      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
     });
+    const verifiedEntries33={
+     692:{word:"完食しました",reading:"かんしょくしました",meaning:"finir entièrement son repas, ne rien laisser dans son assiette",rOptions:["かんしょくしました","かんしよくしました","かんしょくじました","かんしょぐしました"],options:["finir entièrement son repas, ne rien laisser dans son assiette","manger rapidement","laisser une partie du repas","servir un plat"],example:"出された料理を全部きれいに完食しました。",romaji:"Dasareta ryōri o zenbu kirei ni kanshoku shimashita.",fr:"J’ai terminé entièrement le plat qui m’avait été servi."},
+     734:{word:"喉越し",reading:"のどごし",meaning:"sensation de fluidité au passage dans la gorge (boisson, nouilles)",rOptions:["のどごし","のどごじ","のどこし","のとごし"],options:["sensation de fluidité au passage dans la gorge (boisson, nouilles)","arrière-goût","texture croquante","odeur"],example:"冷たいそばは喉越しがよく、暑い日にぴったりです。",romaji:"Tsumetai soba wa nodogoshi ga yoku, atsui hi ni pittari desu.",fr:"Les soba froides glissent agréablement en bouche et sont parfaites quand il fait chaud."},
+     735:{word:"開始",reading:"かいし",meaning:"début, commencement ; lancement",rOptions:["かいし","かいじ","かいしゅ","かいじょ"],options:["début, commencement ; lancement","fin, clôture","interruption, suspension","préparation, planification"],example:"午前の部が定刻に開始された。",romaji:"Gozen no bu ga teikoku ni kaishi sareta.",fr:"La session du matin a commencé à l’heure prévue."},
+     741:{word:"貴重",reading:"きちょう",meaning:"précieux, de grande valeur, rare",rOptions:["きちょう","きしょう","きちゅう","きじょう"],options:["précieux, de grande valeur, rare","ordinaire, courant","sans importance","facile à remplacer"],example:"この経験は、私にとって貴重な財産です。",romaji:"Kono keiken wa, watashi ni totte kichō na zaisan desu.",fr:"Cette expérience est un bien précieux pour moi."},
+     744:{word:"治療",reading:"ちりょう",meaning:"traitement médical, soins",rOptions:["ちりょう","ちょうり","じりょう","ちりょ"],options:["traitement médical, soins","diagnostic médical","prévention d’une maladie","examen médical"],example:"医師と相談して、治療の方針を決めました。",romaji:"Ishi to sōdan shite, chiryō no hōshin o kimemashita.",fr:"J’ai décidé de la stratégie de traitement après en avoir parlé avec le médecin."},
+     807:{word:"電車 [......] 乗ります。",reading:"に",meaning:"Je monte dans le train.",rOptions:["に","が","へ","を"],options:["Je monte dans le train.","Je descends du train.","Je prends le bus.","Je vais à la gare."],example:"電車に乗ります。",romaji:"Densha ni norimasu.",fr:"Je monte dans le train."},
+     808:{word:"電車 [......] 降ります。",reading:"を",meaning:"Je descends du train.",rOptions:["を","が","に","へ"],options:["Je descends du train.","Je monte dans le train.","Je prends le bus.","J’attends le train."],example:"電車を降ります。",romaji:"Densha o orimasu.",fr:"Je descends du train."},
+     809:{word:"お風呂 [......] 入ります。",reading:"に",meaning:"J’entre dans le bain.",rOptions:["に","が","へ","を"],options:["J’entre dans le bain.","Je sors du bain.","Je prends une douche.","Je me lave les mains."],example:"お風呂に入ります。",romaji:"Ofuro ni hairimasu.",fr:"J’entre dans le bain."},
+     810:{word:"部屋 [......] 出ます。",reading:"を",meaning:"Je sors de la pièce.",rOptions:["を","が","に","へ"],options:["Je sors de la pièce.","J’entre dans la pièce.","Je reste dans la pièce.","Je nettoie la pièce."],example:"部屋を出ます。",romaji:"Heya o demasu.",fr:"Je sors de la pièce."}
+    };
+    Object.entries(verifiedEntries33).forEach(([rawIndex,fix])=>{
+     const i=Number(rawIndex),q=data[i];if(!q)return;
+     q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+     q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+     q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+     delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+    });
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
