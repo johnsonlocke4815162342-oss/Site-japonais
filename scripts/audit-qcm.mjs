@@ -821,6 +821,8 @@ assert.equal(new Set(verified36[1286].rOptions).size, 4);
 assert.equal(verified36[1286].fOptions.length, 4);
 assert.ok(verified36[1286].fOptions.includes(verified36[1286].meaning));
 assert.equal(new Set(verified36[1286].fOptions).size, 4);
+assert.ok(auditFix.includes('delete reverseOrders[rawIndex]'),
+  "Cached reverse-mode choices must be regenerated after the correction of question 1287");
 const unresolvedSemanticIndices = [998, 1115, 1349];
 assert.deepEqual(unresolvedSemanticIndices, [998, 1115, 1349],
   "Questions 999, 1116, 1287 and 1350 require source-backed lexical review; script-only Latin scan does not catch Japanese-script corruption");
