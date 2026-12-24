@@ -1541,9 +1541,12 @@ if(typeof saveState==="function")saveState();
 
     // Traductions des feedbacks principaux : cachées jusqu'au clic sur « Traduction ».
     (function installFeedbackTranslationButtons(){
-     const style=document.createElement("style");
-     style.textContent="#feedback .translation,#classFeedback .translation,#classFeedback .n1-fr,#jlptFeedback .translation,#jlptFeedback .n1-fr{display:none}";
-     document.head.appendChild(style);
+     if(!document.getElementById("feedbackTranslationToggleStyle")){
+      const style=document.createElement("style");
+      style.id="feedbackTranslationToggleStyle";
+      style.textContent="#feedback .translation,#classFeedback .translation,#classFeedback .n1-fr,#jlptFeedback .translation,#jlptFeedback .n1-fr{display:none}";
+      document.head.appendChild(style);
+     }
      function decorate(container){
       if(!container)return;
       container.querySelectorAll(".translation,.n1-fr").forEach((translation)=>{
