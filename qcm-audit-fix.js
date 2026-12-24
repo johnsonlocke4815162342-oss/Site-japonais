@@ -796,6 +796,11 @@
      q.isParticle=true;q.particleLevel=2;q.particleId=58;
      delete optionOrders[mappedParticle58Index+"_r"];delete optionOrders[mappedParticle58Index+"_f"];
     }
+    const particleFix157=PARTICLE_QUIZ.find(item=>item.id===157);
+    if(particleFix157){
+     particleFix157.alt="は、に";
+     particleFix157.explain="は marque le thème ; へ indique la direction. に est également correct pour indiquer la destination avec 行く.";
+    }
     const particleFix161=PARTICLE_QUIZ.find(item=>item.id===161);
     if(particleFix161){
      particleFix161.level=1;
