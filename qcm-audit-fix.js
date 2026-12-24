@@ -1279,6 +1279,39 @@
       if(fix.meaning){q.meaning=fix.meaning;q.fOptions=fix.options.slice();delete optionOrders[rawIndex+"_f"];}
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
      });
+     // Exemples contextualisés supplémentaires — lot 20.
+     const exampleBatch21={
+      1391:{example:"この道をまっすぐ通ると、駅に着きます。",romaji:"Kono michi o massugu tōru to, eki ni tsukimasu.",fr:"Si vous continuez tout droit sur cette route, vous arriverez à la gare."},
+      1392:{example:"父は来月、大阪に赴任します。",romaji:"Chichi wa raigetsu, Ōsaka ni funin shimasu.",fr:"Mon père prendra ses fonctions à Osaka le mois prochain."},
+      1393:{example:"遠距離通勤なので、毎朝早く家を出ます。",romaji:"Enkyori tsūkin na node, maiasa hayaku ie o demasu.",fr:"Comme mon trajet domicile-travail est long, je pars tôt chaque matin."},
+      1399:{example:"問題の原因を正しく捉えることが大切です。",romaji:"Mondai no gen'in o tadashiku toraeru koto ga taisetsu desu.",fr:"Il est important de bien cerner la cause du problème."},
+      1403:{example:"契約書には免責事項が書かれています。",romaji:"Keiyakusho ni wa menseki jikō ga kakarete imasu.",fr:"Les clauses d’exonération de responsabilité sont indiquées dans le contrat."},
+      1405:{example:"職人は技術を極めるために、毎日練習しています。",romaji:"Shokunin wa gijutsu o kiwameru tame ni, mainichi renshū shite imasu.",fr:"L’artisan s’entraîne chaque jour pour maîtriser parfaitement sa technique."},
+      1406:{example:"庭の花が暑さで枯れてる。",romaji:"Niwa no hana ga atsusa de kareteru.",fr:"Les fleurs du jardin sont fanées à cause de la chaleur."},
+      1407:{example:"見た目だけで判断しないでください。",romaji:"Mitame dake de handan shinaide kudasai.",fr:"Veuillez ne pas juger uniquement sur l’apparence."},
+      1409:{example:"常に安全を確認してください。",romaji:"Tsuneni anzen o kakunin shite kudasai.",fr:"Vérifiez toujours que tout est sûr."},
+      1410:{example:"祝いの日には、鯛を食べる習慣があります。",romaji:"Iwai no hi ni wa, tai o taberu shūkan ga arimasu.",fr:"Il existe une tradition consistant à manger de la daurade lors des jours de fête."},
+      1411:{example:"夕食に鰯を焼きました。",romaji:"Yūshoku ni iwashi o yakimashita.",fr:"J’ai fait griller des sardines pour le dîner."},
+      1412:{example:"私は広告の言葉に釣られたことがあります。",romaji:"Watashi wa kōkoku no kotoba ni tsurareta koto ga arimasu.",fr:"Il m’est déjà arrivé de me laisser attirer par les mots d’une publicité."},
+      1413:{example:"混雑した電車で、知らない人に腕を掴まれました。",romaji:"Konzatsu shita densha de, shiranai hito ni ude o tsukamaremashita.",fr:"Dans un train bondé, une personne que je ne connaissais pas m’a saisi le bras."},
+      1414:{example:"道路に障害物があるので、気をつけてください。",romaji:"Dōro ni shōgaibutsu ga aru node, ki o tsukete kudasai.",fr:"Il y a un obstacle sur la route, soyez prudent."},
+      1416:{example:"彼は常に冷静です。",romaji:"Kare wa tsuneni reisei desu.",fr:"Il reste toujours calme."},
+      1418:{example:"公共の場所では、基本的な常識を守りましょう。",romaji:"Kōkyō no basho de wa, kihonteki na jōshiki o mamorimashō.",fr:"Dans les lieux publics, respectons les règles élémentaires du bon sens."},
+      1419:{example:"駅前に大勢の群衆が集まっていました。",romaji:"Ekimae ni ōzei no gunshū ga atsumatte imashita.",fr:"Une foule nombreuse s’était rassemblée devant la gare."},
+      1420:{example:"音楽を聞いて、待ち時間の退屈を紛らわしました。",romaji:"Ongaku o kiite, machijikan no taikutsu o magirawashimashita.",fr:"J’ai écouté de la musique pour me distraire pendant l’attente."},
+      1421:{example:"白い花の中に、よく似た花が紛れていました。",romaji:"Shiroi hana no naka ni, yoku nita hana ga magirete imashita.",fr:"Une fleur très semblable se mêlait aux fleurs blanches."},
+      1422:{example:"散歩をして、嫌な気分を紛らしました。",romaji:"Sanpo o shite, iya na kibun o magirashimashita.",fr:"Je me suis promené pour me changer les idées."},
+      1429:{example:"先生の助言を参考にして、作文を書き直しました。",romaji:"Sensei no jogen o sankō ni shite, sakubun o kakinaoshimashita.",fr:"J’ai réécrit ma rédaction en tenant compte des conseils du professeur."},
+      1430:{example:"会議の内容を短く纏めました。",romaji:"Kaigi no naiyō o mijikaku matomemashita.",fr:"J’ai résumé brièvement le contenu de la réunion."},
+      1431:{example:"困ったときはお互い様です。",romaji:"Komatta toki wa otagaisama desu.",fr:"Quand quelqu’un est en difficulté, l’entraide est réciproque."},
+      1432:{example:"授業中に電話が鳴ったので、電源を切りました。",romaji:"Jugyōchū ni denwa ga natta node, dengen o kirimashita.",fr:"Le téléphone a sonné pendant le cours, alors je l’ai éteint."},
+      1433:{example:"ドアを開けようとしたが、鍵がかかっていました。",romaji:"Doa o akeyō to shita ga, kagi ga kakatte imashita.",fr:"J’ai essayé d’ouvrir la porte, mais elle était verrouillée."},
+      1434:{example:"案内の指示に従ってください。",romaji:"Annai no shiji ni shitagatte kudasai.",fr:"Veuillez suivre les indications."}
+     };
+     Object.entries(exampleBatch21).forEach(([rawIndex,example])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
+     });
      Object.entries(verifiedEntries18).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
