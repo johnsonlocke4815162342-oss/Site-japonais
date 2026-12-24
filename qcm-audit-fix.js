@@ -1479,7 +1479,61 @@ if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
     render();
-   })();
+   
+    // Romaji après validation ; traduction française derrière un bouton.
+    (function installParticleFeedbackControls(){
+     const romaji=document.getElementById("pqRomaji");
+     const fr=document.getElementById("pqFr");
+     const check=document.getElementById("pqCheck");
+     if(!romaji||!fr||!check)return;
+     let button=document.getElementById("pqTranslationBtn");
+     if(!button){
+      button=document.createElement("button");
+      button.id="pqTranslationBtn";
+      button.type="button";
+      button.className="btn secondary";
+      button.textContent="Traduction";
+      button.setAttribute("aria-expanded","false");
+      fr.parentNode.insertBefore(button,fr);
+     }
+     const hideFeedback=()=>{
+      romaji.style.display="none";
+      fr.style.display="none";
+      button.style.display="none";
+      button.textContent="Traduction";
+      button.setAttribute("aria-expanded","false");
+     };
+     const revealFeedback=()=>{
+      romaji.style.display="block";
+      button.style.display="inline-block";
+     };
+     button.onclick=()=>{
+      const visible=fr.style.display!=="none";
+      fr.style.display=visible?"none":"block";
+      button.textContent=visible?"Traduction":"Masquer la traduction";
+      button.setAttribute("aria-expanded",String(!visible));
+     };
+     if(!check.__pqFeedbackListener){
+      check.addEventListener("click",()=>{
+       window.setTimeout(()=>{
+        const feedback=document.getElementById("pqFeedback");
+        if(feedback&&feedback.classList.contains("show")&&
+           !feedback.textContent.includes("Complète tous les emplacements")){
+         revealFeedback();
+        }
+       },0);
+      });
+      check.__pqFeedbackListener=true;
+     }
+     const meta=document.getElementById("pqMeta");
+     if(meta&&!meta.__pqFeedbackObserver){
+      const observer=new MutationObserver(hideFeedback);
+      observer.observe(meta,{childList:true,characterData:true,subtree:true});
+      meta.__pqFeedbackObserver=observer;
+     }
+     hideFeedback();
+    })();
+})();
   `;
   doc.body.appendChild(patch);
  }
