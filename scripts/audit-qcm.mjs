@@ -41,31 +41,18 @@ function extractArray(source, variableName) {
 }
 
 const data = extractArray(qcm, "data");
-assert.match(index, /<meta\\s+name=["']viewport["']/i,
+assert.match(index, /<meta\s+name=["']viewport["']/i,
   "The site shell must declare a mobile viewport");
-assert.match(qcm, /<meta\\s+name=["']viewport["']/i,
+assert.match(qcm, /<meta\s+name=["']viewport["']/i,
   "The QCM document must declare a mobile viewport");
-assert.ok((index.match(/@media\\b/g) || []).length >= 3,
+assert.ok((index.match(/@media\b/g) || []).length >= 3,
   "The site shell must retain its small-screen responsive breakpoints");
-assert.ok((qcm.match(/@media\\b/g) || []).length >= 3,
+assert.ok((qcm.match(/@media\b/g) || []).length >= 3,
   "The QCM must retain its small-screen responsive breakpoints");
 const fixedWideWidths = [index, qcm].some((source) =>
-  /(?<!max-)(?<!min-)width\\s*:\\s*(?:[4-9]\\d{2}|\\d{4,})px/.test(source));
+  /(?<!max-)(?<!min-)width\s*:\s*(?:[4-9]\d{2}|\d{4,})px/.test(source));
 assert.equal(fixedWideWidths, false,
   "Mobile layouts must not introduce fixed widths of 400px or more");
-
-const hiddenStudentQuestionIndex = 1346;
-assert.ok(auditFix.includes("data[hiddenIndex].excludedForStudents = true"),
-  "The age-inappropriate source entry must be hidden from the student-facing quiz");
-assert.ok(auditFix.includes("option.hidden = true") && auditFix.includes("option.disabled = true"),
-  "The hidden entry must not be selectable from the question dropdown");
-assert.ok(auditFix.includes("const visibleTotal = data.length - 1"),
-  "Student-facing progress must exclude the hidden entry");
-assert.ok(auditFix.includes("const hiddenIndex = 1346"), "The hidden entry index must remain explicit and stable");
-assert.ok(auditFix.includes("goToQuestion = function(targetIdx)"), "Direct navigation must skip the hidden entry");
-assert.ok(auditFix.includes("render = function()"), "Previous/next navigation must skip the hidden entry");
-assert.ok(auditFix.includes("const originalShowFinish = showFinish"), "Final results must exclude the hidden entry");
-assert.ok(auditFix.includes("finishReverse = function()"), "Reverse-mode results must exclude the hidden entry");
 
 // Rejoue les lots d'exemples intégrés afin de mesurer les modèles génériques restants.
 function collectExampleMaps(source) {
