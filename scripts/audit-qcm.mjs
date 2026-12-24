@@ -130,8 +130,9 @@ for (const source of [index, examplePatchSource]) {
     }
   }
 }
-// Entrée source masquée aux élèves par qcm-audit-fix.js (index zéro-based).
-const hiddenStudentQuestionIndex = 1346;
+// Entrées masquées aux élèves par qcm-audit-fix.js (index zéro-based).
+const hiddenStudentQuestionIndices = [998, 1115, 1286, 1346, 1349];
+const hiddenStudentQuestionSet = new Set(hiddenStudentQuestionIndices);
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
   word: "忘る",
@@ -140,14 +141,18 @@ if (data[996]) Object.assign(data[996], {
   exampleFr: "Il ne faut pas oublier la bonté des autres."
 });
 const genericTemplateIndices = data.map((question, index) => ({ question, index }))
-  .filter(({ question, index }) => index !== hiddenStudentQuestionIndex &&
+  .filter(({ question, index }) => !hiddenStudentQuestionSet.has(index) &&
     /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
-assert.deepEqual(genericTemplateIndices,
+assert.deepEqual(genericTemplateIndices, [],
+  "No unresolved generic example placeholder may remain visible to students");
+assert.equal(hiddenStudentQuestionIndices.length, 5);
+for (const index of hiddenStudentQuestionIndices) {
+  assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
+}
+assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
   [998, 1115, 1286, 1349],
-  "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.length, 4,
-  "Four unresolved generic example placeholders remain; the fifth source entry is intentionally hidden from the student-facing quiz");
+  "All four unresolved lexical entries must be excluded from student-facing exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -340,8 +345,12 @@ assert.doesNotMatch(auditFix, /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
 
 assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
-assert.match(auditFix, /data\[hiddenIndex\]\.excludedForStudents\s*=\s*true/,
-  "The age-sensitive entry must be excluded from student-facing exercises");
+assert.match(auditFix, /hiddenIndices\.forEach\(\(hiddenIndex\) => \{[\s\S]*?excludedForStudents\s*=\s*true/,
+  "Every unresolved and age-sensitive entry must be excluded from student-facing exercises");
+assert.match(auditFix, /const hiddenIndices = new Set\(\[998, 1115, 1286, 1346, 1349\]\)/,
+  "The exact five blocked entries must be configured");
+assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
+  "Visible question total must exclude all five blocked entries");
 assert.match(auditFix, /const seekVisible\s*=\s*\(i, direction\)/,
   "Navigation must skip the excluded entry");
 assert.match(auditFix, /if \(isHidden\(target\)\) target = seekVisible/,
