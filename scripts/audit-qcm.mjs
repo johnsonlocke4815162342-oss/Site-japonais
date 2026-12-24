@@ -258,7 +258,7 @@ if (meaningWithValue) {
   meaningWithValue.fOptions = ["avoir du sens", "être sans importance", "être ordinaire", "être inutile"];
 }
 // Entrées masquées aux élèves par qcm-audit-fix.js (index zéro-based).
-const hiddenStudentQuestionIndices = [482, 666, 745, 959, 978, 985, 993, 998, 1014, 1030, 1035, 1115, 1346, 1349];
+const hiddenStudentQuestionIndices = [482, 666, 745, 959, 978, 985, 993, 998, 1014, 1035, 1115, 1346, 1349];
 const hiddenStudentQuestionSet = new Set(hiddenStudentQuestionIndices);
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
@@ -287,7 +287,7 @@ assert.deepEqual(genericFrenchIndices, [],
   "No generic template French translation may remain on visible example cards");
 const visibleGenericExampleIndices = originalGenericExampleIndices
   .filter(index => !hiddenStudentQuestionSet.has(index));
-assert.equal(visibleGenericExampleIndices.length, 511,
+assert.equal(visibleGenericExampleIndices.length, 513,
   "Exactly 511 generic source examples must be repaired and visible to students");
 for (const index of visibleGenericExampleIndices) {
   const question = data[index];
@@ -298,7 +298,7 @@ for (const index of visibleGenericExampleIndices) {
   assert.ok(typeof question.exampleFr === "string" && question.exampleFr.trim(),
     "Question " + (index + 1) + " replacement example needs French");
 }
-assert.equal(hiddenStudentQuestionIndices.length, 14);
+assert.equal(hiddenStudentQuestionIndices.length, 13);
 const emptyExampleIndices = data.map((question, index) => ({ question, index }))
   .filter(({ question }) => !String(question.example || "").trim())
   .map(({ index }) => index);
@@ -316,10 +316,10 @@ const suspiciousVisibleWordIndices = visibleQuestions.map((question, index) => (
   .map(({index}) => index);
 assert.deepEqual(suspiciousVisibleWordIndices, [],
   "No visible vocabulary card may use a Latin/French gloss instead of its Japanese headword");
-assert.equal(visibleQuestions.length, 1437,
-  "Exactly 1,437 source questions must remain visible to students");
+assert.equal(visibleQuestions.length, 1438,
+  "Exactly 1,438 source questions must remain visible to students");
 const visibleExampleQuestions = visibleQuestions.filter(question => String(question.example || "").trim());
-assert.equal(visibleExampleQuestions.length, 1422,
+assert.equal(visibleExampleQuestions.length, 1423,
   "All but the fifteen grammar sentence-completion prompts must have a separate example");
 for (const question of visibleExampleQuestions) {
   assert.ok(String(question.exampleRomaji || "").trim(),
@@ -331,7 +331,7 @@ for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
 assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
-  [482, 666, 745, 959, 978, 985, 993, 998, 1014, 1030, 1035, 1115, 1349],
+  [482, 666, 745, 959, 978, 985, 993, 998, 1014, 1035, 1115, 1349],
   "All temporarily excluded unresolved lexical entries must be excluded from student-facing exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
@@ -527,10 +527,10 @@ assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
 assert.match(auditFix, /hiddenIndices\.forEach\(\(hiddenIndex\) => \{[\s\S]*?excludedForStudents\s*=\s*true/,
   "Every unresolved and age-sensitive entry must be excluded from student-facing exercises");
-assert.match(auditFix, /const hiddenIndices = new Set\(\[482, 666, 745, 959, 978, 985, 993, 998, 1014, 1030, 1035, 1115, 1346, 1349\]\)/,
+assert.match(auditFix, /const hiddenIndices = new Set\(\[482, 666, 745, 959, 978, 985, 993, 998, 1014, 1035, 1115, 1346, 1349\]\)/,
   "The exact five blocked entries must be configured");
 assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
-  "Visible question total must exclude all fourteen blocked entries");
+  "Visible question total must exclude all thirteen blocked entries");
 assert.match(auditFix, /originalReverseIndices\(\)\.filter\(\(i\) => !isHidden\(i\)\)/,
   "French-to-Japanese navigation must skip every blocked entry");
 assert.match(auditFix, /const candidates = data\.filter\(\(x, j\) => j !== i && !isHidden\(j\)/,
@@ -680,8 +680,8 @@ const contextualOptions16Check = parseAuditMap("contextualOptions16");
 assert.equal(Object.keys(contextualOptions16Check).length, 14,
   "All 14 additional contextual distractor repairs must be present");
 const contextualOptions17Check = parseAuditMap("contextualOptions17");
-assert.equal(Object.keys(contextualOptions17Check).length, 67,
-  "All 67 additional lexical distractor sets must be present");
+assert.equal(Object.keys(contextualOptions17Check).length, 68,
+  "All 68 additional lexical distractor sets must be present");
 const genericFrenchPlaceholders = new Set([
   "apparence", "aspect", "respect", "notion", "autre", "autre chose",
   "large tree", "paysage", "rapidement, vite", "quickly", "murder",
@@ -1056,9 +1056,9 @@ assert.ok(verified36[1286].fOptions.includes(verified36[1286].meaning));
 assert.equal(new Set(verified36[1286].fOptions).size, 4);
 assert.ok(auditFix.includes('delete reverseOrders[rawIndex]'),
   "Cached reverse-mode choices must be regenerated after the correction of question 1287");
-const unresolvedSemanticIndices = [666, 959, 978, 985, 993, 998, 1014, 1030, 1115, 1349];
-assert.deepEqual(unresolvedSemanticIndices, [666, 959, 978, 985, 993, 998, 1014, 1030, 1115, 1349],
-  "Questions 667, 960, 979, 986, 994, 999, 1015, 1031, 1116 and 1350 require source-backed lexical review");
+const unresolvedSemanticIndices = [666, 959, 978, 985, 993, 998, 1014, 1115, 1349];
+assert.deepEqual(unresolvedSemanticIndices, [666, 959, 978, 985, 993, 998, 1014, 1115, 1349],
+  "Questions 667, 960, 979, 986, 994, 999, 1015, 1116 and 1350 require source-backed lexical review");
 for (const index of unresolvedSemanticIndices) {
   assert.ok(data[index].word && data[index].reading && data[index].meaning,
     "Unresolved question " + (index + 1) + " must remain explicitly documented");
