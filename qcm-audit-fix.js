@@ -1513,6 +1513,16 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     const verifiedEntries31={
+      1047:{word:"不案内",reading:"ふあんない",meaning:"ne pas bien connaître ; être peu familier avec (un lieu, un domaine)",rOptions:["ふあんない","ふあんあい","ふあんねい","ふあんらい"],options:["ne pas bien connaître ; être peu familier avec (un lieu, un domaine)","être anxieux, inquiet","être bien informé, expérimenté","être guidé, accompagné"],example:"この町には不案内なので、駅までの道を教えてください。",romaji:"Kono machi ni wa fuannai na node, eki made no michi o oshiete kudasai.",fr:"Je connais mal cette ville ; pourriez-vous m’indiquer le chemin de la gare ?"}
+     };
+     Object.entries(verifiedEntries31).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      Object.entries(verifiedEntries23).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
