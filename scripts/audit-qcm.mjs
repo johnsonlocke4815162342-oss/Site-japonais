@@ -420,6 +420,20 @@ for (const [index, fix] of Object.entries(verified27b)) {
   assert.ok(fix.options.includes(fix.meaning) || index === "1145");
   assert.ok(fix.example.includes(fix.word));
 }
+const verified29 = parseAuditMap("verifiedEntries29");
+assert.equal(verified29["998"].word, "意地悪", "Question 999 must retain 意地悪");
+assert.equal(verified29["998"].reading, "いじわる", "Question 999 must use the reading いじわる");
+assert.equal(verified29["998"].romaji, "Kare wa hito ni ijiwaru o suru koto ga aru.",
+  "Question 999 romaji must match the Japanese example");
+assert.equal(verified29["998"].fr, "Il lui arrive de se montrer méchant envers les autres.",
+  "Question 999 French example must match the Japanese example");
+assert.equal(verified29["998"].options[0], verified29["998"].meaning,
+  "Question 999 must include the exact French meaning as the correct option");
+assert.equal(verified29["1356"].word, "物種", "Question 1357 must retain 物種");
+assert.equal(verified29["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
+assert.ok(verified29["1356"].example.includes("物種"), "Question 1357 example must contain the target word");
+assert.equal(verified29["1356"].romaji, "Inochi atte no monodane da.",
+  "Question 1357 romaji must match the Japanese example");
 const verified24 = parseAuditMap("verifiedEntries24");
 assert.equal(verified24["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
 assert.equal(verified24["1178"].reading, "しょうする", "Question 1179 must use the dictionary reading しょうする");
