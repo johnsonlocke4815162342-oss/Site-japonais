@@ -42,6 +42,23 @@ function extractArray(source, variableName) {
 
 const data = extractArray(qcm, "data");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
+const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
+assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
+const particleQuestionFixes = JSON.parse(particleFixMatch[1]);
+for (const [rawId, fix] of Object.entries(particleQuestionFixes)) {
+  const question = particleQuiz.find((item) => item.id === Number(rawId));
+  assert.ok(question, "Particle question " + rawId + " must exist");
+  Object.assign(question, fix);
+}
+for (const question of particleQuiz) {
+  const blanks = (question.q.match(/\[\.\.\.\.\.\.\]/g) || []).length;
+  assert.equal(blanks, question.answers.length,
+    "Particle question " + question.id + ": blank count must match answer count");
+  assert.ok(question.answers.every((answer) => typeof answer === "string" && answer.length > 0),
+    "Particle question " + question.id + ": answers must be non-empty strings");
+  assert.doesNotMatch(question.explain, /à supprimer|non naturel|correction naturelle/i,
+    "Particle question " + question.id + ": explanation must not describe an unresolved correction");
+}
 const mappedParticleIds = new Set(data.filter((q) => q.isParticle && q.particleId !== undefined).map((q) => String(q.particleId)));
 assert.equal(particleQuiz.length, 163, "Unexpected particle quiz size");
 assert.equal(mappedParticleIds.size, 100, "Expected 100 particle questions already included in the main QCM");
