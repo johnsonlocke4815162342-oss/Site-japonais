@@ -2981,7 +2981,7 @@ if(typeof saveState==="function")saveState();
       window.__siteJapaneseStudentSafeHide = true;
       // Exclure temporairement les cinq entrées qui ne sont pas sûres à réviser :
       // quatre sources lexicales corrompues et l’entrée déjà réservée aux adultes.
-      const hiddenIndices = new Set([998, 1115, 1286, 1346, 1349]);
+      const hiddenIndices = new Set([998, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
@@ -3148,6 +3148,37 @@ if(typeof saveState==="function")saveState();
       updateStats();
       render();
     }
+
+
+    // Correction sourcée : さず correspond à 左図 (figure située à gauche).
+    // Sources lexicales : Digital Daijisen / Kotobank et JMdict.
+    const verifiedEntries36 = {
+      1286: {
+        word: "左図",
+        reading: "さず",
+        meaning: "figure de gauche, schéma placé à gauche (dans un document)",
+        rOptions: ["さず", "うず", "さき", "ず"],
+        fOptions: [
+          "figure de gauche, schéma placé à gauche",
+          "figure de droite, schéma placé à droite",
+          "indication mentionnée ci-dessus",
+          "plan général, schéma d’ensemble"
+        ],
+        example: "左図を見てください。",
+        exampleRomaji: "Sazu o mite kudasai.",
+        exampleFr: "Veuillez regarder la figure de gauche."
+      }
+    };
+    Object.entries(verifiedEntries36).forEach(([rawIndex, fix]) => {
+      const question = data[Number(rawIndex)];
+      if (question) {
+        Object.assign(question, fix);
+        delete optionOrders[rawIndex + "_r"];
+        delete optionOrders[rawIndex + "_f"];
+      }
+    });
+    saveState();
+    render();
 
     // Exemples manquants rétablis pour les entrées de vocabulaire vérifiées.
     const missingExampleRepairs = {
