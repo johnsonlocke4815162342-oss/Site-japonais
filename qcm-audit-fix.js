@@ -1845,6 +1845,315 @@
      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
     });
+     const verifiedEntries34={
+  "1076": {
+    "word": "脈",
+    "reading": "みゃく",
+    "meaning": "pouls, veine ; lien, fil conducteur",
+    "options": [
+      "pouls, veine ; lien, fil conducteur",
+      "respiration, souffle",
+      "muscle, tendon",
+      "artère, circulation"
+    ],
+    "example": "話の脈絡をつかむのは難しい。",
+    "romaji": "Hanashi no myakuraku o tsukamu no wa muzukashii.",
+    "fr": "Il est difficile de saisir le fil conducteur de cette histoire.",
+    "rOptions": [
+      "みゃく",
+      "こうしゅけい",
+      "かわる",
+      "ごめんなさい"
+    ]
+  },
+  "1082": {
+    "word": "ごちゃごちゃ",
+    "reading": "ごちゃごちゃ",
+    "meaning": "désordonné, confus, en désordre",
+    "options": [
+      "désordonné, confus, en désordre",
+      "ordonné, bien rangé",
+      "simple, clair",
+      "silencieux, calme"
+    ],
+    "example": "机の上がごちゃごちゃしている。",
+    "romaji": "Tsukue no ue ga gochagocha shite iru.",
+    "fr": "Le dessus du bureau est en désordre.",
+    "rOptions": [
+      "ごちゃごちゃ",
+      "にちようび",
+      "かなわない",
+      "かいけつほう"
+    ]
+  },
+  "1083": {
+    "word": "作成",
+    "reading": "さくせい",
+    "meaning": "création, élaboration, rédaction",
+    "options": [
+      "création, élaboration, rédaction",
+      "correction, révision",
+      "présentation, explication",
+      "suppression, retrait"
+    ],
+    "example": "会議の前に資料を作成した。",
+    "romaji": "Kaigi no mae ni shiryō o sakusei shita.",
+    "fr": "J’ai préparé les documents avant la réunion.",
+    "rOptions": [
+      "さくせい",
+      "しょうわ",
+      "いきがい",
+      "しぎょう"
+    ]
+  },
+  "1097": {
+    "word": "日照り",
+    "reading": "ひでり",
+    "meaning": "sécheresse, période sans pluie",
+    "options": [
+      "sécheresse, période sans pluie",
+      "inondation",
+      "tempête",
+      "neige abondante"
+    ],
+    "example": "長い日照りで、畑の土が乾いてしまった。",
+    "romaji": "Nagai hideri de, hatake no tsuchi ga kawaite shimatta.",
+    "fr": "À cause d’une longue période de sécheresse, la terre du champ a séché.",
+    "rOptions": [
+      "ひでり",
+      "まわす",
+      "えんごしゃげき",
+      "けっこう"
+    ]
+  },
+  "1098": {
+    "word": "日夜",
+    "reading": "にちや",
+    "meaning": "jour et nuit, continuellement",
+    "options": [
+      "jour et nuit, continuellement",
+      "de temps en temps",
+      "une fois par semaine",
+      "seulement le matin"
+    ],
+    "example": "彼女は日夜、研究に取り組んでいる。",
+    "romaji": "Kanojo wa nichiya, kenkyū ni torikunde iru.",
+    "fr": "Elle travaille à ses recherches jour et nuit.",
+    "rOptions": [
+      "にちや",
+      "ばあいによる",
+      "きらう",
+      "げい"
+    ]
+  },
+  "1099": {
+    "word": "日間",
+    "reading": "にっかん",
+    "meaning": "durée de X jours ; pendant X jours",
+    "options": [
+      "durée de X jours ; pendant X jours",
+      "heure de la journée",
+      "date de début",
+      "jour de la semaine"
+    ],
+    "example": "日本には三日間滞在する予定です。",
+    "romaji": "Nihon ni wa mikka-kan taizai suru yotei desu.",
+    "fr": "Je prévois de séjourner trois jours au Japon.",
+    "rOptions": [
+      "にっかん",
+      "かい",
+      "ぬすむ",
+      "ゆうきゅう"
+    ]
+  },
+  "1101": {
+    "word": "人気",
+    "reading": "にんき",
+    "meaning": "popularité, succès, faveur du public",
+    "options": [
+      "popularité, succès, faveur du public",
+      "rareté",
+      "discrétion, anonymat",
+      "simplicité, modestie"
+    ],
+    "example": "この店は若者に人気がある。",
+    "romaji": "Kono mise wa wakamono ni ninki ga aru.",
+    "fr": "Ce magasin est populaire auprès des jeunes.",
+    "rOptions": [
+      "にんき",
+      "れきしじょう",
+      "しまい",
+      "けっか"
+    ]
+  },
+  "1109": {
+    "word": "大体",
+    "reading": "だいたい",
+    "meaning": "en gros, dans l’ensemble, approximativement",
+    "options": [
+      "en gros, dans l’ensemble, approximativement",
+      "exactement, précisément",
+      "rarement, presque jamais",
+      "en secret, discrètement"
+    ],
+    "example": "大体の内容は理解できました。",
+    "romaji": "Daitai no naiyō wa rikai dekimashita.",
+    "fr": "J’ai compris le contenu dans les grandes lignes.",
+    "rOptions": [
+      "だいたい",
+      "せいかつ",
+      "いどうしゅだん",
+      "かいそう"
+    ]
+  },
+  "1119": {
+    "word": "火曜日",
+    "reading": "かようび",
+    "meaning": "mardi",
+    "options": [
+      "mardi",
+      "lundi",
+      "mercredi",
+      "jeudi"
+    ],
+    "example": "火曜日に会議があります。",
+    "romaji": "Kayōbi ni kaigi ga arimasu.",
+    "fr": "Il y a une réunion mardi.",
+    "rOptions": [
+      "かようび",
+      "こき",
+      "さい",
+      "ひけつ"
+    ]
+  },
+  "1146": {
+    "word": "冷える",
+    "reading": "ひえる",
+    "meaning": "se refroidir, devenir froid",
+    "options": [
+      "se refroidir, devenir froid",
+      "se réchauffer",
+      "fondre",
+      "bouillir"
+    ],
+    "example": "夜になると、空気が冷える。",
+    "romaji": "Yoru ni naru to, kūki ga hieru.",
+    "fr": "La nuit, l’air se refroidit.",
+    "rOptions": [
+      "ひえる",
+      "こじんこうげき",
+      "はじ",
+      "きょこう"
+    ]
+  },
+  "1148": {
+    "word": "約束",
+    "reading": "やくそく",
+    "meaning": "promesse, engagement, rendez-vous",
+    "options": [
+      "promesse, engagement, rendez-vous",
+      "excuse, prétexte",
+      "invitation",
+      "récompense"
+    ],
+    "example": "友達と駅で会う約束をした。",
+    "romaji": "Tomodachi to eki de au yakusoku o shita.",
+    "fr": "J’ai convenu de retrouver un ami à la gare.",
+    "rOptions": [
+      "やくそく",
+      "ちゃばん",
+      "ねたりる",
+      "こうかい"
+    ]
+  },
+  "1152": {
+    "word": "曲がる",
+    "reading": "まがる",
+    "meaning": "tourner, se courber, se plier",
+    "options": [
+      "tourner, se courber, se plier",
+      "continuer tout droit",
+      "s’arrêter",
+      "traverser"
+    ],
+    "example": "次の角を右に曲がる。",
+    "romaji": "Tsugi no kado o migi ni magaru.",
+    "fr": "Tourner à droite au prochain coin.",
+    "rOptions": [
+      "まがる",
+      "しはつ",
+      "がめんきょうゆう",
+      "びやく"
+    ]
+  },
+  "1156": {
+    "word": "狭い",
+    "reading": "せまい",
+    "meaning": "étroit, exigu, resserré",
+    "options": [
+      "étroit, exigu, resserré",
+      "large, spacieux",
+      "profond",
+      "haut"
+    ],
+    "example": "この部屋は少し狭い。",
+    "romaji": "Kono heya wa sukoshi semai.",
+    "fr": "Cette pièce est un peu étroite.",
+    "rOptions": [
+      "せまい",
+      "かっき",
+      "うらめ",
+      "ぞう"
+    ]
+  },
+  "1159": {
+    "word": "偏",
+    "reading": "へん",
+    "meaning": "radical gauche (élément placé à gauche d’un kanji)",
+    "options": [
+      "radical gauche (élément placé à gauche d’un kanji)",
+      "radical droit (élément placé à droite)",
+      "radical supérieur (élément placé en haut)",
+      "radical inférieur (élément placé en bas)"
+    ],
+    "example": "「氵」は、漢字の偏としてよく使われます。",
+    "romaji": "“Sanzui” wa, kanji no hen to shite yoku tsukawaremasu.",
+    "fr": "Le composant « 氵 » est souvent utilisé comme radical gauche dans les kanji.",
+    "rOptions": [
+      "へん",
+      "かずある",
+      "しすぎる",
+      "がんばる"
+    ]
+  },
+  "1162": {
+    "word": "消す",
+    "reading": "けす",
+    "meaning": "effacer, éteindre, supprimer",
+    "options": [
+      "effacer, éteindre, supprimer",
+      "allumer",
+      "réparer",
+      "conserver"
+    ],
+    "example": "部屋を出るときは、電気を消す。",
+    "romaji": "Heya o deru toki wa, denki o kesu.",
+    "fr": "Quand on quitte la pièce, on éteint la lumière.",
+    "rOptions": [
+      "けす",
+      "ゆうきをだす",
+      "がぞう",
+      "おおみそか"
+    ]
+  }
+};
+     Object.entries(verifiedEntries34).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
