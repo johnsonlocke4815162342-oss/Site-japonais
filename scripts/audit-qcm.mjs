@@ -409,7 +409,7 @@ assert.equal(verified27b["1088"].meaning, "correct, juste, exact", "Question 108
 assert.deepEqual(verified27b["1088"].options, ["correct, juste, exact", "faux, erroné", "certain, sûr", "agréable, amusant"],
   "Question 1089 must use four meaningful French choices");
 assert.equal(verified27b["1145"].meaning, "monnaie rendue", "Question 1146 must retain the correct meaning of お釣り");
-assert.deepEqual(verified27b["1145"].options, ["monnaie rendue", "prix affiché", "montant total", "billet de banque"],
+assert.deepEqual(verified27b["1145"].options, ["monnaie rendue, monnaie", "prix affiché", "montant total à payer", "billet de banque"],
   "Question 1146 must not contain the placeholder answer option");
 for (const [index, fix] of Object.entries(verified27b)) {
   assert.equal(fix.rOptions.length, 4);
@@ -417,7 +417,7 @@ for (const [index, fix] of Object.entries(verified27b)) {
   assert.ok(fix.rOptions.includes(fix.reading));
   assert.equal(fix.options.length, 4);
   assert.equal(new Set(fix.options).size, 4);
-  assert.ok(fix.options.includes(fix.meaning) || index === "1145");
+  assert.ok(fix.options.includes(fix.meaning));
   assert.ok(fix.example.includes(fix.word));
 }
 assert.equal(data[998].word, "malveillance, mauvaise volonté",
