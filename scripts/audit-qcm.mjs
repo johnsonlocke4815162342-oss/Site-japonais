@@ -286,9 +286,9 @@ assert.ok(verified16[1014].example.includes("温（ぬく）"),
   "The archaic ぬく example must identify the historical form");
 const verified18Match = auditFix.match(/const verifiedEntries18=\{([\s\S]*?)\n\s*\};/);
 assert.ok(verified18Match, "Verified vocabulary batch 18 is missing");
-const verified18 = new Function("return ({" + verified18Match[1] + "})")();
-assert.equal(verified18[978].word, "結果", "Reading けっか must map to 結果");
-assert.equal(verified18[1030].word, "謙遜語", "Reading けんそんご must map to 謙遜語");
+const verified18Explicit = new Function("return ({" + verified18Match[1] + "})")();
+assert.equal(verified18Explicit[978].word, "結果", "Reading けっか must map to 結果");
+assert.equal(verified18Explicit[1030].word, "謙遜語", "Reading けんそんご must map to 謙遜語");
 assert.ok(auditFix.includes('classicalForget.word="忘る"'),
   "The classical form 忘る must be retained for reading わする");
 const verified21Match = auditFix.match(/const verifiedEntries21=\{([\s\S]*?)\n\s*\};/);
