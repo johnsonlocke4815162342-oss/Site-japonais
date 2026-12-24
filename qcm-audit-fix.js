@@ -870,6 +870,36 @@
       1034:{word:"馬",meaning:"cheval",options:["cheval","âne","vache","mouton"],example:"牧場で馬を見ました。",romaji:"Bokujō de uma o mimashita.",fr:"J’ai vu un cheval dans une ferme d’élevage."},
       1035:{word:"猫",meaning:"chat",options:["chat","chien","lapin","renard"],example:"隣の家で猫を飼っています。",romaji:"Tonari no ie de neko o katte imasu.",fr:"La famille voisine a un chat."}
      };
+     // Exemples contextualisés supplémentaires — lot 14.
+     const exampleBatch14={
+      934:{example:"友達が遅れても、「気にしないで」と伝えました。",romaji:"Tomodachi ga okurete mo, “ki ni shinaide” to tsutaemashita.",fr:"Même si mon ami était en retard, je lui ai dit : « Ne t’en fais pas. »"},
+      935:{example:"駅まで少し遠いので、チャリで行きました。",romaji:"Eki made sukoshi tōi node, chari de ikimashita.",fr:"La gare étant un peu loin, j’y suis allé à vélo."},
+      939:{example:"彼の説明は、まるで本当の出来事のようでした。",romaji:"Kare no setsumei wa, marude hontō no dekigoto no yō deshita.",fr:"Son explication était comme si c’était un événement réel."},
+      944:{example:"彼は初なところがあって、すぐに人を信じてしまう。",romaji:"Kare wa ubu na tokoro ga atte, sugu ni hito o shinjite shimau.",fr:"Il a un côté naïf et fait facilement confiance aux gens."},
+      1041:{example:"天気がいい日は、チャリで川沿いを走ります。",romaji:"Tenki ga ii hi wa, chari de kawazoi o hashirimasu.",fr:"Quand il fait beau, je fais du vélo le long de la rivière."},
+      1047:{example:"混む前に、早めに駅へ向かいましょう。",romaji:"Komu mae ni, hayame ni eki e mukaimashō.",fr:"Allons à la gare un peu en avance, avant qu’il y ait trop de monde."},
+      1060:{example:"逃げた犬を追って、公園の出口まで走りました。",romaji:"Nigeta inu o otte, kōen no deguchi made hashirimashita.",fr:"J’ai poursuivi le chien qui s’était enfui jusqu’à la sortie du parc."},
+      1061:{example:"早よ準備して、もう出発するで。",romaji:"Hayo junbi shite, mō shuppatsu suru de.",fr:"Dépêche-toi de te préparer, on part maintenant !"},
+      1145:{example:"このアプリは操作が簡単で、とても便利です。",romaji:"Kono apuri wa sōsa ga kantan de, totemo benri desu.",fr:"Cette application est très pratique et facile à utiliser."},
+      1148:{example:"彼女は日本語の勉強に熱心に取り組んでいます。",romaji:"Kanojo wa Nihongo no benkyō ni nesshin ni torikunde imasu.",fr:"Elle s’investit avec beaucoup d’enthousiasme dans l’étude du japonais."},
+      1150:{example:"旅行中は、スマートフォンの地図アプリをよく利用します。",romaji:"Ryokōchū wa, sumātofon no chizu apuri o yoku riyō shimasu.",fr:"Pendant mes voyages, j’utilise souvent l’application de cartes de mon téléphone."},
+      1152:{example:"この図書館では、好きな席で自由に勉強できます。",romaji:"Kono toshokan de wa, suki na seki de jiyū ni benkyō dekimasu.",fr:"Dans cette bibliothèque, on peut étudier librement à la place de son choix."},
+      1158:{example:"鉛筆で下書きをしてから、ペンで清書しました。",romaji:"Enpitsu de shitagaki o shite kara, pen de seisho shimashita.",fr:"J’ai d’abord fait un brouillon au crayon, puis j’ai recopié proprement au stylo."},
+      1159:{example:"毎朝、朝食を食べながら新聞を読みます。",romaji:"Maiasa, chōshoku o tabenagara shinbun o yomimasu.",fr:"Chaque matin, je lis le journal en prenant mon petit-déjeuner."},
+      1165:{example:"明日は曇りの予報なので、傘を持っていきます。",romaji:"Ashita wa kumori no yohō na node, kasa o motte ikimasu.",fr:"Comme le ciel sera nuageux demain, je vais emporter un parapluie."},
+      1167:{example:"駅の横に、新しいパン屋ができました。",romaji:"Eki no yoko ni, atarashii pan-ya ga dekimashita.",fr:"Une nouvelle boulangerie a ouvert à côté de la gare."},
+      1168:{example:"図書館の側に静かな公園があります。",romaji:"Toshokan no soba ni shizuka na kōen ga arimasu.",fr:"Il y a un parc tranquille près de la bibliothèque."},
+      1174:{example:"子どもたちは遠足にお菓子を持っていきました。",romaji:"Kodomotachi wa ensoku ni okashi o motte ikimashita.",fr:"Les enfants ont emporté des friandises pour l’excursion."},
+      1180:{example:"急いで水を飲んだら、少し噎せてしまいました。",romaji:"Isoide mizu o nondara, sukoshi muserete shimaimashita.",fr:"J’ai bu de l’eau trop vite et je me suis un peu étranglé."},
+      1181:{example:"小さな魚が大きな魚の餌食になりました。",romaji:"Chiisana sakana ga ōkina sakana no ejiki ni narimashita.",fr:"Le petit poisson est devenu la proie d’un gros poisson."},
+      1200:{example:"古い箱をぶっ壊して、中身を取り出しました。",romaji:"Furui hako o bukkowashite, nakami o toridashimashita.",fr:"J’ai complètement cassé la vieille boîte pour en sortir le contenu."},
+      1220:{example:"雨が続いたので、川の水位が少し減りました。",romaji:"Ame ga tsuzuita node, kawa no suii ga sukoshi herimashita.",fr:"Comme la pluie a persisté, le niveau de l’eau de la rivière a un peu baissé."},
+      1231:{example:"日本の食べ物の中で、特に味噌汁が好きです。",romaji:"Nihon no tabemono no naka de, toku ni misoshiru ga suki desu.",fr:"Parmi les plats japonais, j’aime particulièrement la soupe miso."}
+     };
+     Object.entries(exampleBatch14).forEach(([rawIndex,example])=>{
+      const q=data[Number(rawIndex)];if(!q)return;
+      q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
+     });
      Object.entries(verifiedEntries15).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
