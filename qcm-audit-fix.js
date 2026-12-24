@@ -934,6 +934,20 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     
+     // Lot lexical ciblé : quatre lectures et sens confirmés.
+     const verifiedEntries16={
+      807:{word:"に",meaning:"particule marquant le véhicule sur lequel on monte avec 乗る",options:["particule marquant le véhicule sur lequel on monte avec 乗る","particule marquant le sujet de la phrase","particule marquant le complément d’objet direct","particule indiquant le lieu où une action se déroule"],example:"電車に乗ります。",romaji:"Densha ni norimasu.",fr:"Je monte dans le train."},
+      985:{word:"盗む",meaning:"voler, dérober",options:["voler, dérober","prêter, emprunter","rendre, restituer","cacher, dissimuler"],example:"他人の物を盗んではいけません。",romaji:"Tanin no mono o nusunde wa ikemasen.",fr:"Il ne faut pas voler les affaires d’autrui."},
+      993:{word:"喉越し",meaning:"sensation au passage dans la gorge (aliment ou boisson)",options:["sensation au passage dans la gorge (aliment ou boisson)","douleur à la gorge","goût sucré","odeur d’un aliment"],example:"このそばは喉越しがいい。",romaji:"Kono soba wa nodogoshi ga ii.",fr:"Ces nouilles soba sont agréables à avaler."},
+      1014:{word:"抜く",meaning:"retirer, extraire ; dépasser, omettre",options:["retirer, extraire ; dépasser, omettre","ajouter, insérer","attacher, fixer","remplacer, échanger"],example:"財布からカードを抜いた。",romaji:"Saifu kara kādo o nuita.",fr:"J’ai retiré la carte de mon portefeuille."}
+     };
+     Object.entries(verifiedEntries16).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });
      if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
