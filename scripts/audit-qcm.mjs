@@ -71,6 +71,10 @@ assert.ok(auditFix.includes("pqTranslationBtn"), "Particle quiz must provide a t
 assert.ok(auditFix.includes('romaji.style.display="none"'), "Particle quiz romaji must be hidden before validation");
 assert.ok(auditFix.includes('"Masquer la traduction"'), "Particle translation button must toggle its content");
 assert.ok(auditFix.includes("feedback.textContent.includes"), "Particle quiz must reveal romaji only after answer validation");
+assert.ok(auditFix.includes("translation-toggle"), "Main QCM translations must be behind a button");
+assert.ok(auditFix.includes("feedbackTranslationToggleStyle"), "Feedback translations must be hidden by default");
+assert.ok(auditFix.includes('["feedback","classFeedback","jlptFeedback"]'),
+  "Translation toggles must cover the main, class and JLPT feedback panels");
 assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove duplicated mapped particle questions");
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
 assert.ok(auditFix.includes("Object.entries(PARTICLE_INDEX_MAP)"), "Existing saved particle answers must be synchronized with particle progress");
