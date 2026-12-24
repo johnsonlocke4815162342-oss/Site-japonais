@@ -841,15 +841,15 @@
     });
 
     const lexicalCorrections = {
-      479: { word: "船医", reading: "せんい", meaning: "médecin de bord (sur un navire)" },
-      563: { word: "決める", reading: "きめる", meaning: "décider, fixer" },
-      619: { word: "兼任", reading: "けんにん", meaning: "cumuler plusieurs fonctions" },
-      665: { word: "山の麓", reading: "やまのふもと", meaning: "pied de la montagne" },
-      692: { word: "完食しました", reading: "かんしょくしました", meaning: "finir entièrement son repas" },
-      699: { word: "大盛り", reading: "おおもり", meaning: "grande portion (supplément de riz ou de nouilles)" },
-      714: { word: "兼務", reading: "けんむ", meaning: "cumuler plusieurs fonctions" },
-      735: { word: "開始", reading: "かいし", meaning: "début, commencement" },
-      740: { word: "満ちる", reading: "みちる", meaning: "être plein, se remplir ; atteindre son comble" }
+      479: { word: "船医", reading: "せんい", meaning: "médecin de bord (sur un navire)", rOptions: ["せんい", "しかい", "ふない", "せんじ"] },
+      563: { word: "決める", reading: "きめる", meaning: "décider, fixer", rOptions: ["きめる", "きまる", "きめた", "きめよう"] },
+      619: { word: "兼任", reading: "けんにん", meaning: "cumuler plusieurs fonctions", rOptions: ["けんにん", "けんむ", "けんじん", "けんに"] },
+      665: { word: "山の麓", reading: "やまのふもと", meaning: "pied de la montagne", rOptions: ["やまのふもと", "やまのもと", "やまのすそ", "やまのふち"] },
+      692: { word: "完食しました", reading: "かんしょくしました", meaning: "finir entièrement son repas", rOptions: ["かんしょくしました", "かんしょくした", "かんしょくします", "かんしょくする"] },
+      699: { word: "大盛り", reading: "おおもり", meaning: "grande portion (supplément de riz ou de nouilles)", rOptions: ["おおもり", "おおもる", "おおもりい", "おおもりょう"] },
+      714: { word: "兼務", reading: "けんむ", meaning: "cumuler plusieurs fonctions", rOptions: ["けんむ", "けんにん", "けんぶ", "けんめい"] },
+      735: { word: "開始", reading: "かいし", meaning: "début, commencement", rOptions: ["かいし", "かいじ", "かいさい", "かいしょ"] },
+      740: { word: "満ちる", reading: "みちる", meaning: "être plein, se remplir ; atteindre son comble", rOptions: ["みちる", "みたす", "みちた", "みつる"] }
     };
     Object.entries(lexicalCorrections).forEach(([rawIndex, correction]) => {
       const q = data[Number(rawIndex)];
