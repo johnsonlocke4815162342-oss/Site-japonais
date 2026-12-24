@@ -545,6 +545,12 @@ for (const [index, fix] of Object.entries(distractorAuditBatchA)) {
   assert.ok(fix.options.includes(fix.meaning), "Question " + (Number(index) + 1) + " must include its exact French meaning");
   assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + " example must contain the target word");
 }
+assert.deepEqual(distractorAuditBatchA["1088"].options,
+  ["correct, juste, exact", "faux, erroné", "prudent, réfléchi", "compliqué, difficile"],
+  "Question 1089 must use distinct, context-appropriate distractors");
+assert.deepEqual(distractorAuditBatchB["1148"].options,
+  ["promesse, engagement", "invitation, proposition", "excuse, justification", "annulation, rupture"],
+  "Question 1149 must not accept rendez-vous as an unambiguous wrong answer");
 const readingDistractorRepairs = parseAuditMap("siteJapaneseReadingDistractorRepairs_20261224");
 for (const [index, expectedReading] of [["596", "もうら"], ["665", "やまのふもと"], ["714", "けんむ"]]) {
   const fix = readingDistractorRepairs[index];
