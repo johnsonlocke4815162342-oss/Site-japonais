@@ -886,6 +886,7 @@
     });
 
     const lexicalCorrections17 = {
+      596: { word: "網羅する", reading: "もうらする", meaning: "couvrir exhaustivement, englober", rOptions: ["もうらする", "もうら", "ら", "もうらした"] },
       954: { word: "世界", meaning: "monde, société, univers ; mondial" },
       956: { word: "家", meaning: "maison, foyer ; famille, lignée" },
       957: { word: "寝足りる", meaning: "dormir suffisamment" },
@@ -911,6 +912,7 @@
       987: { word: "咲く", meaning: "fleurir, s’épanouir" },
       988: { word: "撮る", meaning: "photographier, filmer, enregistrer" },
       989: { word: "大丈夫", meaning: "tout va bien ; être en sécurité, aller bien" },
+      990: { word: "勝るとも劣らぬ", reading: "まさるともおとらぬ", meaning: "ne pas être inférieur à, égaler en qualité", rOptions: ["まさるともおとらぬ", "まさるともおとらない", "まさる", "おとらぬ"] },
       991: { word: "仕事", meaning: "travail, emploi, tâche" },
       992: { word: "一人", meaning: "une personne ; seul, tout seul" },
       994: { word: "休み中", meaning: "pendant la pause, en congé, temporairement fermé" },
@@ -957,6 +959,7 @@
       if (q) Object.assign(q, correction);
     });
     const contextualOptions17 = {
+      596: ["couvrir exhaustivement, englober", "rassembler des documents", "étaler, disperser", "sélectionner quelques éléments"],
       954: ["monde, société, univers ; mondial", "époque, siècle", "région, quartier", "nature, environnement"],
       956: ["maison, foyer ; famille, lignée", "bureau, entreprise", "école, classe", "magasin, commerce"],
       957: ["dormir suffisamment", "faire une sieste", "manquer de sommeil", "rester éveillé"],
@@ -982,6 +985,7 @@
       987: ["fleurir, s’épanouir", "se faner, se flétrir", "tomber, se disperser", "germer, pousser"],
       988: ["photographier, filmer, enregistrer", "imprimer, publier", "dessiner, peindre", "écouter, enregistrer un son"],
       989: ["tout va bien ; être en sécurité, aller bien", "être dangereux", "être impossible", "être malade"],
+      990: ["ne pas être inférieur à, égaler en qualité", "être largement dépassé par", "être sans rapport avec", "être impossible à comparer"],
       991: ["travail, emploi, tâche", "loisir, passe-temps", "vacances, congé", "repos, détente"],
       992: ["une personne ; seul, tout seul", "deux personnes, un couple", "un groupe, une équipe", "une famille, un foyer"],
       994: ["pendant la pause, en congé, temporairement fermé", "ouvert en permanence", "en pleine activité", "en période de forte affluence"],
@@ -3244,7 +3248,7 @@ if(typeof saveState==="function")saveState();
       window.__siteJapaneseStudentSafeHide = true;
       // Exclure temporairement seize entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
-      const hiddenIndices = new Set([482, 596, 666, 745, 959, 978, 985, 990, 993, 998, 1014, 1030, 1035, 1115, 1346, 1349]);
+      const hiddenIndices = new Set([482, 666, 745, 959, 978, 985, 993, 998, 1014, 1030, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
