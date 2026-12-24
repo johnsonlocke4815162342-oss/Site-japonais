@@ -3235,14 +3235,17 @@ if(typeof saveState==="function")saveState();
         exampleFr: "Je n’oublierai pas le bienfait de cet ami qui m’a aidé quand j’en avais besoin."
       },
       934: {
+        example: "駅まで少し遠いので、チャリで行きました。",
         exampleRomaji: "Eki made sukoshi tōi node, chari de ikimashita.",
         exampleFr: "Comme la gare était un peu loin, j’y suis allé à vélo."
       },
       958: {
+        example: "この質問に合わない答えを選んでしまった。",
         exampleRomaji: "Kono shitsumon ni awanai kotae o erande shimatta.",
         exampleFr: "J’ai choisi une réponse qui ne correspondait pas à cette question."
       },
       1040: {
+        example: "天気がいい日は、チャリで川沿いを走ります。",
         exampleRomaji: "Tenki ga ii hi wa, chari de kawazoi o hashirimasu.",
         exampleFr: "Quand il fait beau, je roule à vélo le long de la rivière."
       }
