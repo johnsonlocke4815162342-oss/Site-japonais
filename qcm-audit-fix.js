@@ -3094,6 +3094,8 @@ if(typeof saveState==="function")saveState();
         if (wrong) wrong.textContent = Math.max(0, Number(wrong.textContent || 0) - hiddenWrong);
         const total = document.getElementById("total");
         if (total) total.textContent = Math.max(0, Number(total.textContent || 0) - hiddenIndices.size);
+        const homeMeta = document.getElementById("homeExMeta");
+        if (homeMeta && total) homeMeta.textContent = total.textContent + " questions • Lancer →";
         const bar = document.getElementById("bar");
         if (bar && done && total) {
           bar.style.width = (Number(done.textContent) / Math.max(1, Number(total.textContent)) * 100).toFixed(1) + "%";
