@@ -75,6 +75,11 @@ assert.ok(auditFix.includes("translation-toggle"), "Main QCM translations must b
 assert.ok(auditFix.includes("feedbackTranslationToggleStyle"), "Feedback translations must be hidden by default");
 assert.ok(auditFix.includes('["feedback","classFeedback","jlptFeedback"]'),
   "Translation toggles must cover the main, class and JLPT feedback panels");
+assert.ok(auditFix.includes('fr.style.display="none"'), "Particle quiz French translation must be hidden initially");
+assert.ok(auditFix.includes('button.style.display="none"'), "Particle translation button must stay hidden until validation");
+assert.ok(auditFix.includes('translation.style.display="none"'), "Main QCM French translations must be hidden initially");
+assert.ok(auditFix.includes('translation.parentNode.insertBefore(button,translation)'),
+  "Main QCM must place the translation button before the hidden translation");
 assert.ok(auditFix.includes("mappedParticleCount"), "Global stats must remove duplicated mapped particle questions");
 assert.ok(auditFix.includes("extraParticleIds"), "Unmapped particle questions must contribute to global progress");
 assert.ok(auditFix.includes("Object.entries(PARTICLE_INDEX_MAP)"), "Existing saved particle answers must be synchronized with particle progress");
