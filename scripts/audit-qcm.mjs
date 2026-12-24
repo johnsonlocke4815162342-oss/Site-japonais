@@ -92,10 +92,10 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [998, 1047, 1072, 1115, 1178, 1200, 1286, 1346, 1349, 1356, 1390, 1400],
+  [998, 1047, 1072, 1115, 1200, 1286, 1346, 1349, 1356, 1390],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 11,
-  "Only eleven generic example placeholders should remain after the verified 温（ぬく） and 忘る corrections; question 1073 is a contextual biology-class example");
+assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 9,
+  "Only nine generic example placeholders should remain after the verified 温（ぬく）, 忘る, 消する and 紛 corrections; question 1073 is a contextual biology-class example");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -387,6 +387,13 @@ assert.equal(verified23["923"].meaning, "idiot, personne stupide (terme archaïq
   "Question 924 must explain the archaic and pejorative meaning in French");
 assert.equal(verified23["923"].reading, "ぬく", "Question 924 must use the verified reading ぬく");
 assert.ok(verified23["923"].example.includes("温（ぬく）"), "Question 924 example must identify the target word");
+const verified24 = parseAuditMap("verifiedEntries24");
+assert.equal(verified24["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
+assert.equal(verified24["1178"].reading, "しょうする", "Question 1179 must use the dictionary reading しょうする");
+assert.ok(verified24["1178"].example.includes("消する"), "Question 1179 example must contain the target verb");
+assert.equal(verified24["1400"].word, "紛", "Question 1401 must retain the kanji 紛");
+assert.equal(verified24["1400"].reading, "ふん", "Question 1401 must use the verified on-reading ふん");
+assert.ok(verified24["1400"].example.includes("紛糾"), "Question 1401 example must contain a valid compound with 紛");
 assert.ok(verified18Explicit["1030"].rOptions.includes("けんそんご"),
   "謙遜語 must include its matching reading option");
 assert.ok(auditFix.includes("if(fix.reading)q.reading=fix.reading"),
