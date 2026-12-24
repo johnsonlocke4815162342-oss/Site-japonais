@@ -887,6 +887,10 @@
 
     const lexicalCorrections17 = {
       596: { word: "網羅する", reading: "もうらする", meaning: "couvrir exhaustivement, englober", rOptions: ["もうらする", "もうら", "ら", "もうらした"] },
+      959: { word: "合う", reading: "あう", meaning: "correspondre, s’accorder, aller ensemble ; convenir", rOptions: ["あう", "あえる", "あった", "あわない"], example: "二人の意見が合った。", exampleRomaji: "Futari no iken ga atta.", exampleFr: "Les opinions des deux personnes concordaient." },
+      978: { word: "結果", reading: "けっか", meaning: "résultat, conséquence", rOptions: ["けっか", "けつか", "けっが", "けっきょく"], example: "調査の結果、新しい事実が分かった。", exampleRomaji: "Chōsa no kekka, atarashii jijitsu ga wakatta.", exampleFr: "À la suite de l’enquête, un nouveau fait a été découvert." },
+      985: { word: "盗む", reading: "ぬすむ", meaning: "voler, dérober", rOptions: ["ぬすむ", "ぬく", "ぬすめる", "ぬすんだ"], example: "人の物を盗んではいけません。", exampleRomaji: "Hito no mono o nusunde wa ikemasen.", exampleFr: "Il ne faut pas voler les affaires d’autrui." },
+      993: { word: "割と", reading: "わりと", meaning: "relativement, plutôt, assez", rOptions: ["わりと", "わりに", "わりとい", "わると"], example: "この店は割と安いです。", exampleRomaji: "Kono mise wa warito yasui desu.", exampleFr: "Ce magasin est plutôt bon marché." },
       954: { word: "世界", meaning: "monde, société, univers ; mondial" },
       956: { word: "家", meaning: "maison, foyer ; famille, lignée" },
       957: { word: "寝足りる", meaning: "dormir suffisamment" },
@@ -961,6 +965,10 @@
     });
     const contextualOptions17 = {
       596: ["couvrir exhaustivement, englober", "rassembler des documents", "étaler, disperser", "sélectionner quelques éléments"],
+      959: ["correspondre, s’accorder, aller ensemble ; convenir", "se rencontrer en personne", "subir un accident", "se séparer, se quitter"],
+      978: ["résultat, conséquence", "cause, origine", "objectif, intention", "méthode, procédure"],
+      985: ["voler, dérober", "emprunter, prendre à prêt", "rendre, restituer", "protéger, garder"],
+      993: ["relativement, plutôt, assez", "absolument, certainement", "rarement, à peine", "immédiatement, tout de suite"],
       954: ["monde, société, univers ; mondial", "époque, siècle", "région, quartier", "nature, environnement"],
       956: ["maison, foyer ; famille, lignée", "bureau, entreprise", "école, classe", "magasin, commerce"],
       957: ["dormir suffisamment", "faire une sieste", "manquer de sommeil", "rester éveillé"],
@@ -3250,7 +3258,7 @@ if(typeof saveState==="function")saveState();
       window.__siteJapaneseStudentSafeHide = true;
       // Exclure temporairement quatorze entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
-      const hiddenIndices = new Set([482, 666, 745, 959, 978, 985, 993, 998, 1014, 1035, 1115, 1346, 1349]);
+      const hiddenIndices = new Set([482, 666, 745, 998, 1014, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
