@@ -41,6 +41,54 @@ function extractArray(source, variableName) {
 }
 
 const data = extractArray(qcm, "data");
+
+// Rejoue les lots d'exemples intégrés afin de mesurer les modèles génériques restants.
+function collectExampleMaps(source) {
+  const maps = [];
+  for (const match of source.matchAll(/const\s+([A-Za-z_$][\w$]*)\s*=\s*\{/g)) {
+    const start = source.indexOf("{", match.index);
+    let depth = 0, inString = false, escaped = false, quote = "";
+    for (let i = start; i < source.length; i++) {
+      const ch = source[i];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === "\\") escaped = true;
+        else if (ch === quote) inString = false;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch.charCodeAt(0) === 96) {
+        inString = true; quote = ch; continue;
+      }
+      if (ch === "{") depth++;
+      if (ch === "}" && --depth === 0) {
+        try { maps.push(new Function("return (" + source.slice(start, i + 1) + ")")()); }
+        catch {}
+        break;
+      }
+    }
+  }
+  return maps;
+}
+const embeddedPatch = /patch\.textContent=\x60([\s\S]*?)\x60;/.exec(auditFix)?.[1] || "";
+for (const source of [index, embeddedPatch]) {
+  for (const map of collectExampleMaps(source)) {
+    for (const [rawIndex, fix] of Object.entries(map || {})) {
+      const sourceIndex = Number(rawIndex);
+      if (Number.isInteger(sourceIndex) && data[sourceIndex] &&
+          fix && typeof fix.example === "string") {
+        Object.assign(data[sourceIndex], fix);
+      }
+    }
+  }
+}
+const genericTemplateIndices = data.map((question, index) => ({ question, index }))
+  .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
+  .map(({ index }) => index);
+assert.deepEqual(genericTemplateIndices,
+  [923, 996, 998, 1047, 1072, 1115, 1178, 1200, 1286, 1346, 1349, 1356, 1390, 1400],
+  "Generic example placeholders changed; re-audit every affected question");
+assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 13,
+  "Only thirteen generic example placeholders should remain; question 1073 is a contextual biology-class example");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
