@@ -309,6 +309,13 @@ for (const index of emptyExampleIndices) {
     "Grammar question " + (index + 1) + " must retain its visible sentence-completion blank");
 }
 const visibleQuestions = data.filter((question, index) => !hiddenStudentQuestionSet.has(index));
+const suspiciousVisibleWordIndices = visibleQuestions.map((question, index) => ({question, index}))
+  .filter(({question}) => question.word &&
+    !/[ぁ-ゖァ-ヺ一-龯々]/u.test(question.word) &&
+    /[A-Za-zÀ-ÿ]/u.test(question.word))
+  .map(({index}) => index);
+assert.deepEqual(suspiciousVisibleWordIndices, [],
+  "No visible vocabulary card may use a Latin/French gloss instead of its Japanese headword");
 assert.equal(visibleQuestions.length, 1435,
   "Exactly 1,435 source questions must remain visible to students");
 const visibleExampleQuestions = visibleQuestions.filter(question => String(question.example || "").trim());
@@ -325,7 +332,7 @@ for (const index of hiddenStudentQuestionIndices) {
 }
 assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
   [482, 596, 666, 745, 959, 978, 985, 990, 993, 998, 1014, 1030, 1035, 1115, 1349],
-  "All fifteen non-adult unresolved lexical entries must be excluded from student-facing exercises");
+  "All temporarily excluded unresolved lexical entries must be excluded from student-facing exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
