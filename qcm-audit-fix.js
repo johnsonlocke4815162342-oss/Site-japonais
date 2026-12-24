@@ -948,6 +948,18 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     
+     // Forme classique confirmée par la lecture わする.
+     const classicalForget=data[996];
+     if(classicalForget){
+      classicalForget.word="忘る";
+      classicalForget.meaning="oublier (forme classique et littéraire de 忘れる)";
+      classicalForget.fOptions=[classicalForget.meaning,"se souvenir, se rappeler","apprendre par cœur","se concentrer"];
+      classicalForget.example="人の恩を忘るべからず。";
+      classicalForget.exampleRomaji="Hito no on o wasuru bekarazu.";
+      classicalForget.exampleFr="Il ne faut pas oublier la bonté des autres.";
+      delete optionOrders["996_r"];delete optionOrders["996_f"];
+     }
      if(typeof saveState==="function")saveState();
     if(typeof saveClass==="function")saveClass();
     updateGlobalStats();
