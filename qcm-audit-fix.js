@@ -1167,7 +1167,7 @@
       const q=data[Number(rawIndex)];if(!q)return;
       q.example=example.example;q.exampleRomaji=example.romaji;q.exampleFr=example.fr;
      });
-     Object.entries(verifiedEntries17).forEach(([rawIndex,fix])=>{
+     Object.entries(verifiedEntries18).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.meaning=fix.meaning;q.fOptions=fix.options.slice();
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
