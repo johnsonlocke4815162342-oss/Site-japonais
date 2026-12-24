@@ -394,6 +394,26 @@ assert.equal(verified23["923"].meaning, "idiot, personne stupide (terme archaïq
   "Question 924 must explain the archaic and pejorative meaning in French");
 assert.equal(verified23["923"].reading, "ぬく", "Question 924 must use the verified reading ぬく");
 assert.ok(verified23["923"].example.includes("温（ぬく）"), "Question 924 example must identify the target word");
+const verified26 = parseAuditMap("verifiedEntries26");
+assert.equal(verified26["930"].word, "猫", "Question 931 must retain 猫");
+assert.deepEqual(verified26["930"].options, ["chat", "chien", "cheval", "lapin"],
+  "Question 931 must not contain the placeholder answer option");
+assert.ok(verified26["930"].example.includes("猫"), "Question 931 example must contain the target word");
+assert.equal(verified26["1088"].meaning, "correct, juste, exact", "Question 1089 must have a real French definition");
+assert.deepEqual(verified26["1088"].options, ["correct, juste, exact", "faux, erroné", "certain, sûr", "agréable, amusant"],
+  "Question 1089 must use four meaningful French choices");
+assert.equal(verified26["1145"].meaning, "monnaie rendue, monnaie", "Question 1146 must retain the correct meaning of お釣り");
+assert.deepEqual(verified26["1145"].options, ["monnaie rendue", "prix affiché", "montant total", "billet de banque"],
+  "Question 1146 must not contain the placeholder answer option");
+for (const [index, fix] of Object.entries(verified26)) {
+  assert.equal(fix.rOptions.length, 4);
+  assert.equal(new Set(fix.rOptions).size, 4);
+  assert.ok(fix.rOptions.includes(fix.reading));
+  assert.equal(fix.options.length, 4);
+  assert.equal(new Set(fix.options).size, 4);
+  assert.ok(fix.options.includes(fix.meaning) || index === "1145");
+  assert.ok(fix.example.includes(fix.word));
+}
 const verified24 = parseAuditMap("verifiedEntries24");
 assert.equal(verified24["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
 assert.equal(verified24["1178"].reading, "しょうする", "Question 1179 must use the dictionary reading しょうする");
