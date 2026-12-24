@@ -1533,6 +1533,41 @@ if(typeof saveState==="function")saveState();
      }
      hideFeedback();
     })();
+
+    // Traductions des feedbacks principaux : cachées jusqu'au clic sur « Traduction ».
+    (function installFeedbackTranslationButtons(){
+     const style=document.createElement("style");
+     style.textContent="#feedback .translation,#classFeedback .translation,#classFeedback .n1-fr,#jlptFeedback .translation,#jlptFeedback .n1-fr{display:none}";
+     document.head.appendChild(style);
+     function decorate(container){
+      if(!container)return;
+      container.querySelectorAll(".translation,.n1-fr").forEach((translation)=>{
+       if(translation.dataset.translationToggleReady==="1")return;
+       translation.style.display="none";
+       const button=document.createElement("button");
+       button.type="button";
+       button.className="btn secondary translation-toggle";
+       button.textContent="Traduction";
+       button.setAttribute("aria-expanded","false");
+       button.addEventListener("click",()=>{
+        const visible=translation.style.display!=="none";
+        translation.style.display=visible?"none":"block";
+        button.textContent=visible?"Traduction":"Masquer la traduction";
+        button.setAttribute("aria-expanded",String(!visible));
+       });
+       translation.parentNode.insertBefore(button,translation);
+       translation.dataset.translationToggleReady="1";
+      });
+     }
+     ["feedback","classFeedback","jlptFeedback"].forEach((id)=>{
+      const container=document.getElementById(id);
+      if(!container||container.dataset.translationObserverReady==="1")return;
+      const observer=new MutationObserver(()=>decorate(container));
+      observer.observe(container,{childList:true,subtree:true});
+      container.dataset.translationObserverReady="1";
+      decorate(container);
+     });
+    })();
 })();
   `;
   doc.body.appendChild(patch);
