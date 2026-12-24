@@ -677,8 +677,8 @@ assert.ok(auditFix.includes('word: "満ちる"') && auditFix.includes('reading: 
 assert.ok(auditFix.includes('data[1114]') && auditFix.includes('au pied de l’arbre'),
   "Question 1115 must retain the dictionary-supported sense of 木の本");
 const contextualOptions16Check = parseAuditMap("contextualOptions16");
-assert.equal(Object.keys(contextualOptions16Check).length, 14,
-  "All 14 additional contextual distractor repairs must be present");
+assert.equal(Object.keys(contextualOptions16Check).length, 15,
+  "All 15 additional contextual distractor repairs must be present");
 const lexicalCorrections17Check = parseAuditMap("lexicalCorrections17");
 assert.equal(Object.keys(lexicalCorrections17Check).length, 73,
   "All 73 additional Japanese headword repairs must be present");
