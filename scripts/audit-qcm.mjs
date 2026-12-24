@@ -194,6 +194,25 @@ assert.ok(index.includes("!answeredForFurigana&&(n.parentElement?.closest('#word
   "Prompt and example text must not leak the target reading before validation");
 
 
+
+// Furigana whole-word fallback for vocabulary without a manual segmentation.
+assert.ok(index.includes("if(!a&&reading&&/[一-龯々]/u.test(word)"),
+  "Whole-word furigana fallback is missing for unlisted vocabulary");
+
+const verified19Match = auditFix.match(/const verifiedEntries19=\{([\s\S]*?)\n\s*\};/);
+assert.ok(verified19Match, "Verified vocabulary batch 19 is missing");
+const verified19 = new Function("return ({" + verified19Match[1] + "})")();
+assert.equal(Object.keys(verified19).length, 12, "Unexpected size of verified vocabulary batch 19");
+for (const [index, fix] of Object.entries(verified19)) {
+  assert.equal(fix.rOptions.length, 4, "Question " + (Number(index) + 1) + ": expected four reading options");
+  assert.equal(new Set(fix.rOptions).size, 4, "Question " + (Number(index) + 1) + ": duplicate reading options");
+  assert.ok(fix.rOptions.includes(fix.reading), "Question " + (Number(index) + 1) + ": correct reading missing");
+  assert.equal(fix.options.length, 4, "Question " + (Number(index) + 1) + ": expected four French options");
+  assert.equal(new Set(fix.options).size, 4, "Question " + (Number(index) + 1) + ": duplicate French options");
+  assert.ok(fix.options.includes(fix.meaning), "Question " + (Number(index) + 1) + ": exact French meaning missing");
+  assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + ": example must contain target word");
+}
+
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
