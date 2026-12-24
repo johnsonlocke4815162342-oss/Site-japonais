@@ -88,7 +88,7 @@ assert.deepEqual(invalidParticleQuestions, [],
   "Particle blank/answer mismatches: " + JSON.stringify(invalidParticleQuestions));
 const duplicateParticleTexts = new Map();
 particleQuiz.forEach((item) => {
-  const key = item.q.replace(/\\s+/g, " ").trim();
+  const key = item.q.replace(/\s+/g, " ").trim();
   duplicateParticleTexts.set(key, (duplicateParticleTexts.get(key) || 0) + 1);
 });
 assert.equal([...duplicateParticleTexts.values()].filter((count) => count > 1).length, 1,
