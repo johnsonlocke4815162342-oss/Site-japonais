@@ -69,7 +69,7 @@ function collectExampleMaps(source) {
   }
   return maps;
 }
-const embeddedPatch = /patch\.textContent=\x60([\s\S]*?)\x60;/.exec(auditFix)?.[1] || "";
+const examplePatchSource = /patch\.textContent=\x60([\s\S]*?)\x60;/.exec(auditFix)?.[1] || "";
 for (const source of [index, examplePatchSource]) {
   for (const map of collectExampleMaps(source)) {
     for (const [rawIndex, fix] of Object.entries(map || {})) {
