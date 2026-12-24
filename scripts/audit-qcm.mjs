@@ -236,6 +236,18 @@ for (const index of emptyExampleIndices) {
   assert.ok(String(data[index].word || "").includes("（　　　）"),
     "Grammar question " + (index + 1) + " must retain its visible sentence-completion blank");
 }
+const visibleQuestions = data.filter((question, index) => !hiddenStudentQuestionSet.has(index));
+assert.equal(visibleQuestions.length, 1447,
+  "Exactly 1,447 source questions must remain visible to students");
+const visibleExampleQuestions = visibleQuestions.filter(question => String(question.example || "").trim());
+assert.equal(visibleExampleQuestions.length, 1432,
+  "All but the fifteen grammar sentence-completion prompts must have a separate example");
+for (const question of visibleExampleQuestions) {
+  assert.ok(String(question.exampleRomaji || "").trim(),
+    "Every visible example must have romaji");
+  assert.ok(String(question.exampleFr || "").trim(),
+    "Every visible example must have a French translation");
+}
 for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
