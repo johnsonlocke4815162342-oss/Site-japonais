@@ -3159,7 +3159,7 @@ if(typeof saveState==="function")saveState();
         meaning: "figure de gauche, schéma placé à gauche (dans un document)",
         rOptions: ["さず", "うず", "さき", "ず"],
         fOptions: [
-          "figure de gauche, schéma placé à gauche",
+          "figure de gauche, schéma placé à gauche (dans un document)",
           "figure de droite, schéma placé à droite",
           "indication mentionnée ci-dessus",
           "plan général, schéma d’ensemble"
