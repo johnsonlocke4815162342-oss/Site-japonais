@@ -2162,11 +2162,87 @@
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
      const verifiedEntries35={
-      811:{word:"車 [......] 注意してください。",reading:"に",meaning:"Faites attention aux voitures.",rOptions:["に","が","へ","を"],options:["Faites attention aux voitures.","Faites attention aux piétons.","Traversez la rue.","Attendez le bus."],example:"車に注意してください。",romaji:"Kuruma ni chūi shite kudasai.",fr:"Faites attention aux voitures."},
-      831:{word:"大学 [......] 通っています。",reading:"に",meaning:"Je fréquente l’université.",rOptions:["に","が","へ","を"],options:["Je fréquente l’université.","Je travaille à l’université.","Je visite l’université.","J’enseigne à l’université."],example:"大学に通っています。",romaji:"Daigaku ni kayotte imasu.",fr:"Je fréquente l’université."},
-      832:{word:"ミーティング [......] 出席します。",reading:"に",meaning:"J’assiste à la réunion.",rOptions:["に","が","へ","を"],options:["J’assiste à la réunion.","J’organise la réunion.","J’annule la réunion.","Je quitte la réunion."],example:"ミーティングに出席します。",romaji:"Mītingu ni shusseki shimasu.",fr:"J’assiste à la réunion."},
-      833:{word:"読書会 [......] 参加します。",reading:"に",meaning:"Je participe au club de lecture.",rOptions:["に","が","へ","を"],options:["Je participe au club de lecture.","J’organise un club de lecture.","Je quitte le club de lecture.","Je lis seul à la maison."],example:"読書会に参加します。",romaji:"Dokusho-kai ni sanka shimasu.",fr:"Je participe au club de lecture."}
-     };
+  "811": {
+    "word": "車 [......] 注意してください。",
+    "reading": "に",
+    "meaning": "Faites attention aux voitures.",
+    "rOptions": [
+      "に",
+      "が",
+      "へ",
+      "を"
+    ],
+    "options": [
+      "Faites attention aux voitures.",
+      "Faites attention aux piétons.",
+      "Traversez la rue.",
+      "Attendez le bus."
+    ],
+    "example": "車に注意してください。",
+    "romaji": "Kuruma ni chūi shite kudasai.",
+    "fr": "Faites attention aux voitures."
+  },
+  "831": {
+    "word": "大学 [......] 通っています。",
+    "reading": "に",
+    "meaning": "Je fréquente l’université.",
+    "rOptions": [
+      "に",
+      "が",
+      "へ",
+      "を"
+    ],
+    "options": [
+      "Je fréquente l’université.",
+      "Je travaille à l’université.",
+      "Je visite l’université.",
+      "J’enseigne à l’université."
+    ],
+    "example": "大学に通っています。",
+    "romaji": "Daigaku ni kayotte imasu.",
+    "fr": "Je fréquente l’université."
+  },
+  "832": {
+    "word": "ミーティング [......] 出席します。",
+    "reading": "に",
+    "meaning": "J’assiste à la réunion.",
+    "rOptions": [
+      "に",
+      "が",
+      "へ",
+      "を"
+    ],
+    "options": [
+      "J’assiste à la réunion.",
+      "J’organise la réunion.",
+      "J’annule la réunion.",
+      "Je quitte la réunion."
+    ],
+    "example": "ミーティングに出席します。",
+    "romaji": "Mītingu ni shusseki shimasu.",
+    "fr": "J’assiste à la réunion."
+  },
+  "833": {
+    "word": "スキー旅行 [......] 参加します。",
+    "reading": "に",
+    "meaning": "Je participe au voyage de ski.",
+    "rOptions": [
+      "に",
+      "が",
+      "へ",
+      "を"
+    ],
+    "options": [
+      "Je participe au voyage de ski.",
+      "Je prépare le voyage de ski.",
+      "Je réserve le voyage de ski.",
+      "Je reviens du voyage de ski."
+    ],
+    "example": "スキー旅行に参加します。",
+    "romaji": "Sukī ryokō ni sanka shimasu.",
+    "fr": "Je participe au voyage de ski."
+  }
+};;
      Object.entries(verifiedEntries35).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
