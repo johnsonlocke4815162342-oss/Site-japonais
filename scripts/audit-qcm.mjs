@@ -262,7 +262,7 @@ for (const [index, fix] of Object.entries(verified19)) {
   assert.ok(fix.example.includes(fix.word), "Question " + (Number(index) + 1) + ": example must contain target word");
 }
 
-const lexicalScript = injected.find((source) => source.includes("const repairs="));
+const lexicalScript = injected.filter((source) => source.includes("const repairs=")).at(-1);
 assert.ok(lexicalScript, "Targeted lexical restoration map is missing");
 const lexicalMatch = lexicalScript.match(/const repairs=(\{[\s\S]*?\});/);
 assert.ok(lexicalMatch, "Targeted lexical restoration map cannot be parsed");
