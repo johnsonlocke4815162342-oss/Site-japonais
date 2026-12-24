@@ -92,10 +92,10 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [998, 1047, 1072, 1115, 1200, 1286, 1346, 1349, 1356, 1390],
+  [998, 1047, 1115, 1286, 1346, 1349, 1390],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.filter((index) => index !== 1072).length, 9,
-  "Only nine generic example placeholders should remain after the verified lexical corrections; question 1073 is a contextual biology-class example");
+assert.equal(genericTemplateIndices.length, 7,
+  "Seven unresolved generic example placeholders remain and each requires source-level review");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -381,6 +381,14 @@ const parseAuditMap = (name) => {
 };
 assert.equal(verified18Explicit["1030"].reading, "けんそんご",
   "謙遜語 must use its own reading, not the reading of 謙譲語");
+const verified27 = parseAuditMap("verifiedEntries27");
+assert.equal(verified27["1072"].word, "精子", "Question 1073 must retain the verified biology term 精子");
+assert.equal(verified27["1072"].reading, "せいし", "Question 1073 must use the reading せいし");
+assert.ok(verified27["1072"].example.includes("精子"), "Question 1073 example must contain 精子");
+assert.equal(verified27["1200"].word, "自らの手でぶっ壊してやるっていう", "Question 1201 phrase must use the colloquial quotation particle っていう");
+assert.ok(verified27["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
+assert.equal(verified27["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
+assert.ok(verified27["1356"].example.includes("物種"), "Question 1357 example must contain 物種");
 const verified25 = parseAuditMap("verifiedEntries25");
 assert.equal(verified25["996"].word, "忘る", "Question 997 must retain the verified classical word 忘る");
 assert.equal(verified25["996"].reading, "わする", "Question 997 must use the verified reading わする");
