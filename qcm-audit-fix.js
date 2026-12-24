@@ -66,7 +66,7 @@
      q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
      const pick=picks[i];
-     if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+     /* Réponse historique conservée. */
     });
 
 
@@ -139,7 +139,7 @@
      q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
      const pick=picks[i];
-     if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+     /* Réponse historique conservée. */
     });
 
 
@@ -194,7 +194,7 @@
      q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
      const pick=picks[i];
-     if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+     /* Réponse historique conservée. */
     });
 
 
@@ -234,7 +234,7 @@
      if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
-     const pick=picks[i];if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+     const pick=picks[i];/* Réponse historique conservée. */
     });
 
 
@@ -276,7 +276,7 @@
      const i=Number(rawIndex),q=data[i];if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
-     const pick=picks[i];if(pick&&pick.f!==q.meaning)delete pick.f;
+     const pick=picks[i];/* Réponse historique conservée. */
     });
 
 
@@ -328,11 +328,11 @@
      const i=Number(rawIndex),q=data[i];if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
-     const pick=picks[i];if(pick&&pick.f!==q.meaning)delete pick.f;
+     const pick=picks[i];/* Réponse historique conservée. */
     });
     // Rectifie deux graphies japonaises incompatibles avec leur lecture et leur exemple.
-    if(data[383]){data[383].word="心音";data[383].reading="しんおん";data[383].meaning="battement de cœur";data[383].fOptions=["battement de cœur","bénédiction divine","respiration","pouls du poignet"];data[383].example="赤ちゃんの心音を聴診器で聞いた。";data[383].exampleRomaji="Akachan no shin'on o chōshinki de kiita.";data[383].exampleFr="J’ai écouté les battements de cœur du bébé avec un stéthoscope.";delete optionOrders["383_f"];if(picks[383])delete picks[383].f;}
-    if(data[386]){data[386].word="交わす";data[386].reading="かわす";data[386].meaning="échanger (des mots, des regards, des promesses)";data[386].fOptions=[data[386].meaning,"esquiver","ignorer","interrompre"];data[386].example="駅で友人と挨拶を交わした。";data[386].exampleRomaji="Eki de yūjin to aisatsu o kawashita.";data[386].exampleFr="J’ai échangé des salutations avec un ami à la gare.";delete optionOrders["386_f"];if(picks[386])delete picks[386].f;}
+    if(data[383]){data[383].word="心音";data[383].reading="しんおん";data[383].meaning="battement de cœur";data[383].fOptions=["battement de cœur","bénédiction divine","respiration","pouls du poignet"];data[383].example="赤ちゃんの心音を聴診器で聞いた。";data[383].exampleRomaji="Akachan no shin'on o chōshinki de kiita.";data[383].exampleFr="J’ai écouté les battements de cœur du bébé avec un stéthoscope.";delete optionOrders["383_f"];/* Réponse historique conservée. */}
+    if(data[386]){data[386].word="交わす";data[386].reading="かわす";data[386].meaning="échanger (des mots, des regards, des promesses)";data[386].fOptions=[data[386].meaning,"esquiver","ignorer","interrompre"];data[386].example="駅で友人と挨拶を交わした。";data[386].exampleRomaji="Eki de yūjin to aisatsu o kawashita.";data[386].exampleFr="J’ai échangé des salutations avec un ami à la gare.";delete optionOrders["386_f"];/* Réponse historique conservée. */}
     if(data[411]){data[411].example="犬が公園から逃げ出した。";data[411].exampleRomaji="Inu ga kōen kara nigedashita.";data[411].exampleFr="Le chien s’est échappé du parc.";}
 
 
@@ -367,7 +367,7 @@
      const i=Number(rawIndex),q=data[i];if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
-     if(picks[i]&&picks[i].f!==q.meaning)delete picks[i].f;
+     /* Réponse historique conservée. */
     });
 
 
@@ -391,7 +391,7 @@
     Object.entries(contextualOptions8).forEach(([rawIndex,options])=>{
      const i=Number(rawIndex),q=data[i];if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
-     delete optionOrders[i+"_f"];if(picks[i]&&picks[i].f!==q.meaning)delete picks[i].f;
+     delete optionOrders[i+"_f"];/* Réponse historique conservée. */
     });
 
     // Corrections lexicales ciblées validées pendant l'audit.
@@ -462,7 +462,7 @@
     };
     Object.entries(contextualOptions9).forEach(([key,options])=>{
      const q=data[Number(key)];
-     if(q){q.fOptions=options.slice();q.fOptions[0]=q.meaning;delete optionOrders[Number(key)+"_f"];if(picks[Number(key)])delete picks[Number(key)].f;}
+     if(q){q.fOptions=options.slice();q.fOptions[0]=q.meaning;delete optionOrders[Number(key)+"_f"];/* Réponse historique conservée. */}
     });
 
 
@@ -504,7 +504,7 @@
      const i=Number(rawIndex),q=data[i];if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
-     const pick=picks[i];if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+     const pick=picks[i];/* Réponse historique conservée. */
     });
     const intention=data[513];
     if(intention&&intention.word==="意図"){intention.meaning="intention, objectif";intention.fOptions[0]=intention.meaning;}
@@ -560,7 +560,7 @@
      const i=Number(rawIndex),q=data[i];if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
-     const pick=picks[i];if(pick&&pick.f!==q.meaning&&options.slice(1).includes(pick.f))delete pick.f;
+     const pick=picks[i];/* Réponse historique conservée. */
     });
     if(data[562]&&data[562].reading==="はまりちゅう"){data[562].word="ハマり中";data[562].meaning="être à fond dedans, être accro en ce moment";data[562].fOptions[0]=data[562].meaning;}
     if(data[623]&&data[623].reading==="がっつり"){data[623].word="がっつり";data[623].meaning="copieusement, à fond, solidement";data[623].fOptions[0]=data[623].meaning;}
@@ -641,7 +641,7 @@
      const i=Number(rawIndex),q=data[i];if(!q)return;
      q.fOptions=options.slice();q.fOptions[0]=q.meaning;
      delete optionOrders[i+"_f"];
-     if(picks[i])delete picks[i].f;
+     /* Réponse historique conservée. */
     });
     // Corrections certaines déduites conjointement de la lecture, du sens et de l'exemple.
     const entryFixes12={
@@ -669,7 +669,7 @@
      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
      if(Array.isArray(q.fOptions))q.fOptions[0]=fix.meaning;
      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
-     if(picks[i]){delete picks[i].r;delete picks[i].f;}
+     /* Réponse historique conservée. */
     });
     if(data[596])data[596].example="この報告書は、関連資料を幅広く網羅している。";
     if(data[596])data[596].exampleRomaji="Kono hōkokusho wa, kanren shiryō o habahiroku mōra shite iru.";
