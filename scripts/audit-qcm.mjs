@@ -837,6 +837,27 @@ assert.ok(index.includes("id='furiganaToggle'") || index.includes('id="furiganaT
 assert.ok(index.includes('id="installBtn"'), "PWA install button is missing");
 assert.ok(index.includes("manifest.webmanifest"), "PWA manifest is not referenced");
 assert.ok(index.includes("Exercices") && index.includes("Cours"), "Main navigation labels are missing");
+const classData = extractArray(qcm, "CLASS_DATA");
+const sourceSlangWords = ["それな", "ガチ", "ガチ勢", "ガチで"];
+assert.equal(classData.filter(question => sourceSlangWords.includes(question.word)).length, 4,
+  "The four slang entries must be identified in the original class vocabulary");
+assert.equal(classData.filter(question => !sourceSlangWords.includes(question.word)).length, 631,
+  "The standard クラス学校 vocabulary must retain 631 entries after slang separation");
+const slangBlock = /const slangEntries=\[([\s\S]*?)\n\];/.exec(index);
+assert.ok(slangBlock, "A dedicated slang section must be present");
+for (const word of ["其れな", "ガチ", "ガチ勢", "ガチで"]) {
+  assert.ok(slangBlock[1].includes('word:"' + word + '"'),
+    "Dedicated slang section is missing " + word);
+}
+assert.ok(index.includes('id="slangScreen"') && index.includes("data-open-slang"),
+  "Slang must be reachable from the home screen");
+assert.ok(auditFix.includes('const slangWords=["それな","ガチ","ガチ勢","ガチで"]'),
+  "Slang migration list must match the four source entries");
+for (const field of ["classPicks=remap(classPicks,false)", "classResults=remap(classResults,false)", "classOptionOrders=remap(classOptionOrders,true)"]) {
+  assert.ok(auditFix.includes(field), "Slang migration must preserve " + field);
+}
+assert.ok(auditFix.includes('CLASS_DATA.splice(0,CLASS_DATA.length,...CLASS_DATA.filter(q=>!slangWords.includes(q.word)&&q.word!=="其れな"))'),
+  "Slang entries must be removed from the standard class exercise list");
 
 console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, 5 exemples de vocabulaire restaurés, 4 entrées lexicales explicitement bloquées pour vérification de source, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
