@@ -303,6 +303,49 @@ assert.equal(verified22[972].word, "怒る", "The angry verb entry must be 怒�
 assert.equal(verified22[972].reading, "おこる", "The angry verb reading must be おこる");
 assert.ok(auditFix.includes('1394:{example:"屋根ありの駐車場なら、雨の日でも車がぬれません。"'),
   "The 屋根あり example must use a natural covered-parking context");
+
+const parseAuditMap = (name) => {
+  const match = auditFix.match(new RegExp("const " + name + "=\\{([\\s\\S]*?)\\n\\s*\\};"));
+  assert.ok(match, name + " is missing");
+  return new Function("return ({" + match[1] + "})")();
+};
+const verified18 = parseAuditMap("verifiedEntries18");
+assert.equal(verified18["1030"].reading, "けんそんご",
+  "謙遜語 must use its own reading, not the reading of 謙譲語");
+assert.ok(verified18["1030"].rOptions.includes("けんそんご"),
+  "謙遜語 must include its matching reading option");
+assert.ok(auditFix.includes("if(fix.reading)q.reading=fix.reading"),
+  "Verified lexical fixes must apply corrected readings");
+assert.ok(auditFix.includes("if(fix.rOptions)q.rOptions=fix.rOptions.slice()"),
+  "Verified lexical fixes must apply corrected reading choices");
+
+for (const [name, expectedCount] of [["verifiedEntries21", 1], ["verifiedEntries22", 1]]) {
+  const map = parseAuditMap(name);
+  assert.equal(Object.keys(map).length, expectedCount, name + " size changed");
+  for (const [index, fix] of Object.entries(map)) {
+    assert.equal(fix.rOptions.length, 4);
+    assert.equal(new Set(fix.rOptions).size, 4);
+    assert.ok(fix.rOptions.includes(fix.reading));
+    assert.equal(fix.options.length, 4);
+    assert.equal(new Set(fix.options).size, 4);
+    assert.ok(fix.options.includes(fix.meaning));
+    assert.ok(fix.example.includes(fix.word));
+  }
+}
+const example25 = parseAuditMap("exampleBatch25");
+assert.equal(Object.keys(example25).length, 8, "Example batch 25 size changed");
+const expectedExampleWords = {
+  1:"怒った顔",22:"日本人",83:"階層",214:"説明",
+  781:"促す",972:"怒る",1153:"褒める",1394:"屋根あり"
+};
+for (const [index, fix] of Object.entries(example25)) {
+  assert.ok(fix.example.includes(expectedExampleWords[index]),
+    "Example batch 25 entry " + index + " must contain its target word");
+  assert.ok(fix.romaji && fix.fr, "Example batch 25 entry " + index + " needs romaji and French");
+  assert.doesNotMatch(fix.example, /この書類には|先生は|授業で/,
+    "Example batch 25 entry " + index + " must not use a generic template");
+}
+
 const markup = index.replace(/<script[\s\S]*?<\/script>/gi, "");
 const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
