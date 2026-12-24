@@ -1479,12 +1479,12 @@
      const verifiedEntries25={
       996:{word:"忘る",reading:"わする",meaning:"oublier, perdre de mémoire (forme ancienne/littéraire)",rOptions:["わする","わすれる","わすら","わするう"],options:["oublier, perdre de mémoire (forme ancienne/littéraire)","se souvenir, garder en mémoire","perdre ou égarer un objet","effacer, supprimer volontairement"],example:"初心忘るべからず。",romaji:"Shoshin wasuru bekarazu.",fr:"Il ne faut jamais oublier son idéal de départ."}
      };
-     const verifiedEntries28={
+     const verifiedEntries30={
       1072:{word:"精子",reading:"せいし",meaning:"spermatozoïde",rOptions:["せいし","せいじ","しょうし","じょうし"],options:["spermatozoïde","devoir, responsabilité","base, fondement","art, technique"],example:"精子は受精に関わる細胞です。",romaji:"Seishi wa jusei ni kakawaru saibō desu.",fr:"Le spermatozoïde est une cellule qui participe à la fécondation."},
       1200:{word:"自らの手でぶっ壊してやるっていう",reading:"みずからのてでぶっこわしてやるっていう",meaning:"dire que l’on va tout détruire de ses propres mains (formulation familière)",rOptions:["みずからのてでぶっこわしてやるっていう","じぶんのてでなおしてやるっていう","みずからのてでつくってやるっていう","ひとのてをかりてなおすっていう"],options:["dire que l’on va tout détruire de ses propres mains (formulation familière)","dire que l’on va réparer soi-même","dire que l’on va tout construire soi-même","dire que l’on va demander de l’aide pour réparer"],example:"彼は「自らの手でぶっ壊してやる」と言った。",romaji:"Kare wa “mizukara no te de bukkowashite yaru” to itta.",fr:"Il a dit qu’il allait tout détruire de ses propres mains."},
       1356:{word:"物種",reading:"ものだね",meaning:"origine, fondement d’une chose ; graine, semence",rOptions:["ものだね","じまんばなし","ものたね","ものぐさ"],options:["origine, fondement d’une chose ; graine, semence","histoire vantarde, récit où l’on se vante","graine (lecture fautive)","paresse, personne paresseuse"],example:"命あっての物種だ。",romaji:"Inochi atte no monodane da.",fr:"Tant qu’il y a de la vie, il y a de l’espoir."}
      };
-     Object.entries(verifiedEntries28).forEach(([rawIndex,fix])=>{
+     Object.entries(verifiedEntries30).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
       q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
@@ -1501,12 +1501,12 @@
      const verifiedEntries23={
       923:{word:"温",reading:"ぬく",meaning:"idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)",rOptions:["ぬく","ぬくい","ぬくめる","ぬくもる"],options:["idiot, personne stupide (terme archaïque et péjoratif ; à reconnaître, pas à employer)","personne courageuse","personne prudente","personne bienveillante"],example:"江戸時代の文献には、人をののしる「温（ぬく）」という古い語が見られる。",romaji:"Edo jidai no bunken ni wa, hito o nonoshiru “nuku” to iu furui go ga mirareru.",fr:"Dans des textes de l’époque d’Edo, on trouve l’ancien terme péjoratif « nuku » pour insulter quelqu’un."}
      };
-     const verifiedEntries28={
+     const verifiedEntries30={
       930:{word:"猫",reading:"ねこ",meaning:"chat",rOptions:["ねこ","いぬ","うま","うさぎ"],options:["chat","chien","cheval","lapin"],example:"猫が窓のそばで昼寝をしています。",romaji:"Neko ga mado no soba de hirune o shite imasu.",fr:"Le chat fait la sieste près de la fenêtre."},
       1088:{word:"正しい",reading:"ただしい",meaning:"correct, juste, exact",rOptions:["ただしい","ただす","たしか","たのしい"],options:["correct, juste, exact","faux, erroné","certain, sûr","agréable, amusant"],example:"この答えは正しいです。",romaji:"Kono kotae wa tadashii desu.",fr:"Cette réponse est correcte."},
       1145:{word:"お釣り",reading:"おつり",meaning:"monnaie rendue, monnaie",rOptions:["おつり","おつかい","つりあい","おつとめ"],options:["monnaie rendue","prix affiché","montant total","billet de banque"],example:"千円を払って、三百円のお釣りをもらいました。",romaji:"Sen-en o haratte, sanbyaku-en no otsuri o moraimashita.",fr:"J’ai payé 1 000 yens et reçu 300 yens de monnaie."}
      };
-     Object.entries(verifiedEntries28).forEach(([rawIndex,fix])=>{
+     Object.entries(verifiedEntries30).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
       q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
