@@ -71,6 +71,8 @@ assert.ok(sw.includes("if(url.origin!==self.location.origin)return"),
   "The service worker must not cache third-party requests");
 assert.ok(sw.includes("return cached"),
   "Cached learning resources must remain available when offline");
+assert.ok(sw.includes("const response=await fetch(request)") && sw.includes("if(cached)return cached;"),
+  "The service worker must use network-first with a cached offline fallback");
 assert.ok(sw.includes("site-japonais-shell-v2"),
   "The PWA cache version must be incremented when the offline core changes");
 assert.ok((index.match(/@media\b/g) || []).length >= 3,
