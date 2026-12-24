@@ -385,6 +385,11 @@ const verifiedExtraPatch = parseAuditMap("siteJapaneseLexicalPatchExtra");
 assert.equal(verifiedExtraPatch["1072"].word, "精子", "Question 1073 must retain the verified biology term 精子");
 assert.equal(verifiedExtraPatch["1072"].reading, "せいし", "Question 1073 must use the reading せいし");
 assert.ok(verifiedExtraPatch["1072"].example.includes("精子"), "Question 1073 example must contain 精子");
+assert.equal(verifiedExtraPatch["1047"].word, "不案内", "Question 1048 must restore the attested word 不案内");
+assert.equal(verifiedExtraPatch["1047"].reading, "ふあんない", "Question 1048 must use the reading ふあんない");
+assert.ok(verifiedExtraPatch["1047"].example.includes("不案内"), "Question 1048 example must contain 不案内");
+assert.equal(verifiedExtraPatch["1047"].options[0], verifiedExtraPatch["1047"].meaning,
+  "Question 1048 must show its exact French meaning as the correct choice");
 assert.equal(verifiedExtraPatch["1200"].word, "自らの手でぶっ壊してやるっていう", "Question 1201 phrase must use the colloquial quotation particle っていう");
 assert.ok(verifiedExtraPatch["1200"].example.includes("自らの手でぶっ壊してやる"), "Question 1201 example must retain the target expression");
 assert.equal(verifiedExtraPatch["1356"].reading, "ものだね", "Question 1357 must use the dictionary reading ものだね");
