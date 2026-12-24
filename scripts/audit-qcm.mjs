@@ -480,10 +480,10 @@ for (const [name, expectedCount] of [["verifiedEntries21", 1], ["verifiedEntries
   }
 }
 const example25 = parseAuditMap("exampleBatch25");
-assert.equal(Object.keys(example25).length, 8, "Example batch 25 size changed");
+assert.equal(Object.keys(example25).length, 9, "Example batch 25 size changed");
 const expectedExampleWords = {
   1:"怒った顔",22:"日本人",83:"階層",214:"説明",
-  781:"促す",972:"怒る",1153:"褒める",1394:"屋根あり"
+  781:"促す",972:"怒る",1153:"褒める",1390:"ムラムラ",1394:"屋根あり"
 };
 for (const [index, fix] of Object.entries(example25)) {
   assert.ok(fix.example.includes(expectedExampleWords[index]),
