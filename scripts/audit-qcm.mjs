@@ -415,6 +415,8 @@ assert.match(verified16[1014].meaning, /archaïque et péjoratif/,
   "The archaic insult must be clearly labelled as dated and pejorative");
 assert.ok(verified16[1014].example.includes("温（ぬく）"),
   "The archaic ぬく example must identify the historical form");
+assert.ok(verified16[1014].example.includes("古い文献"),
+  "The archaic ぬく example must be framed as historical usage");
 const verified18Match = auditFix.match(/const verifiedEntries18=\{([\s\S]*?)\n\s*\};/);
 assert.ok(verified18Match, "Verified vocabulary batch 18 is missing");
 const verified18Explicit = new Function("return ({" + verified18Match[1] + "})")();
