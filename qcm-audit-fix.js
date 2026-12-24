@@ -981,7 +981,7 @@
       1320:{example:"電車が遅れて、授業に遅刻してしまいました。",romaji:"Densha ga okurete, jugyō ni chikoku shite shimaimashita.",fr:"Le train a eu du retard et je suis arrivé en retard en cours."},
       1321:{example:"図書館を利用して資料を調べました。",romaji:"Toshokan o riyō shite shiryō o shirabemashita.",fr:"J’ai utilisé la bibliothèque pour consulter des documents."},
       1323:{example:"この店は海外から果物を輸入しています。",romaji:"Kono mise wa kaigai kara kudamono o yunyū shite imasu.",fr:"Ce magasin importe des fruits de l’étranger."},
-      1324:{example:"祖母は庭で花を育てています。",romaji:"Sobo wa niwa de hana o sodてています.",fr:"Ma grand-mère fait pousser des fleurs dans son jardin."},
+      1324:{example:"祖母は庭で花を育てています。",romaji:"Sobo wa niwa de hana o sodatete imasu.",fr:"Ma grand-mère fait pousser des fleurs dans son jardin."},
       1326:{example:"子どもたちは公園でボールを追いかけています。",romaji:"Kodomotachi wa kōen de bōru o oikakete imasu.",fr:"Les enfants courent après un ballon dans le parc."},
       1328:{example:"物語の主人公は多くの災厄に遭いました。",romaji:"Monogatari no shujinkō wa ōku no saiyaku ni aimashita.",fr:"Le personnage principal de l’histoire a subi de nombreux malheurs."},
       1329:{example:"朝の散歩は私の日課です。",romaji:"Asa no sanpo wa watashi no nikka desu.",fr:"Ma promenade matinale fait partie de ma routine quotidienne."},
