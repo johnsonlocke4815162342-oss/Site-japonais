@@ -428,6 +428,14 @@ assert.equal(verified33["692"].word, "完食しました", "Question 693 must co
 assert.equal(verified33["735"].word, "開始", "Question 736 must use 開始, not 喉越し");
 assert.equal(verified33["807"].word, "電車 [......] 乗ります。", "Question 808 must be a train-boarding particle exercise");
 assert.equal(verified33["809"].word, "お風呂 [......] 入ります。", "Question 810 must be a bath-entry particle exercise");
+const contextual13 = parseAuditMap("contextualOptions13");
+assert.equal(Object.keys(contextual13).length, 30, "Contextual distractor batch 13 must cover thirty questions");
+for (const [index, options] of Object.entries(contextual13)) {
+  assert.equal(options.length, 4, "Question " + (Number(index) + 1) + " must have four French choices");
+  assert.equal(new Set(options).size, 4, "Question " + (Number(index) + 1) + " French choices must be distinct");
+  assert.ok(!options.slice(1).some(option => ["apparence", "aspect", "respect", "confiance", "notion"].includes(option.trim().toLowerCase())),
+    "Question " + (Number(index) + 1) + " must not retain a generic placeholder distractor");
+}
 const distractorAuditBatchB = parseAuditMap("siteJapaneseDistractorAuditBatchB_20261224");
 assert.equal(Object.keys(distractorAuditBatchB).length, 21, "The second contextual distractor batch must cover all 21 audited questions");
 for (const [index, fix] of Object.entries(distractorAuditBatchB)) {
