@@ -2977,15 +2977,16 @@ if(typeof saveState==="function")saveState();
       const distractors = particleFrenchDistractorsById[id];
       if (distractors) question.fOptions = [question.meaning, ...distractors];
     });
-    if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data) && data[1346]) {
+    if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      const hiddenIndex = 1346;
-      data[hiddenIndex].excludedForStudents = true;
-      // Garder l’entrée hors des exercices élèves sans modifier ses réponses,
-      // ses résultats, ses choix mélangés ni sa catégorie d’origine.
-
-      const visibleTotal = data.length - 1;
-      const isHidden = (i) => i === hiddenIndex;
+      // Exclure temporairement les cinq entrées qui ne sont pas sûres à réviser :
+      // quatre sources lexicales corrompues et l’entrée déjà réservée aux adultes.
+      const hiddenIndices = new Set([998, 1115, 1286, 1346, 1349]);
+      hiddenIndices.forEach((hiddenIndex) => {
+        if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
+      });
+      const visibleTotal = data.length - hiddenIndices.size;
+      const isHidden = (i) => hiddenIndices.has(i);
       const seekVisible = (i, direction) => {
         while (i >= 0 && i < data.length && isHidden(i)) i += direction;
         return i;
@@ -3013,7 +3014,11 @@ if(typeof saveState==="function")saveState();
         }
         lastVisibleIndex = index;
         originalRender();
-        const visibleNumber = index + 1 - (index > hiddenIndex ? 1 : 0);
+        let hiddenBefore = 0;
+        hiddenIndices.forEach((hiddenIndex) => {
+          if (hiddenIndex < index) hiddenBefore++;
+        });
+        const visibleNumber = index + 1 - hiddenBefore;
         const counter = document.getElementById("counter");
         if (counter) {
           counter.textContent = reverseMode
@@ -3053,21 +3058,25 @@ if(typeof saveState==="function")saveState();
       buildDropdown = function() {
         originalBuildDropdown();
         const select = document.getElementById("qDropdown");
-        const option = select && select.options[hiddenIndex];
-        if (option) {
-          option.disabled = true;
-          option.hidden = true;
-          option.textContent = "Entrée indisponible";
-        }
+        hiddenIndices.forEach((hiddenIndex) => {
+          const option = select && select.options[hiddenIndex];
+          if (option) {
+            option.disabled = true;
+            option.hidden = true;
+            option.textContent = "Entrée indisponible";
+          }
+        });
       };
       buildDropdown();
       const select = document.getElementById("qDropdown");
-      const hiddenOption = select && select.options[hiddenIndex];
-      if (hiddenOption) {
-        hiddenOption.disabled = true;
-        hiddenOption.hidden = true;
-        hiddenOption.textContent = "Entrée indisponible";
-      }
+      hiddenIndices.forEach((hiddenIndex) => {
+        const hiddenOption = select && select.options[hiddenIndex];
+        if (hiddenOption) {
+          hiddenOption.disabled = true;
+          hiddenOption.hidden = true;
+          hiddenOption.textContent = "Entrée indisponible";
+        }
+      });
       saveState();
       render();
     }
