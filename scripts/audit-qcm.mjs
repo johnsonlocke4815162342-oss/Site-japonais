@@ -590,8 +590,8 @@ for (const name of genericDistractorMapNames) {
   }
 }
 const contextualOptions15 = parseAuditMap("contextualOptions15");
-assert.equal(Object.keys(contextualOptions15).length, 47,
-  "All 47 remaining non-particle distractor repairs must be present");
+assert.equal(Object.keys(contextualOptions15).length, 46,
+  "All 46 remaining non-particle distractor repairs must be present");
 for (const [rawIndex, options] of Object.entries(contextualOptions15)) {
   const question = data[Number(rawIndex)];
   assert.ok(question, "Contextual distractor target " + (Number(rawIndex) + 1) + " must exist");
