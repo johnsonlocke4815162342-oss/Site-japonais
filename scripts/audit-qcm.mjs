@@ -858,7 +858,7 @@ for (const field of ["classPicks=remap(classPicks,false)", "classResults=remap(c
 }
 assert.ok(auditFix.includes('CLASS_DATA.splice(0,CLASS_DATA.length,...CLASS_DATA.filter(q=>!slangWords.includes(q.word)&&q.word!=="其れな"))'),
   "Slang entries must be removed from the standard class exercise list");
-assert.ok(auditFix.includes('setFrench("喜劇映画","film comique",["film comique","film dramatique","documentaire","film d\'horreur"])'),
+assert.ok(auditFix.includes('setFrench("喜劇映画","film comique",["film comique","film dramatique","documentaire","film d’horreur"])'),
   "喜劇映画 must have the exact French answer film comique");
 assert.ok(auditFix.includes('const comedy=data.find(q=>q.word==="喜劇映画")'),
   "喜劇映画 must receive its corrected example and French definition");
