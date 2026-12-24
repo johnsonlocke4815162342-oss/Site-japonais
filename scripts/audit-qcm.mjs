@@ -92,10 +92,10 @@ const genericTemplateIndices = data.map((question, index) => ({ question, index 
   .filter(({ question }) => /この書類には|先生は|授業で|私も時々/.test(question.example || ""))
   .map(({ index }) => index);
 assert.deepEqual(genericTemplateIndices,
-  [998, 1115, 1286, 1346, 1349, 1390],
+  [998, 1115, 1286, 1346, 1349],
   "Generic example placeholders changed; re-audit every affected question");
-assert.equal(genericTemplateIndices.length, 6,
-  "Six unresolved generic example placeholders remain and each requires source-level review");
+assert.equal(genericTemplateIndices.length, 5,
+  "Five unresolved generic example placeholders remain and each requires source-level review");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
