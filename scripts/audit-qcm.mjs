@@ -362,6 +362,16 @@ assert.match(auditFix, /const hiddenIndices = new Set\(\[998, 1115, 1286, 1346, 
   "The exact five blocked entries must be configured");
 assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
   "Visible question total must exclude all five blocked entries");
+assert.match(auditFix, /originalReverseIndices\(\)\.filter\(\(i\) => !isHidden\(i\)\)/,
+  "French-to-Japanese navigation must skip every blocked entry");
+assert.match(auditFix, /const candidates = data\.filter\(\(x, j\) => j !== i && !isHidden\(j\)/,
+  "Blocked entries must not appear as reverse-mode distractors");
+assert.match(auditFix, /const hiddenResults = Object\.keys\(results\)\.filter\(\(key\) => isHidden\(Number\(key\)\)\)/,
+  "Global progress must exclude old answers to blocked questions");
+assert.match(auditFix, /Number\(total\.textContent \|\| 0\) - hiddenIndices\.size/,
+  "Global question total must exclude all blocked entries");
+assert.match(auditFix, /Object\.keys\(reverseResults\)\.filter\(\(key\) => !isHidden\(Number\(key\)\)\)/,
+  "Reverse-mode progress must exclude old answers to blocked questions");
 assert.match(auditFix, /const seekVisible\s*=\s*\(i, direction\)/,
   "Navigation must skip the excluded entry");
 assert.match(auditFix, /if \(isHidden\(target\)\) target = seekVisible/,
