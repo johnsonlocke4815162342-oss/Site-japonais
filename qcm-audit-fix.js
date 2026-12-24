@@ -1537,6 +1537,18 @@
       q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
       delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
      });
+     {const siteJapaneseReadingDistractorRepairs_20261224={
+      596:{word:"網羅",reading:"もうら",meaning:"couvrir, englober de manière exhaustive",rOptions:["もうら","もうり","もうらん","あみら"],options:["couvrir, englober de manière exhaustive","résumer brièvement","classer par ordre chronologique","supprimer les éléments inutiles"],example:"この報告書は、関連資料を幅広く網羅している。",romaji:"Kono hōkokusho wa, kanren shiryō o habahiroku mōra shite iru.",fr:"Ce rapport couvre de manière exhaustive un large éventail de documents connexes."},
+      665:{word:"山の麓",reading:"やまのふもと",meaning:"au pied de la montagne",rOptions:["やまのふもと","やまのもと","やまのふところ","やまのふも"],options:["au pied de la montagne","au sommet de la montagne","au milieu de la montagne","au bord de la rivière"],example:"山の麓に小さな温泉宿がある。",romaji:"Yama no fumoto ni chiisana onsen yado ga aru.",fr:"Il y a une petite auberge thermale au pied de la montagne."},
+      714:{word:"兼務",reading:"けんむ",meaning:"cumuler des fonctions, exercer plusieurs fonctions",rOptions:["けんむ","けんぶ","けんみ","けんも"],options:["cumuler des fonctions, exercer plusieurs fonctions","transférer un poste","prendre sa retraite","changer d’entreprise"],example:"彼は営業と広報を兼務している。",romaji:"Kare wa eigyō to kōhō o kenmu shite iru.",fr:"Il cumule les fonctions commerciales et de communication."}
+     };
+     Object.entries(siteJapaneseReadingDistractorRepairs_20261224).forEach(([rawIndex,fix])=>{
+      const i=Number(rawIndex),q=data[i];if(!q)return;
+      q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
+      q.rOptions=fix.rOptions.slice();q.fOptions=fix.options.slice();
+      q.example=fix.example;q.exampleRomaji=fix.romaji;q.exampleFr=fix.fr;
+      delete optionOrders[i+"_r"];delete optionOrders[i+"_f"];
+     });}
      Object.entries(verifiedEntries21).forEach(([rawIndex,fix])=>{
       const i=Number(rawIndex),q=data[i];if(!q)return;
       q.word=fix.word;q.reading=fix.reading;q.meaning=fix.meaning;
