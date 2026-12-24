@@ -1717,9 +1717,9 @@
       "changer de train",
       "attendre sur le quai"
     ],
-    "example": "約束の時間より早く駅に着きました。",
-    "romaji": "Yakusoku no jikan yori hayaku eki ni tsukimashita.",
-    "fr": "Je suis arrivé à la gare plus tôt que l’heure convenue."
+    "example": "駅に着く前に、友達に連絡しました。",
+    "romaji": "Eki ni tsuku mae ni, tomodachi ni renraku shimashita.",
+    "fr": "J’ai contacté mon ami avant d’arriver à la gare."
   },
   "1011": {
     "word": "園芸",
@@ -1757,9 +1757,9 @@
       "se coiffer",
       "se chausser"
     ],
-    "example": "外出する前に、上着を着てください。",
-    "romaji": "Gaishutsu suru mae ni, uwagi o kite kudasai.",
-    "fr": "Avant de sortir, mettez votre veste."
+    "example": "外出する前に服を着ることにした。",
+    "romaji": "Gaishutsu suru mae ni fuku o kiru koto ni shita.",
+    "fr": "J’ai décidé de m’habiller avant de sortir."
   },
   "1036": {
     "word": "調子",
