@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [import-site-html]
   push:
-    branches: [import-site-html]
+    branches: ['**']
 
 jobs:
   audit:
