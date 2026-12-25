@@ -3808,6 +3808,53 @@ if(typeof saveState==="function")saveState();
     saveState();
     render();
 
+    // Reprendre automatiquement la section et la question affichées après actualisation.
+    const __resumeKey="site_japonais_resume_v1";
+    const __readResume=()=>{try{return JSON.parse(localStorage.getItem(__resumeKey)||"{}");}catch(e){return {};}};
+    const __writeResume=(patch)=>{try{localStorage.setItem(__resumeKey,JSON.stringify({...__readResume(),...patch}));}catch(e){}};
+    if(typeof renderParticleQuiz==="function"&&!window.__siteResumeParticleWrapped){
+      const __oldParticleRender=renderParticleQuiz;
+      renderParticleQuiz=function(){
+        __writeResume({mode:"particles",particleIndex:pqIdx,particleLevel:pqLevel});
+        return __oldParticleRender.apply(this,arguments);
+      };
+      window.__siteResumeParticleWrapped=true;
+    }
+    if(typeof switchMode==="function"&&!window.__siteResumeModeWrapped){
+      const __oldSwitchMode=switchMode;
+      switchMode=function(mode){
+        __writeResume({mode:mode==="particles"?"particles":"quiz"});
+        return __oldSwitchMode.apply(this,arguments);
+      };
+      window.__siteResumeModeWrapped=true;
+    }
+    if(typeof switchClassMode==="function"&&!window.__siteResumeClassWrapped){
+      const __oldSwitchClass=switchClassMode;
+      switchClassMode=function(){
+        __writeResume({mode:"class"});
+        return __oldSwitchClass.apply(this,arguments);
+      };
+      window.__siteResumeClassWrapped=true;
+    }
+    if(typeof switchN1Mode==="function"&&!window.__siteResumeN1Wrapped){
+      const __oldSwitchN1=switchN1Mode;
+      switchN1Mode=function(){
+        __writeResume({mode:"n1"});
+        return __oldSwitchN1.apply(this,arguments);
+      };
+      window.__siteResumeN1Wrapped=true;
+    }
+    const __resume=__readResume();
+    if(__resume.mode==="particles"){
+      if(Number.isInteger(__resume.particleIndex))pqIdx=Math.max(0,Math.min(PARTICLE_QUIZ.length-1,__resume.particleIndex));
+      if(typeof __resume.particleLevel==="string")pqLevel=__resume.particleLevel;
+      switchMode("particles");
+    }else if(__resume.mode==="class"){
+      switchClassMode();
+    }else if(__resume.mode==="n1"){
+      switchN1Mode();
+    }
+
 })(); 
   `;
   doc.body.appendChild(patch);
