@@ -258,7 +258,7 @@ if (meaningWithValue) {
   meaningWithValue.fOptions = ["avoir du sens", "être sans importance", "être ordinaire", "être inutile"];
 }
 // Entrées masquées aux élèves par qcm-audit-fix.js (index zéro-based).
-const hiddenStudentQuestionIndices = [482, 745, 1035, 1115, 1346, 1349];
+const hiddenStudentQuestionIndices = [482, 745, 998, 1035, 1115, 1346, 1349];
 const hiddenStudentQuestionSet = new Set(hiddenStudentQuestionIndices);
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
@@ -287,7 +287,7 @@ assert.deepEqual(genericFrenchIndices, [],
   "No generic template French translation may remain on visible example cards");
 const visibleGenericExampleIndices = originalGenericExampleIndices
   .filter(index => !hiddenStudentQuestionSet.has(index));
-assert.equal(visibleGenericExampleIndices.length, 518,
+assert.equal(visibleGenericExampleIndices.length, 517,
   "Exactly 512 generic source examples must be repaired and visible to students");
 for (const index of visibleGenericExampleIndices) {
   const question = data[index];
@@ -298,7 +298,7 @@ for (const index of visibleGenericExampleIndices) {
   assert.ok(typeof question.exampleFr === "string" && question.exampleFr.trim(),
     "Question " + (index + 1) + " replacement example needs French");
 }
-assert.equal(hiddenStudentQuestionIndices.length, 6);
+assert.equal(hiddenStudentQuestionIndices.length, 7);
 const emptyExampleIndices = data.map((question, index) => ({ question, index }))
   .filter(({ question }) => !String(question.example || "").trim())
   .map(({ index }) => index);
@@ -316,10 +316,10 @@ const suspiciousVisibleWordIndices = visibleQuestions.map((question, index) => (
   .map(({index}) => index);
 assert.deepEqual(suspiciousVisibleWordIndices, [],
   "No visible vocabulary card may use a Latin/French gloss instead of its Japanese headword");
-assert.equal(visibleQuestions.length, 1445,
-  "Exactly 1,445 source questions must remain visible to students");
+assert.equal(visibleQuestions.length, 1444,
+  "Exactly 1,444 source questions must remain visible to students");
 const visibleExampleQuestions = visibleQuestions.filter(question => String(question.example || "").trim());
-assert.equal(visibleExampleQuestions.length, 1430,
+assert.equal(visibleExampleQuestions.length, 1429,
   "All but the fifteen grammar sentence-completion prompts must have a separate example");
 for (const question of visibleExampleQuestions) {
   assert.ok(String(question.exampleRomaji || "").trim(),
@@ -331,7 +331,7 @@ for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
 assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
-  [482, 745, 1035, 1115, 1349],
+  [482, 745, 998, 1035, 1115, 1349],
   "All temporarily excluded entries must be excluded from student-facing exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
@@ -527,7 +527,7 @@ assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
 assert.match(auditFix, /hiddenIndices\.forEach\(\(hiddenIndex\) => \{[\s\S]*?excludedForStudents\s*=\s*true/,
   "Every unresolved and age-sensitive entry must be excluded from student-facing exercises");
-assert.match(auditFix, /const hiddenIndices = new Set\(\[482, 745, 1035, 1115, 1346, 1349\]\)/,
+assert.match(auditFix, /const hiddenIndices = new Set\(\[482, 745, 998, 1035, 1115, 1346, 1349\]\)/,
   "The exact five blocked entries must be configured");
 assert.match(auditFix, /const visibleTotal = data\.length - hiddenIndices\.size/,
   "Visible question total must exclude all seven blocked entries");
@@ -680,11 +680,11 @@ const contextualOptions16Check = parseAuditMap("contextualOptions16");
 assert.equal(Object.keys(contextualOptions16Check).length, 15,
   "All 15 additional contextual distractor repairs must be present");
 const lexicalCorrections17Check = parseAuditMap("lexicalCorrections17");
-assert.equal(Object.keys(lexicalCorrections17Check).length, 75,
-  "All 75 additional Japanese headword repairs must be present");
+assert.equal(Object.keys(lexicalCorrections17Check).length, 74,
+  "All 74 additional Japanese headword repairs must be present");
 const contextualOptions17Check = parseAuditMap("contextualOptions17");
-assert.equal(Object.keys(contextualOptions17Check).length, 75,
-  "All 75 additional lexical distractor sets must be present");
+assert.equal(Object.keys(contextualOptions17Check).length, 74,
+  "All 74 additional lexical distractor sets must be present");
 const genericFrenchPlaceholders = new Set([
   "apparence", "aspect", "respect", "notion", "autre", "autre chose",
   "large tree", "paysage", "rapidement, vite", "quickly", "murder",
@@ -933,13 +933,10 @@ for (const [index, fix] of Object.entries(verified27b)) {
   assert.ok(fix.options.includes(fix.meaning));
   assert.ok(fix.example.includes(fix.word));
 }
-assert.equal(data[998].word, "頑",
-  "Question 999 must use the dictionary-confirmed headword 頑");
-assert.equal(data[998].reading, "がん", "Question 999 must retain the verified reading がん");
-assert.match(data[998].meaning, /obstiné|inflexible/,
-  "Question 999 must distinguish 頑 from 意地悪");
-assert.ok(data[998].example.includes("頑として"),
-  "Question 999 example must demonstrate the verified expression 頑として");
+assert.equal(data[998].word, "malveillance, mauvaise volonté",
+  "Question 999 must retain its unresolved source field rather than guess a Japanese headword");
+assert.equal(data[998].reading, "がん", "Question 999 source reading must remain documented");
+assert.ok(hiddenStudentQuestionSet.has(998), "Question 999 must stay out of student-facing exercises until its source is recovered");
 assert.equal(data[20].word, "意地悪", "Question 21 must retain the distinct word 意地悪");
 const verified26 = parseAuditMap("verifiedEntries26");
 assert.equal(verified26["1178"].word, "消する", "Question 1179 must preserve the verified literary verb 消する");
@@ -955,6 +952,10 @@ assert.equal(data[1014].reading, "ぬく", "Question 1015 must use the reading �
 assert.ok(data[1014].example.includes("温（ぬく）"), "Question 1015 example must identify the target kanji");
 assert.equal(data[1014].word, data[923].word,
   "Questions 924 and 1015 are duplicate 温（ぬく） cards and must remain flagged for consolidation");
+assert.ok(!hiddenStudentQuestionSet.has(1014), "Question 1015 温（ぬく） must be restored after dictionary verification");
+assert.equal(data[1014].word, "温", "Question 1015 must retain the verified historical headword 温");
+assert.equal(data[1014].reading, "ぬく", "Question 1015 must retain the verified historical reading ぬく");
+assert.match(data[1014].meaning, /archaïque|péjoratif/i, "Question 1015 must clearly mark the archaic, pejorative register");
 assert.ok(String(data[1349].word).includes("temp_file_"),
   "Question 1350 must remain blocked while its source image is missing");
 assert.equal(data[1349].reading, "たずねる", "Question 1350 reading alone is insufficient to choose the kanji");
@@ -1018,14 +1019,14 @@ const suspiciousWordIndices = data.map((question, index) => index).filter((index
   data[index].word && !/[ぁ-ゖァ-ヺ一-龯々]/u.test(data[index].word) && /[A-Za-zÀ-ÿ]/u.test(data[index].word)
 );
 const unresolvedWordIndices = suspiciousWordIndices.filter((index) => !correctedSourceIndices.has(index));
-assert.deepEqual(unresolvedWordIndices, [1349],
+assert.deepEqual(unresolvedWordIndices, [998, 1349],
   "Only question 1350 (missing source image) should remain unresolved in the Latin/French-only word-field scan");
 assert.equal(originalSuspiciousWordIndices.length, 77,
   "The original source audit baseline for Latin/French-only word fields must remain 77");
-assert.equal(originalSuspiciousWordIndices.length - unresolvedWordIndices.length, 76,
-  "Exactly 76 of the 77 original Latin/French-only word fields must have source-backed corrections");
-assert.deepEqual(suspiciousWordIndices, [1349],
-  "Only question 1350 (missing source image) may remain suspicious after the verified correction to question 999");
+assert.equal(originalSuspiciousWordIndices.length - unresolvedWordIndices.length, 75,
+  "Exactly 75 of the 77 original Latin/French-only word fields must have source-backed corrections");
+assert.deepEqual(suspiciousWordIndices, [998, 1349],
+  "Questions 999 and 1350 must remain suspicious until their original source cards are recovered");
 
 const duplicateExampleMatch = auditFix.match(/const duplicateExampleRepairs = \{([\s\S]*?)\n    \};/);
 assert.ok(duplicateExampleMatch, "Duplicate example repairs are missing");
@@ -1059,9 +1060,9 @@ assert.ok(verified36[1286].fOptions.includes(verified36[1286].meaning));
 assert.equal(new Set(verified36[1286].fOptions).size, 4);
 assert.ok(auditFix.includes('delete reverseOrders[rawIndex]'),
   "Cached reverse-mode choices must be regenerated after the correction of question 1287");
-const unresolvedSemanticIndices = [1115, 1349];
-assert.deepEqual(unresolvedSemanticIndices, [1115, 1349],
-  "Questions 1116 and 1350 require source-backed lexical review");
+const unresolvedSemanticIndices = [998, 1115, 1349];
+assert.deepEqual(unresolvedSemanticIndices, [998, 1115, 1349],
+  "Questions 999, 1116 and 1350 require source-backed lexical review");
 for (const index of unresolvedSemanticIndices) {
   assert.ok(data[index].word && data[index].reading && data[index].meaning,
     "Unresolved question " + (index + 1) + " must remain explicitly documented");
@@ -1167,6 +1168,25 @@ assert.ok(auditFix.includes('hand.example="ずっと探していた本を、よ�
 assert.ok(auditFix.includes('dispute.example="争いは、話し合いで解決したい。"') &&
   auditFix.includes('dispute.exampleFr="Je voudrais résoudre les conflits par le dialogue."'),
   "争い must have a reviewed example and matching French translation");
+
+// Contrôle final des bonnes réponses exactes après application de tous les correctifs.
+for (const [index, question] of data.entries()) {
+  if (hiddenStudentQuestionSet.has(index)) continue;
+  assert.ok(Array.isArray(question.rOptions) && question.rOptions.length === 4,
+    "Visible question " + (index + 1) + " must have four reading choices");
+  assert.ok(question.rOptions.includes(question.reading),
+    "Visible question " + (index + 1) + " must contain its exact correct reading");
+  assert.ok(Array.isArray(question.fOptions) && question.fOptions.length === 4,
+    "Visible question " + (index + 1) + " must have four French choices");
+  assert.ok(question.fOptions.includes(question.meaning),
+    "Visible question " + (index + 1) + " must contain its exact correct French meaning");
+  assert.equal(new Set(question.rOptions).size, 4,
+    "Visible question " + (index + 1) + " reading choices must be distinct");
+  assert.equal(new Set(question.fOptions).size, 4,
+    "Visible question " + (index + 1) + " French choices must be distinct");
+}
+assert.ok(auditFix.includes("La réponse déjà choisie par un élève est conservée"),
+  "Final choice alignment must preserve the student's previously selected answer");
 
 console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, 5 exemples de vocabulaire restaurés, 3 entrées lexicales explicitement bloquées pour vérification de source, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
