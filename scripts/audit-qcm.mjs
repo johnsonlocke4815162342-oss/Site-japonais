@@ -1024,8 +1024,8 @@ assert.equal(originalSuspiciousWordIndices.length, 77,
   "The original source audit baseline for Latin/French-only word fields must remain 77");
 assert.equal(originalSuspiciousWordIndices.length - unresolvedWordIndices.length, 76,
   "Exactly 76 of the 77 original Latin/French-only word fields must have source-backed corrections");
-assert.deepEqual(suspiciousWordIndices, [998, 1349],
-  "Only the two source fields without a verified Japanese word may remain suspicious after corrections");
+assert.deepEqual(suspiciousWordIndices, [1349],
+  "Only question 1350 (missing source image) may remain suspicious after the verified correction to question 999");
 
 const duplicateExampleMatch = auditFix.match(/const duplicateExampleRepairs = \{([\s\S]*?)\n    \};/);
 assert.ok(duplicateExampleMatch, "Duplicate example repairs are missing");
