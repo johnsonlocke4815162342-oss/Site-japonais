@@ -516,12 +516,13 @@ parseScripts(qcm, "QCM");
 new Function(sw);
 new Function(auditFix);
 
-// Les corrections de contenu ne doivent jamais réécrire ou effacer les réponses
-// et résultats déjà enregistrés par les élèves.
-assert.doesNotMatch(auditFix, /results\s*\[[^\]]+\]\s*(?:=|delete)/,
-  "Historical QCM results must not be rewritten by content patches");
-assert.doesNotMatch(auditFix, /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
-  "Historical QCM answers must not be deleted by content patches");
+// Les historiques sont préservés, sauf lorsqu'une réponse correcte est devenue obsolète
+// à la suite d'une modification de lecture ou de sens : dans ce cas, choix et résultat sont
+// réinitialisés ensemble, uniquement pour la question concernée.
+assert.ok(auditFix.includes("if(readingRemoved||meaningRemoved||formerlyCorrectReading||formerlyCorrectMeaning||correctResultNowStale){"),
+  "Only a saved answer invalidated by a changed answer key may be reset");
+assert.ok(auditFix.includes("delete picks[i];") && auditFix.includes("delete results[i];"),
+  "An invalidated historical selection and its result must be reset together");
 
 assert.doesNotMatch(auditFix, /\bpick\.(?:r|f)\s*=(?!=)/,
   "External lexical patches must not rewrite saved answers");
