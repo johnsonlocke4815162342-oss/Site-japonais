@@ -3672,9 +3672,11 @@ if(typeof saveState==="function")saveState();
      resetButton.className="btn secondary";
      resetButton.textContent="↺ Réinitialiser cette question";
      resetButton.title="Effacer uniquement les réponses de la question affichée";
-     const restartButton=doc.getElementById("restartTop");
-     if(restartButton)restartButton.insertAdjacentElement("afterend",resetButton);
-     else questionHead.appendChild(resetButton);
+     resetButton.setAttribute("aria-label","Réinitialiser uniquement cette question");
+     resetButton.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5;align-items:center;justify-content:center;min-height:38px;margin:8px 0;padding:8px 12px;border:1px solid #8b9ab8;border-radius:9px;background:#26344d;color:#fff;font-weight:700;cursor:pointer";
+     const jumpBar=doc.querySelector("#quiz .q-jump-bar");
+     if(jumpBar)jumpBar.insertAdjacentElement("afterend",resetButton);
+     else if(questionHead)questionHead.insertAdjacentElement("afterend",resetButton);
      resetButton.addEventListener("click",()=>{
       const current=Number(index);
       delete picks[current];
@@ -3688,6 +3690,7 @@ if(typeof saveState==="function")saveState();
       render();
       if(typeof syncDropdownLabels==="function")syncDropdownLabels();
       if(typeof updateStats==="function")updateStats();
+      resetButton.style.display="inline-flex";
      });
     }
 
