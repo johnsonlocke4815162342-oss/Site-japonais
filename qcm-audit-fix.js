@@ -36,6 +36,44 @@
     }
 
 
+    // Réinitialisation dédiée au mini-QCM de particules : elle fonctionne même après validation.
+    const particleActions=document.querySelector("#particlesBlock .p-mini-quiz .actions");
+    if(particleActions&&!document.getElementById("pqResetCurrent")){
+     const resetParticle=document.createElement("button");
+     resetParticle.type="button";
+     resetParticle.id="pqResetCurrent";
+     resetParticle.className="btn secondary";
+     resetParticle.textContent="↺ Réinitialiser cette question";
+     resetParticle.title="Effacer uniquement la réponse et le résultat de la particule affichée";
+     particleActions.insertBefore(resetParticle,document.getElementById("pqPrev"));
+     const resetCurrentParticle=()=>{
+      const list=typeof getFilteredPQ==="function"?getFilteredPQ():[];
+      const item=list[pqIdx];
+      if(!item)return;
+      if(pqLocked){
+       const wasCorrect=pqUserAns.join("、")===item.answers.join("、")||(item.alt&&pqUserAns.join("、")===item.alt);
+       pqTotalCount=Math.max(0,pqTotalCount-1);
+       if(wasCorrect)pqOkCount=Math.max(0,pqOkCount-1);
+      }
+      const mainIdx=PARTICLE_INDEX_MAP[item.id];
+      if(typeof mainIdx==="number"){
+       Reflect.deleteProperty(picks,mainIdx);
+       Reflect.deleteProperty(results,mainIdx);
+       if(typeof saveState==="function")saveState();
+       if(typeof updateStats==="function")updateStats();
+      }
+      pqLocked=false;
+      pqUserAns=new Array(item.answers.length).fill("");
+      pqActiveSlot=0;
+      const score=document.getElementById("pqScore");
+      if(score)score.textContent="Score : "+pqOkCount+" / "+pqTotalCount;
+      if(typeof renderParticleQuiz==="function")renderParticleQuiz();
+     };
+     resetParticle.addEventListener("click",resetCurrentParticle);
+     const clearButton=document.getElementById("pqClear");
+     if(clearButton)clearButton.onclick=resetCurrentParticle;
+    }
+
     // Photographier l'ancien état avant toute correction des données.
     // Cela permet de migrer proprement les réponses enregistrées devenues obsolètes.
     const __siteJapanesePreviousState=data.map((q,i)=>({
