@@ -3662,10 +3662,39 @@ if(typeof saveState==="function")saveState();
      }
     });
     if(__siteJapaneseResetCount)console.info("Site japonais : "+__siteJapaneseResetCount+" ancienne(s) réponse(s) réinitialisée(s) après correction.");
+    // Bouton de remise à zéro de la question affichée uniquement.
+    // Les autres questions et leur progression restent intactes.
+    const questionHead=doc.getElementById("quizHead");
+    if(questionHead&&!doc.getElementById("resetCurrentQuestion")){
+     const resetButton=doc.createElement("button");
+     resetButton.type="button";
+     resetButton.id="resetCurrentQuestion";
+     resetButton.className="btn secondary";
+     resetButton.textContent="↺ Réinitialiser cette question";
+     resetButton.title="Effacer uniquement les réponses de la question affichée";
+     const restartButton=doc.getElementById("restartTop");
+     if(restartButton)restartButton.insertAdjacentElement("afterend",resetButton);
+     else questionHead.appendChild(resetButton);
+     resetButton.addEventListener("click",()=>{
+      const current=Number(index);
+      delete picks[current];
+      delete results[current];
+      delete reversePicks[current];
+      delete reverseResults[current];
+      delete optionOrders[current+"_r"];
+      delete optionOrders[current+"_f"];
+      delete reverseOrders[current];
+      saveState();
+      render();
+      if(typeof syncDropdownLabels==="function")syncDropdownLabels();
+      if(typeof updateStats==="function")updateStats();
+     });
+    }
+
     saveState();
     render();
 
-})();
+})(); 
   `;
   doc.body.appendChild(patch);
  }
