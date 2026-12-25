@@ -3749,6 +3749,14 @@ if(typeof saveState==="function")saveState();
       if (readingChanged) delete optionOrders[questionIndex + "_r"];
       if (meaningChanged) delete optionOrders[questionIndex + "_f"];
     });
+    // Correction ciblée : fournir un exemple naturel et complet pour 天性.
+    const tenseiQuestion=data.find(q=>q.word==="天性");
+    if(tenseiQuestion){
+      tenseiQuestion.example="彼は天性のリーダーだと思います。";
+      tenseiQuestion.exampleRomaji="Kare wa tensei no riidaa da to omoimasu.";
+      tenseiQuestion.exampleFr="Je pense qu’il est un meneur né.";
+    }
+
     // Correction ciblée : 喜劇的 signifie « comique, burlesque ».
     // On retire « comique » seul, trop proche et ambigu comme distracteur.
     const kigekitekiQuestion=data.find(q=>q.word==="喜劇的");
