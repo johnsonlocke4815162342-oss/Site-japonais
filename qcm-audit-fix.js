@@ -3596,6 +3596,35 @@ if(typeof saveState==="function")saveState();
       delete optionOrders[rawIndex + "_f"];
     });
 
+    // Compléter les 20 fiches sans exemple repérées pendant l'audit du jeu de données.
+    // Les exemples restent attachés au mot/la phrase exacts et sont affichés après la navigation.
+    const missingExamples = {
+      "病院を訪れる": ["祖母のお見舞いに病院を訪れました。", "Sobo no omimai ni byouin o otozuremashita.", "Je suis allé à l’hôpital rendre visite à ma grand-mère."],
+      "後輩": ["後輩に仕事のやり方を教えました。", "Kouhai ni shigoto no yarikata o oshiemashita.", "J’ai expliqué à mon junior comment faire le travail."],
+      "尊敬": ["私は努力を続ける彼を尊敬しています。", "Watashi wa doryoku o tsuzukeru kare o sonkei shiteimasu.", "Je respecte cet homme qui continue à faire des efforts."],
+      "確かめる": ["出かける前に、窓が閉まっているか確かめてください。", "Dekakeru mae ni, mado ga shimatte iru ka tashikamete kudasai.", "Avant de sortir, vérifiez que la fenêtre est fermée."],
+      "日本語が少し話せる（　　　）。": ["日本語が少し話せるようになった。", "Nihongo ga sukoshi hanaseru you ni natta.", "Je suis devenu capable de parler un peu japonais."],
+      "来月から大阪で働く（　　　）。": ["来月から大阪で働くことになった。", "Raigetsu kara Oosaka de hataraku koto ni natta.", "Il a été décidé que je travaillerais à Osaka à partir du mois prochain."],
+      "この料理を一度食べ（　　　）。": ["この料理を一度食べてみたい。", "Kono ryouri o ichido tabete mitai.", "J’aimerais goûter ce plat au moins une fois."],
+      "電車に乗ろう（　　　）としたが、間に合わなかった。": ["電車に乗ろうとしたが、間に合わなかった。", "Densha ni norou to shita ga, maniawanakatta.", "J’ai essayé de prendre le train, mais je n’ai pas réussi à temps."],
+      "毎日、日本語で日記を書く（　　　）している。": ["毎日、日本語で日記を書くようにしている。", "Mainichi, Nihongo de nikki o kaku you ni shiteiru.", "Je fais en sorte d’écrire un journal en japonais chaque jour."],
+      "最近、漢字が読める（　　　）なった。": ["最近、漢字が読めるようになった。", "Saikin, kanji ga yomeru you ni natta.", "Récemment, je suis devenu capable de lire les kanji."],
+      "会議はオンラインで行う（　　　）なりました。": ["会議はオンラインで行うことになりました。", "Kaigi wa onrain de okonau koto ni narimashita.", "Il a été décidé que la réunion aurait lieu en ligne."],
+      "難しそうですが、まずやっ（　　　）ください。": ["難しそうですが、まずやってみてください。", "Muzukashisou desu ga, mazu yatte mite kudasai.", "Cela semble difficile, mais essayez d’abord."],
+      "彼は何かを言おう（　　　）口を開いた。": ["彼は何かを言おうとして口を開いた。", "Kare wa nanika o iou to shite kuchi o hiraita.", "Il a ouvert la bouche comme s’il allait dire quelque chose."],
+      "忘れない（　　　）、毎晩復習します。": ["忘れないように、毎晩復習します。", "Wasurenai you ni, maiban fukushuu shimasu.", "Je révise chaque soir pour ne pas oublier."],
+      "来年、日本へ留学する（　　　）なった。": ["来年、日本へ留学することになった。", "Rainen, Nihon e ryuugaku suru koto ni natta.", "Il a été décidé que j’étudierais au Japon l’année prochaine."],
+      "新しいアプリを使っ（　　　）けど、便利だった。": ["新しいアプリを使ってみたけど、便利だった。", "Atarashii apuri o tsukatte mita kedo, benri datta.", "J’ai essayé une nouvelle application et elle était pratique."],
+      "子どものころから泳げる（　　　）なりたかった。": ["子どものころから泳げるようになりたかった。", "Kodomo no koro kara oyogeru you ni naritakatta.", "Depuis mon enfance, je voulais devenir capable de nager."],
+      "彼女はドアを開け（　　　）した。": ["彼女はドアを開けようとした。", "Kanojo wa doa o akeyou to shita.", "Elle a essayé d’ouvrir la porte."],
+      "健康のために、毎朝歩く（　　　）しています。": ["健康のために、毎朝歩くようにしています。", "Kenkou no tame ni, maiasa aruku you ni shiteimasu.", "Pour ma santé, je fais en sorte de marcher chaque matin."]
+    };
+    data.forEach(question => {
+      const example = missingExamples[question.word];
+      if (!example || (question.example && question.exampleRomaji && question.exampleFr)) return;
+      [question.example, question.exampleRomaji, question.exampleFr] = example;
+    });
+
     // Garantir que la bonne réponse exacte reste sélectionnable après TOUS les lots de corrections.
     // La réponse déjà choisie par un élève est conservée ; seul un autre choix est remplacé.
     data.forEach((question, questionIndex) => {
