@@ -3839,6 +3839,19 @@ if(typeof saveState==="function")saveState();
     saveState();
     render();
 
+    // Les compteurs du bandeau restent globaux en mode inverse :
+    // renderReverse() affichait auparavant uniquement les résultats du mode inverse,
+    // ce qui faisait varier les nombres selon le mode ouvert.
+    if(typeof renderReverse==="function"&&!window.__siteGlobalReverseStatsWrapped){
+      const __siteOriginalRenderReverse=renderReverse;
+      renderReverse=function(){
+        const value=__siteOriginalRenderReverse.apply(this,arguments);
+        if(typeof updateGlobalStats==="function")updateGlobalStats();
+        return value;
+      };
+      window.__siteGlobalReverseStatsWrapped=true;
+    }
+
     // Reprendre automatiquement la section et la question affichées après actualisation.
     const __resumeKey="site_japonais_resume_v1";
     const __readResume=()=>{try{return JSON.parse(localStorage.getItem(__resumeKey)||"{}");}catch(e){return {};}};
