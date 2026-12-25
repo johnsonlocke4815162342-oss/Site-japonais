@@ -8,8 +8,17 @@
   const patch=doc.createElement('script');
   patch.textContent=`
    (function(){
-    if(window.__siteJapaneseAuditFixV4)return;
-    window.__siteJapaneseAuditFixV4=true;
+    if(window.__siteJapaneseAuditFixV5)return;
+    window.__siteJapaneseAuditFixV5=true;
+
+    // Photographier l'ancien état avant toute correction des données.
+    // Cela permet de migrer proprement les réponses enregistrées devenues obsolètes.
+    const __siteJapanesePreviousState=data.map((q,i)=>({
+     reading:q.reading,
+     meaning:q.meaning,
+     pick:picks[i]?{...picks[i]}:null,
+     result:Object.prototype.hasOwnProperty.call(results,i)?results[i]:undefined
+    }));
 
     data.forEach((q,i)=>{
      if(!Array.isArray(q.fOptions)||!q.fOptions.length)return;
@@ -3613,6 +3622,32 @@ if(typeof saveState==="function")saveState();
       if (readingChanged) delete optionOrders[questionIndex + "_r"];
       if (meaningChanged) delete optionOrders[questionIndex + "_f"];
     });
+    // Migration ciblée des réponses sauvegardées touchées par une correction.
+    // Une réponse auparavant juste n'est jamais laissée affichée comme fausse après changement
+    // de lecture/sens : seule cette tentative devenue obsolète est réinitialisée.
+    let __siteJapaneseResetCount=0;
+    __siteJapanesePreviousState.forEach((previous,i)=>{
+     const question=data[i];
+     if(!question||question.isParticle)return;
+     const changed=previous.reading!==question.reading||previous.meaning!==question.meaning;
+     if(!changed)return;
+     const selected=previous.pick||{};
+     const readingRemoved=!!selected.r&&!(question.rOptions||[]).includes(selected.r);
+     const meaningRemoved=!!selected.f&&!(question.fOptions||[]).includes(selected.f);
+     const formerlyCorrectReading=!!selected.r&&selected.r===previous.reading&&selected.r!==question.reading;
+     const formerlyCorrectMeaning=!!selected.f&&selected.f===previous.meaning&&selected.f!==question.meaning;
+     const correctResultNowStale=previous.result===true&&(
+      (selected.r&&selected.r!==question.reading)||(selected.f&&selected.f!==question.meaning)
+     );
+     if(readingRemoved||meaningRemoved||formerlyCorrectReading||formerlyCorrectMeaning||correctResultNowStale){
+      delete picks[i];
+      delete results[i];
+      delete optionOrders[i+"_r"];
+      delete optionOrders[i+"_f"];
+      __siteJapaneseResetCount++;
+     }
+    });
+    if(__siteJapaneseResetCount)console.info("Site japonais : "+__siteJapaneseResetCount+" ancienne(s) réponse(s) réinitialisée(s) après correction.");
     saveState();
     render();
 
