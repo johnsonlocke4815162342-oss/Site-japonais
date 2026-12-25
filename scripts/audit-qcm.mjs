@@ -258,7 +258,7 @@ if (meaningWithValue) {
   meaningWithValue.fOptions = ["avoir du sens", "être sans importance", "être ordinaire", "être inutile"];
 }
 // Entrées masquées aux élèves par qcm-audit-fix.js (index zéro-based).
-const hiddenStudentQuestionIndices = [482, 745, 998, 1035, 1115, 1346, 1349];
+const hiddenStudentQuestionIndices = [482, 745, 934, 998, 1035, 1040, 1060, 1115, 1192, 1198, 1199, 1200, 1223, 1330, 1332, 1346, 1349, 1390];
 const hiddenStudentQuestionSet = new Set(hiddenStudentQuestionIndices);
 // La forme classique 忘る est corrigée directement, hors des lots d'objets.
 if (data[996]) Object.assign(data[996], {
@@ -287,7 +287,7 @@ assert.deepEqual(genericFrenchIndices, [],
   "No generic template French translation may remain on visible example cards");
 const visibleGenericExampleIndices = originalGenericExampleIndices
   .filter(index => !hiddenStudentQuestionSet.has(index));
-assert.equal(visibleGenericExampleIndices.length, 517,
+assert.equal(visibleGenericExampleIndices.length, 506,
   "Exactly 512 generic source examples must be repaired and visible to students");
 for (const index of visibleGenericExampleIndices) {
   const question = data[index];
@@ -298,7 +298,7 @@ for (const index of visibleGenericExampleIndices) {
   assert.ok(typeof question.exampleFr === "string" && question.exampleFr.trim(),
     "Question " + (index + 1) + " replacement example needs French");
 }
-assert.equal(hiddenStudentQuestionIndices.length, 7);
+assert.equal(hiddenStudentQuestionIndices.length, 18);
 const emptyExampleIndices = data.map((question, index) => ({ question, index }))
   .filter(({ question }) => !String(question.example || "").trim())
   .map(({ index }) => index);
@@ -316,10 +316,10 @@ const suspiciousVisibleWordIndices = visibleQuestions.map((question, index) => (
   .map(({index}) => index);
 assert.deepEqual(suspiciousVisibleWordIndices, [],
   "No visible vocabulary card may use a Latin/French gloss instead of its Japanese headword");
-assert.equal(visibleQuestions.length, 1444,
-  "Exactly 1,444 source questions must remain visible to students");
+assert.equal(visibleQuestions.length, 1433,
+  "Exactly 1,433 source questions must remain visible to students");
 const visibleExampleQuestions = visibleQuestions.filter(question => String(question.example || "").trim());
-assert.equal(visibleExampleQuestions.length, 1429,
+assert.equal(visibleExampleQuestions.length, 1418,
   "All but the fifteen grammar sentence-completion prompts must have a separate example");
 for (const question of visibleExampleQuestions) {
   assert.ok(String(question.exampleRomaji || "").trim(),
@@ -331,8 +331,8 @@ for (const index of hiddenStudentQuestionIndices) {
   assert.ok(data[index], "Hidden source entry " + (index + 1) + " must still exist");
 }
 assert.deepEqual(hiddenStudentQuestionIndices.filter(index => index !== 1346),
-  [482, 745, 998, 1035, 1115, 1349],
-  "All temporarily excluded entries must be excluded from student-facing exercises");
+  [482, 745, 934, 998, 1035, 1040, 1060, 1115, 1192, 1198, 1199, 1200, 1223, 1330, 1332, 1349, 1390],
+  "All excluded adult, slang, aggressive or unresolved entries must stay out of standard exercises");
 const particleQuiz = extractArray(qcm, "PARTICLE_QUIZ");
 const particleFixMatch = /const particleQuestionFixes=(\{[\s\S]*?\});/.exec(auditFix);
 assert.ok(particleFixMatch, "Particle question corrections must be declared in the iframe patch");
@@ -1145,6 +1145,13 @@ for (const word of ["其れな", "ガチ", "ガチ勢", "ガチで"]) {
   assert.ok(slangBlock[1].includes('word:"' + word + '"'),
     "Dedicated slang section is missing " + word);
 }
+assert.equal((slangBlock[1].match(/word:/g) || []).length, 11,
+  "The dedicated slang section must contain the four original entries and seven additional reviewed expressions");
+for (const word of ["チャリ", "早よ", "ろくでなし", "どの立ち位置だよ？", "余計わからんかった", "誤解されるかもしれないね", "くたばれ"]) {
+  assert.ok(slangBlock[1].includes('word:"' + word + '"'), "Dedicated slang section is missing " + word);
+}
+assert.ok(auditFix.includes("new Set([482, 745, 934, 998, 1035, 1040, 1060, 1115, 1192, 1198, 1199, 1200, 1223, 1330, 1332, 1346, 1349, 1390])"),
+  "Slang and sensitive entries must be excluded from standard QCM questions");
 assert.ok(index.includes('id="slangScreen"') && index.includes("data-open-slang"),
   "Slang must be reachable from the home screen");
 assert.ok(auditFix.includes('const slangWords=["それな","ガチ","ガチ勢","ガチで"]'),
