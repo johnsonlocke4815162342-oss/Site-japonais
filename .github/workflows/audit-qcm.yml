@@ -1,0 +1,20 @@
+name: Site japonais — contrôles QA
+
+on:
+  pull_request:
+    branches: [import-site-html]
+  push:
+    branches: ['**']
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier le QCM et les scripts
+        run: node scripts/audit-qcm.mjs
