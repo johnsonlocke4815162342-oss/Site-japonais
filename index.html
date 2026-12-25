@@ -604,6 +604,12 @@ appFrame.addEventListener('load',()=>{
  }catch(e){}
 });
 
+// Si l’iframe était déjà chargée avant l’installation du gestionnaire,
+// déclencher une initialisation immédiate des furigana et des correctifs liés.
+if(appFrame.contentDocument && appFrame.contentDocument.readyState==='complete'){
+ appFrame.dispatchEvent(new Event('load'));
+}
+
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
 </body>
