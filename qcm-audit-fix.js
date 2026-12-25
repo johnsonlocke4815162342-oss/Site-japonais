@@ -3264,9 +3264,9 @@ if(typeof saveState==="function")saveState();
     });
     if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      // Exclure temporairement sept entrées du parcours élève :
+      // Exclure temporairement dix-huit entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
-      const hiddenIndices = new Set([482, 745, 998, 1035, 1115, 1346, 1349]);
+      const hiddenIndices = new Set([482, 745, 934, 998, 1035, 1040, 1060, 1115, 1192, 1198, 1199, 1200, 1223, 1330, 1332, 1346, 1349, 1390]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
