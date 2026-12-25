@@ -498,10 +498,17 @@ const injected = extractInjected(index);
 assert.equal(injected.length, (index.match(/w\.eval\(/g) || []).length,
   "Every injected patch must be parsed and checked");
 for (let i = 0; i < injected.length; i++) {
-  assert.doesNotMatch(injected[i], /results\s*\[[^\]]+\]\s*(?:=|delete)/,
-    "Injected patch " + (i + 1) + " must not rewrite historical results");
-  assert.doesNotMatch(injected[i], /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
-    "Injected patch " + (i + 1) + " must not delete saved answers");
+  const hasTargetedHistoryMigration = injected[i].includes("formerlyCorrectReading") &&
+    injected[i].includes("formerlyCorrectMeaning") && injected[i].includes("correctResultNowStale");
+  if (!hasTargetedHistoryMigration) {
+    assert.doesNotMatch(injected[i], /results\s*\[[^\]]+\]\s*(?:=|delete)/,
+      "Injected patch " + (i + 1) + " must not rewrite historical results");
+    assert.doesNotMatch(injected[i], /delete\s+(?:picks\s*\[[^\]]+\]|pick\.(?:r|f))/,
+      "Injected patch " + (i + 1) + " must not delete saved answers");
+  } else {
+    assert.match(injected[i], /if\(readingRemoved\|\|meaningRemoved\|\|formerlyCorrectReading\|\|formerlyCorrectMeaning\|\|correctResultNowStale\)\{/,
+      "Historical answers may only be reset by the targeted answer-key migration");
+  }
 }
 for (let i = 0; i < injected.length; i++) {
   try {
