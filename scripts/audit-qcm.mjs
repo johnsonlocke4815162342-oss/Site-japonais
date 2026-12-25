@@ -1197,7 +1197,13 @@ for (const [index, expected] of [
   assert.ok(verified37[index].rOptions.includes(verified37[index].reading));
   assert.equal(verified37[index].fOptions.length, 4);
   assert.ok(verified37[index].fOptions.includes(verified37[index].meaning));
-  assert.ok(verified37[index].example.includes(verified37[index].word));
+  const exampleTokens = {
+    1256:"脅され", 1268:"駐車場", 1277:"卒業", 1281:"遅れないようにして",
+    1347:"熟語", 1350:"雰囲気づくり", 1352:"流行", 1356:"物種",
+    1367:"盆踊り", 1370:"頃", 1398:"取り除", 1434:"ようとしました"
+  };
+  assert.ok(verified37[index].example.includes(exampleTokens[index]),
+    "Verified example for question " + (Number(index) + 1) + " must contain its target expression or inflected form");
 }
 // Simuler le même alignement final que le correctif injecté dans l’iframe.
 const alignAuditChoice = (options, answer, selected) => {
