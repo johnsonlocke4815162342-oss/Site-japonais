@@ -24,6 +24,7 @@
      if(jumpBar)jumpBar.insertAdjacentElement("afterend",resetButton);
      else questionHead.insertAdjacentElement("afterend",resetButton);
      resetButton.addEventListener("click",()=>{
+      if(!window.confirm("Recommencer cette question ? Ta réponse et son résultat seront effacés. Ta progression sur les autres questions sera conservée."))return;
       const current=Number(index);
       Reflect.deleteProperty(picks,current); Reflect.deleteProperty(results,current);
       Reflect.deleteProperty(reversePicks,current); Reflect.deleteProperty(reverseResults,current);
@@ -50,6 +51,7 @@
       const list=typeof getFilteredPQ==="function"?getFilteredPQ():[];
       const item=list[pqIdx];
       if(!item)return;
+      if(!window.confirm("Recommencer cette question de particules ? Ta réponse et son résultat seront effacés."))return;
       if(pqLocked){
        const wasCorrect=pqUserAns.join("、")===item.answers.join("、")||(item.alt&&pqUserAns.join("、")===item.alt);
        pqTotalCount=Math.max(0,pqTotalCount-1);
@@ -59,6 +61,8 @@
       if(typeof mainIdx==="number"){
        Reflect.deleteProperty(picks,mainIdx);
        Reflect.deleteProperty(results,mainIdx);
+       Reflect.deleteProperty(optionOrders,mainIdx+"_r");
+       Reflect.deleteProperty(optionOrders,mainIdx+"_f");
        if(typeof saveState==="function")saveState();
        if(typeof updateStats==="function")updateStats();
       }
@@ -72,6 +76,37 @@
      resetParticle.addEventListener("click",resetCurrentParticle);
      const clearButton=document.getElementById("pqClear");
      if(clearButton)clearButton.onclick=resetCurrentParticle;
+    }
+
+    // Couleur distincte des furigana : fonctionne sur tous les ruby/rt présents dans les blocs.
+    if(!document.getElementById("siteFuriganaColor")){
+     const style=document.createElement("style");style.id="siteFuriganaColor";
+     style.textContent="ruby rt, rt{color:#70c7ff!important;font-weight:600!important;font-size:.68em!important;}";
+     document.head.appendChild(style);
+    }
+
+    // Mélanger la palette de particules à chaque affichage, sans modifier la réponse attendue.
+    if(typeof renderParticleQuiz==="function"&&!window.__siteParticleShuffleWrapped){
+     const originalParticleRender=renderParticleQuiz;
+     renderParticleQuiz=function(){
+      for(let i=PARTICLE_KEYS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[PARTICLE_KEYS[i],PARTICLE_KEYS[j]]=[PARTICLE_KEYS[j],PARTICLE_KEYS[i]];}
+      return originalParticleRender();
+     };
+     window.__siteParticleShuffleWrapped=true;
+    }
+
+    // Le mini-QCM de classe utilise aussi une nouvelle disposition après réinitialisation.
+    const classActions=document.querySelector("#classBlock .actions");
+    if(classActions&&!document.getElementById("classResetCurrent")){
+     const classReset=document.createElement("button");classReset.type="button";classReset.id="classResetCurrent";
+     classReset.className="btn secondary";classReset.textContent="↺ Recommencer cette question";
+     classActions.insertBefore(classReset,classActions.firstChild);
+     classReset.addEventListener("click",()=>{
+      if(!window.confirm("Recommencer cette question ? Ta réponse sera effacée, sans toucher aux autres questions."))return;
+      Reflect.deleteProperty(classPicks,classIndex);Reflect.deleteProperty(classResults,classIndex);
+      Reflect.deleteProperty(classOptionOrders,classIndex+"_r");Reflect.deleteProperty(classOptionOrders,classIndex+"_f");
+      saveClass();renderClass();
+     });
     }
 
     // Photographier l'ancien état avant toute correction des données.
