@@ -1177,12 +1177,14 @@ assert.ok(auditFix.includes('dispute.example="争いは、話し合いで解決�
   "争い must have a reviewed example and matching French translation");
 
 const verified37 = parseAuditMap("verifiedEntries37");
-assert.equal(Object.keys(verified37).length, 29, "Verified lexical/grammar batch 37 must contain 29 entries");
+assert.equal(Object.keys(verified37).length, 31, "Verified lexical/grammar batch 37 must contain 31 entries");
 for (const [rawIndex, fix] of Object.entries(verified37)) {
   const question = data[Number(rawIndex)];
   assert.ok(question, "Verified question " + (Number(rawIndex) + 1) + " must exist");
   Object.assign(question, fix);
 }
+assert.equal(verified37[1292].isGrammar, true, "Question 1293 ようにする must be classified as grammar");
+assert.equal(verified37[1293].isGrammar, true, "Question 1294 ようとする must be classified as grammar");
 for (const [index, expected] of [
   [1256, ["脅される", "おどされる", "être menacé, subir des menaces"]],
   [1268, ["駐車場", "ちゅうしゃじょう", "parking, aire de stationnement"]],
