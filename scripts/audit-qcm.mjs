@@ -1254,8 +1254,45 @@ for (const [index, question] of data.entries()) {
   assert.equal(new Set(question.fOptions).size, 4,
     "Visible question " + (index + 1) + " French choices must be distinct");
 }
-assert.ok(auditFix.includes("La réponse déjà choisie par un élève est conservée"),
-  "Final choice alignment must preserve the student's previously selected answer");
+assert.ok(auditFix.includes("const __siteJapanesePreviousState=data.map((q,i)=>({"),
+  "The QCM patch must snapshot existing answers before modifying question data");
+assert.ok(auditFix.includes("window.__siteJapaneseAuditFixV5"),
+  "The QCM patch must use a new version marker so the migration runs for existing users");
+assert.ok(auditFix.includes("formerlyCorrectReading") &&
+  auditFix.includes("formerlyCorrectMeaning") &&
+  auditFix.includes("correctResultNowStale"),
+  "Previously correct saved answers must be reset only when their answer key has changed");
+assert.ok(auditFix.includes("delete picks[i];") && auditFix.includes("delete results[i];"),
+  "Obsolete saved selections and their matching result must be reset together");
+assert.ok(auditFix.includes("delete optionOrders[i+\"_r\"]") &&
+  auditFix.includes("delete optionOrders[i+\"_f\"]"),
+  "Resetting a stale answer must also clear its shuffled choice order");
+
+// Regression simulation: Q999 had a saved correct answer that no longer matches its corrected key.
+const shouldResetHistoricalAnswer = (previous, current) => {
+  const changed = previous.reading !== current.reading || previous.meaning !== current.meaning;
+  if (!changed || current.isParticle) return false;
+  const selected = previous.pick || {};
+  const readingRemoved = !!selected.r && !(current.rOptions || []).includes(selected.r);
+  const meaningRemoved = !!selected.f && !(current.fOptions || []).includes(selected.f);
+  const formerlyCorrectReading = !!selected.r && selected.r === previous.reading && selected.r !== current.reading;
+  const formerlyCorrectMeaning = !!selected.f && selected.f === previous.meaning && selected.f !== current.meaning;
+  const correctResultNowStale = previous.result === true &&
+    ((selected.r && selected.r !== current.reading) || (selected.f && selected.f !== current.meaning));
+  return readingRemoved || meaningRemoved || formerlyCorrectReading || formerlyCorrectMeaning || correctResultNowStale;
+};
+assert.equal(shouldResetHistoricalAnswer(
+  {reading:"がん",meaning:"ancienne définition anglaise",pick:{r:"がん",f:"ancienne définition anglaise"},result:true},
+  {reading:"いじわる",meaning:"méchanceté",rOptions:["いじわる","いじわるい","いじる","いしわる"],fOptions:["méchanceté","gentillesse","politesse","honnêteté"]}
+), true, "Q999's old correct saved answer must be reset after its answer key changes");
+assert.equal(shouldResetHistoricalAnswer(
+  {reading:"ねこ",meaning:"chat",pick:{r:"いぬ",f:"chien"},result:false},
+  {reading:"ねこ",meaning:"chat",rOptions:["ねこ","いぬ","うま","うさぎ"],fOptions:["chat","chien","cheval","lapin"]}
+), false, "Un ancien mauvais choix toujours présent doit remain historical");
+assert.equal(shouldResetHistoricalAnswer(
+  {reading:"に、を",meaning:"Je remets le devoir au professeur.",pick:{r:"に、を",f:"Je remets le devoir au professeur."},result:true},
+  {reading:"に、を",meaning:"Je remets le devoir au professeur.",rOptions:["に、を","を、に","が、を","へ、を"],fOptions:["Je remets le devoir au professeur."],isParticle:true}
+), false, "Particle quiz state must not be touched by the main QCM migration");
 
 console.log("QA OK — " + data.length + " questions, " + definitionsInserted + " définitions françaises réinsérées, 5 exemples de vocabulaire restaurés, 3 entrées lexicales explicitement bloquées pour vérification de source, lectures correctes présentes, quatre choix distincts, " +
   injected.length + " scripts injectés, manifest JSON valide, service worker et scripts correctifs syntaxiquement valides, aucun ID HTML dupliqué.");
