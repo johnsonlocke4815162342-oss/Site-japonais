@@ -1169,6 +1169,36 @@ assert.ok(auditFix.includes('dispute.example="争いは、話し合いで解決�
   auditFix.includes('dispute.exampleFr="Je voudrais résoudre les conflits par le dialogue."'),
   "争い must have a reviewed example and matching French translation");
 
+const verified37 = parseAuditMap("verifiedEntries37");
+assert.equal(Object.keys(verified37).length, 29, "Verified lexical/grammar batch 37 must contain 29 entries");
+for (const [rawIndex, fix] of Object.entries(verified37)) {
+  const question = data[Number(rawIndex)];
+  assert.ok(question, "Verified question " + (Number(rawIndex) + 1) + " must exist");
+  Object.assign(question, fix);
+}
+for (const [index, expected] of [
+  [1256, ["脅される", "おどされる", "être menacé, subir des menaces"]],
+  [1268, ["駐車場", "ちゅうしゃじょう", "parking, aire de stationnement"]],
+  [1277, ["卒業", "そつぎょう", "fin des études ; obtention d’un diplôme"]],
+  [1281, ["遅れないようにして", "おくれないようにして", "faire en sorte de ne pas être en retard"]],
+  [1347, ["熟語", "じゅくご", "mot composé ; expression composée ; idiome"]],
+  [1350, ["雰囲気づくり", "ふんいきづくり", "création d’une ambiance, création d’une atmosphère"]],
+  [1352, ["流行", "りゅうこう", "mode, tendance ; épidémie (selon le contexte)"]],
+  [1356, ["物種", "ものだね", "origine, source ; graine, semence"]],
+  [1367, ["盆踊り", "ぼんおどり", "danse traditionnelle du Bon (fête estivale japonaise)"]],
+  [1370, ["頃", "ころ", "vers, aux alentours de ; à l’époque de"]],
+  [1398, ["取り除く", "とりのぞく", "enlever, retirer, éliminer"]],
+  [1434, ["ようとする／ようとした", "ようとする／ようとした", "essayer de faire ; être sur le point de faire"]]
+]) {
+  assert.equal(verified37[index].word, expected[0]);
+  assert.equal(verified37[index].reading, expected[1]);
+  assert.equal(verified37[index].meaning, expected[2]);
+  assert.equal(verified37[index].rOptions.length, 4);
+  assert.ok(verified37[index].rOptions.includes(verified37[index].reading));
+  assert.equal(verified37[index].fOptions.length, 4);
+  assert.ok(verified37[index].fOptions.includes(verified37[index].meaning));
+  assert.ok(verified37[index].example.includes(verified37[index].word));
+}
 // Simuler le même alignement final que le correctif injecté dans l’iframe.
 const alignAuditChoice = (options, answer, selected) => {
   const next = Array.isArray(options) ? options.slice(0, 4) : [];
