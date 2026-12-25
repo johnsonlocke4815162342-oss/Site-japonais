@@ -3622,6 +3622,20 @@ if(typeof saveState==="function")saveState();
       if (readingChanged) delete optionOrders[questionIndex + "_r"];
       if (meaningChanged) delete optionOrders[questionIndex + "_f"];
     });
+    // Correction ciblée : 喜劇的 signifie « comique, burlesque ».
+    // On retire « comique » seul, trop proche et ambigu comme distracteur.
+    const kigekitekiQuestion=data.find(q=>q.word==="喜劇的");
+    if(kigekitekiQuestion){
+     kigekitekiQuestion.meaning="comique, burlesque";
+     kigekitekiQuestion.fOptions=[
+      "comique, burlesque",
+      "tragique, dramatique",
+      "sérieux, solennel",
+      "réaliste, fidèle"
+     ];
+     delete optionOrders[data.indexOf(kigekitekiQuestion)+"_f"];
+    }
+
     // Migration ciblée des réponses sauvegardées touchées par une correction.
     // Une réponse auparavant juste n'est jamais laissée affichée comme fausse après changement
     // de lecture/sens : seule cette tentative devenue obsolète est réinitialisée.
