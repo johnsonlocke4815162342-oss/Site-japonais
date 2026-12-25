@@ -81,7 +81,7 @@
     // Couleur distincte des furigana : fonctionne sur tous les ruby/rt présents dans les blocs.
     if(!document.getElementById("siteFuriganaColor")){
      const style=document.createElement("style");style.id="siteFuriganaColor";
-     style.textContent="ruby rt, rt{color:#70c7ff!important;font-weight:600!important;font-size:.68em!important;}";
+     style.textContent="ruby rt, rt{color:#ff9800!important;font-weight:600!important;font-size:.68em!important;}";
      document.head.appendChild(style);
     }
 
