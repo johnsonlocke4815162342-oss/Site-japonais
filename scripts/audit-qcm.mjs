@@ -1200,7 +1200,7 @@ for (const [index, expected] of [
   const exampleTokens = {
     1256:"脅され", 1268:"駐車場", 1277:"卒業", 1281:"遅れないようにして",
     1347:"熟語", 1350:"雰囲気づくり", 1352:"流行", 1356:"物種",
-    1367:"盆踊り", 1370:"頃", 1398:"取り除", 1434:"ようとしました"
+    1367:"盆踊り", 1370:"頃", 1398:"取り除", 1434:"おうとしました"
   };
   assert.ok(verified37[index].example.includes(exampleTokens[index]),
     "Verified example for question " + (Number(index) + 1) + " must contain its target expression or inflected form");
