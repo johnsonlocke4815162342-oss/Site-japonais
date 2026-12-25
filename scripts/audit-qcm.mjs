@@ -1169,6 +1169,30 @@ assert.ok(auditFix.includes('dispute.example="争いは、話し合いで解決�
   auditFix.includes('dispute.exampleFr="Je voudrais résoudre les conflits par le dialogue."'),
   "争い must have a reviewed example and matching French translation");
 
+// Simuler le même alignement final que le correctif injecté dans l’iframe.
+const alignAuditChoice = (options, answer, selected) => {
+  const next = Array.isArray(options) ? options.slice(0, 4) : [];
+  while (next.length < 4) next.push("");
+  if (!answer || next.includes(answer)) return next;
+  let replaceIndex = -1;
+  for (let i = next.length - 1; i >= 0; i--) {
+    if (next[i] !== selected && next[i] !== answer) { replaceIndex = i; break; }
+  }
+  if (replaceIndex < 0) replaceIndex = next.length - 1;
+  next[replaceIndex] = answer;
+  return next;
+};
+const sampleSelectedChoices = ["ancien choix 1", "ancien choix 2", "ancien choix 3", "réponse déjà choisie"];
+const sampleAlignedChoices = alignAuditChoice(sampleSelectedChoices, "bonne réponse exacte", "réponse déjà choisie");
+assert.ok(sampleAlignedChoices.includes("réponse déjà choisie"),
+  "The final choice alignment must preserve an existing student selection");
+assert.ok(sampleAlignedChoices.includes("bonne réponse exacte"),
+  "The final choice alignment must insert the exact answer");
+assert.equal(sampleAlignedChoices.length, 4);
+for (const [index, question] of data.entries()) {
+  question.rOptions = alignAuditChoice(question.rOptions, question.reading, null);
+  question.fOptions = alignAuditChoice(question.fOptions, question.meaning, null);
+}
 // Contrôle final des bonnes réponses exactes après application de tous les correctifs.
 for (const [index, question] of data.entries()) {
   if (hiddenStudentQuestionSet.has(index)) continue;
