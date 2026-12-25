@@ -896,7 +896,6 @@
       985: { word: "盗む", reading: "ぬすむ", meaning: "voler, dérober", rOptions: ["ぬすむ", "ぬく", "ぬすめる", "ぬすんだ"], example: "人の物を盗んではいけません。", exampleRomaji: "Hito no mono o nusunde wa ikemasen.", exampleFr: "Il ne faut pas voler les affaires d’autrui." },
       993: { word: "割と", reading: "わりと", meaning: "relativement, plutôt, assez", rOptions: ["わりと", "わりに", "わりとい", "わると"], example: "この店は割と安いです。", exampleRomaji: "Kono mise wa warito yasui desu.", exampleFr: "Ce magasin est plutôt bon marché." },
       666: { word: "家元", reading: "いえもと", meaning: "chef d’une école traditionnelle, maître d’une lignée artistique", rOptions: ["いえもと", "いえのもと", "いえも", "かもと"], example: "茶道の家元が伝統を守っている。", exampleRomaji: "Sadō no iemoto ga dentō o mamotte iru.", exampleFr: "Le maître de l’école de thé préserve la tradition." },
-      998: { word: "頑", reading: "がん", meaning: "obstiné, inflexible (notamment dans 頑として)", rOptions: ["がん", "かん", "がんじょう", "がんこ"], example: "彼は頑として意見を変えなかった。", exampleRomaji: "Kare wa gan to shite iken o kaenakatta.", exampleFr: "Il a obstinément refusé de changer d’avis." },
       1014: { word: "温", reading: "ぬく", meaning: "idiot, imbécile (terme archaïque et péjoratif, à reconnaître plutôt qu’à employer)", rOptions: ["ぬく", "ぬくい", "ぬくみ", "ぬける"], example: "古い辞書には「温（ぬく）」という語が載っている。", exampleRomaji: "Furui jisho ni wa “nuku” to iu go ga notte iru.", exampleFr: "Un ancien dictionnaire répertorie le mot 温 (nuku)." },
       954: { word: "世界", meaning: "monde, société, univers ; mondial" },
       956: { word: "家", meaning: "maison, foyer ; famille, lignée" },
@@ -977,7 +976,6 @@
       985: ["voler, dérober", "emprunter, prendre à prêt", "rendre, restituer", "protéger, garder"],
       993: ["relativement, plutôt, assez", "absolument, certainement", "rarement, à peine", "immédiatement, tout de suite"],
       666: ["chef d’une école traditionnelle, maître d’une lignée artistique", "membre d’une famille ordinaire", "propriétaire d’une maison", "responsable d’une entreprise"],
-      998: ["obstiné, inflexible (notamment dans 頑として)", "malicieux, méchant", "indifférent", "souple, conciliant"],
       1014: ["idiot, imbécile (terme archaïque et péjoratif)", "personne très intelligente", "personne timide", "personne généreuse"],
       954: ["monde, société, univers ; mondial", "époque, siècle", "région, quartier", "nature, environnement"],
       956: ["maison, foyer ; famille, lignée", "bureau, entreprise", "école, classe", "magasin, commerce"],
@@ -3266,9 +3264,9 @@ if(typeof saveState==="function")saveState();
     });
     if (!window.__siteJapaneseStudentSafeHide && Array.isArray(data)) {
       window.__siteJapaneseStudentSafeHide = true;
-      // Exclure temporairement six entrées du parcours élève :
+      // Exclure temporairement sept entrées du parcours élève :
       // cartes lexicales ambiguës ou corrompues, ainsi que des entrées réservées aux adultes.
-      const hiddenIndices = new Set([482, 745, 1035, 1115, 1346, 1349]);
+      const hiddenIndices = new Set([482, 745, 998, 1035, 1115, 1346, 1349]);
       hiddenIndices.forEach((hiddenIndex) => {
         if (data[hiddenIndex]) data[hiddenIndex].excludedForStudents = true;
       });
@@ -3545,6 +3543,33 @@ if(typeof saveState==="function")saveState();
     Object.entries(duplicateExampleRepairs).forEach(([rawIndex, fix]) => {
       const question = data[Number(rawIndex)];
       if (question) Object.assign(question, fix);
+    });
+
+    // Garantir que la bonne réponse exacte reste sélectionnable après TOUS les lots de corrections.
+    // La réponse déjà choisie par un élève est conservée ; seul un autre choix est remplacé.
+    data.forEach((question, questionIndex) => {
+      const alignCorrectOption = (field, answer, selected) => {
+        if (!answer) return false;
+        const options = Array.isArray(question[field]) ? question[field].slice(0, 4) : [];
+        while (options.length < 4) options.push("");
+        if (options.includes(answer)) return false;
+        let replaceIndex = -1;
+        for (let i = options.length - 1; i >= 0; i--) {
+          if (options[i] !== selected && options[i] !== answer) {
+            replaceIndex = i;
+            break;
+          }
+        }
+        if (replaceIndex < 0) replaceIndex = options.length - 1;
+        options[replaceIndex] = answer;
+        question[field] = options;
+        return true;
+      };
+      const pick = picks[questionIndex] || {};
+      const readingChanged = alignCorrectOption("rOptions", question.reading, pick.r);
+      const meaningChanged = alignCorrectOption("fOptions", question.meaning, pick.f);
+      if (readingChanged) delete optionOrders[questionIndex + "_r"];
+      if (meaningChanged) delete optionOrders[questionIndex + "_f"];
     });
     saveState();
     render();
