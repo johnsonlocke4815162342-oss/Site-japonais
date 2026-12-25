@@ -3749,6 +3749,14 @@ if(typeof saveState==="function")saveState();
       if (readingChanged) delete optionOrders[questionIndex + "_r"];
       if (meaningChanged) delete optionOrders[questionIndex + "_f"];
     });
+    // Ajouter un exemple complet et naturel à la fiche 所持.
+    const shojiQuestion=data.find(q=>q.word==="所持");
+    if(shojiQuestion){
+      shojiQuestion.example="私は有効なパスポートを所持しています。";
+      shojiQuestion.exampleRomaji="Watashi wa yūkō na pasupōto o shoji shite imasu.";
+      shojiQuestion.exampleFr="Je possède un passeport en cours de validité.";
+    }
+
     // Correction ciblée : fournir un exemple naturel et complet pour 天性.
     const tenseiQuestion=data.find(q=>q.word==="天性");
     if(tenseiQuestion){
