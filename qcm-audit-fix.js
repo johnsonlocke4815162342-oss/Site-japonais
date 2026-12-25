@@ -11,24 +11,24 @@
     if(window.__siteJapaneseAuditFixV5)return;
     window.__siteJapaneseAuditFixV5=true;
     // Ajouter le bouton dès le début : une erreur dans un autre correctif ne doit pas le masquer.
-    const questionHead=doc.getElementById("quizHead");
-    if(questionHead&&!doc.getElementById("resetCurrentQuestion")){
-     const resetButton=doc.createElement("button");
+    const questionHead=document.getElementById("quizHead");
+    if(questionHead&&!document.getElementById("resetCurrentQuestion")){
+     const resetButton=document.createElement("button");
      resetButton.type="button";
      resetButton.id="resetCurrentQuestion";
      resetButton.textContent="↺ Réinitialiser cette question";
      resetButton.title="Effacer uniquement les réponses de la question affichée";
      resetButton.setAttribute("aria-label","Réinitialiser uniquement la question affichée");
      resetButton.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5;align-items:center;justify-content:center;min-height:38px;margin:8px 0;padding:8px 12px;border:1px solid #8b9ab8;border-radius:9px;background:#26344d;color:#fff;font-weight:700;cursor:pointer";
-     const jumpBar=doc.querySelector("#quiz .q-jump-bar");
+     const jumpBar=document.querySelector("#quiz .q-jump-bar");
      if(jumpBar)jumpBar.insertAdjacentElement("afterend",resetButton);
      else questionHead.insertAdjacentElement("afterend",resetButton);
      resetButton.addEventListener("click",()=>{
       const current=Number(index);
-      delete picks[current]; delete results[current];
-      delete reversePicks[current]; delete reverseResults[current];
-      delete optionOrders[current+"_r"]; delete optionOrders[current+"_f"];
-      delete reverseOrders[current];
+      Reflect.deleteProperty(picks,current); Reflect.deleteProperty(results,current);
+      Reflect.deleteProperty(reversePicks,current); Reflect.deleteProperty(reverseResults,current);
+      Reflect.deleteProperty(optionOrders,current+"_r"); Reflect.deleteProperty(optionOrders,current+"_f");
+      Reflect.deleteProperty(reverseOrders,current);
       saveState(); render();
       if(typeof syncDropdownLabels==="function")syncDropdownLabels();
       if(typeof updateStats==="function")updateStats();
@@ -3716,14 +3716,6 @@ if(typeof saveState==="function")saveState();
      }
     });
     if(__siteJapaneseResetCount)console.info("Site japonais : "+__siteJapaneseResetCount+" ancienne(s) réponse(s) réinitialisée(s) après correction.");
-    saveState();
-      render();
-      if(typeof syncDropdownLabels==="function")syncDropdownLabels();
-      if(typeof updateStats==="function")updateStats();
-      resetButton.style.display="inline-flex";
-     });
-    }
-
     saveState();
     render();
 
