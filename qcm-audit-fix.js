@@ -3805,6 +3805,37 @@ if(typeof saveState==="function")saveState();
      }
     });
     if(__siteJapaneseResetCount)console.info("Site japonais : "+__siteJapaneseResetCount+" ancienne(s) réponse(s) réinitialisée(s) après correction.");
+    // Afficher l'exemple pendant la révision, sans attendre la validation.
+    // Le panneau séparé évite que le feedback de correction l'efface à chaque render().
+    if(typeof render==="function"&&!window.__siteExamplePreviewWrapped){
+      const __siteOriginalRender=render;
+      render=function(){
+        __siteOriginalRender.apply(this,arguments);
+        const q=data[index];
+        let panel=document.getElementById("siteExamplePreview");
+        if(!panel){
+          panel=document.createElement("section");
+          panel.id="siteExamplePreview";
+          panel.className="example";
+          panel.style.cssText="display:block!important;visibility:visible!important;margin:14px 0;padding:12px 14px;border-radius:12px;";
+          const feedback=document.getElementById("feedback");
+          if(feedback)feedback.insertAdjacentElement("afterend",panel);
+          else document.getElementById("quiz")?.appendChild(panel);
+        }
+        const reverseLocked=!!reverseMode&&Object.prototype.hasOwnProperty.call(reverseResults,index);
+        const normalLocked=!reverseMode&&Object.prototype.hasOwnProperty.call(results,index);
+        if(q&&q.example&&!normalLocked&&!reverseLocked){
+          panel.replaceChildren();
+          const heading=document.createElement("div");heading.className="small";heading.textContent="EXEMPLE";panel.appendChild(heading);
+          const jp=document.createElement("div");jp.className="jp";jp.textContent=q.example;panel.appendChild(jp);
+          if(q.exampleRomaji){const romaji=document.createElement("div");romaji.className="small";romaji.style.marginTop="4px";romaji.textContent=q.exampleRomaji;panel.appendChild(romaji);}
+          if(q.exampleFr){const fr=document.createElement("div");fr.className="translation";fr.textContent=q.exampleFr;panel.appendChild(fr);}
+          panel.style.display="block";
+        }else{panel.replaceChildren();panel.style.display="none";}
+      };
+      window.__siteExamplePreviewWrapped=true;
+    }
+
     saveState();
     render();
 
