@@ -384,7 +384,26 @@ document.getElementById('atelierFavoriteSave').addEventListener('click',()=>{con
 const setFuriganaEnabled=enabled=>{profile.furigana=!!enabled;saveProfile();try{const frameDoc=appFrame.contentDocument;if(frameDoc)frameDoc.documentElement.classList.toggle('furigana-off',!profile.furigana);if(typeof appFrame.contentWindow.render==='function')appFrame.contentWindow.render();}catch(err){}};document.getElementById('furiganaToggle').addEventListener('change',e=>setFuriganaEnabled(e.target.checked));document.getElementById('furiganaQuickToggle').addEventListener('click',()=>setFuriganaEnabled(profile.furigana===false));
 document.getElementById('createCharacter').addEventListener('click',()=>{const name=onboardingName.value.trim();if(!name){document.getElementById('onboardingError').textContent='Entre un pseudo pour créer ton personnage.';onboardingName.focus();return;}profile.pseudo=name.slice(0,20);profile.avatar=chosenAvatar;try{localStorage.setItem('japanese_site_character_created_v1','1');}catch(e){}saveProfile();enterHome();});
 document.getElementById('homeProfileBtn').addEventListener('click',()=>{openProfile();});
-document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>showScreen('learning')));
+function openLearningDestination(destination){
+ showScreen('learning');
+ const openDestination=()=>{
+  try{
+   const w=appFrame.contentWindow;
+   if(!w)return;
+   if(destination==='cours'&&typeof w.openCours==='function')w.openCours('vocab');
+   else if(typeof w.openExercices==='function')w.openExercices('quiz');
+  }catch(error){console.error('Navigation vers la section demandée impossible',error);}
+ };
+ try{
+  if(appFrame.contentDocument&&appFrame.contentDocument.readyState==='complete')openDestination();
+  else appFrame.addEventListener('load',openDestination,{once:true});
+ }catch(error){appFrame.addEventListener('load',openDestination,{once:true});}
+}
+document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>{
+ const label=(button.querySelector('strong')?.textContent||'').trim().toLocaleLowerCase('fr');
+ const destination=label==='apprentissage'?'cours':'exercices';
+ openLearningDestination(destination);
+}));
 document.querySelector('[data-open-slang]').addEventListener('click',()=>showScreen('slang'));
 document.getElementById('backFromSlang').addEventListener('click',enterHome);
 document.getElementById('backHome').addEventListener('click',enterHome);
