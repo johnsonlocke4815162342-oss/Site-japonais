@@ -123,6 +123,26 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
 .customChoiceGrid,.themeChoices{scroll-margin-top:12px}
 
 .slang-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}.slang-card{border:1px solid #526080;border-radius:14px;background:#222f47;padding:14px}.slang-word{font-size:23px;font-weight:800}.slang-reading{color:#b9c8ff;font-size:13px;margin-top:3px}.slang-meaning{margin-top:8px;font-weight:700}.slang-example{margin-top:12px;line-height:1.6}.slang-example-romaji{color:#b9c8ff;font-size:12px;margin-top:3px}.slang-example-fr{color:#d8deed;font-size:13px;margin-top:4px}@media(min-width:620px){.slang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Barre supérieure compacte : garder Furigana visible sur mobile */
+@media(max-width:420px){
+ #installbar{gap:5px;padding:6px 7px}
+ #installbar>strong{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+ #installbar>div:not(#profileHudTrack){display:flex;flex:0 0 auto;align-items:center;gap:5px!important;min-width:0}
+ #profileBtn{flex:0 0 auto;min-width:0;padding:4px 5px;gap:0}
+ #profileHudText{display:none}
+ #profileAvatar{font-size:20px}
+ #furiganaQuickToggle{flex:0 0 auto;padding:7px 6px;font-size:10px}
+ #installBtn{flex:0 0 auto;padding:7px 7px;font-size:10px;white-space:nowrap}
+}
+@media(max-width:360px){
+ #installbar{gap:4px;padding-inline:5px}
+ #installbar>strong{font-size:9px;letter-spacing:-.2px}
+ #installbar>div:not(#profileHudTrack){gap:4px!important}
+ #furiganaQuickToggle{padding-inline:5px;font-size:9px}
+ #installBtn{padding-inline:5px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
