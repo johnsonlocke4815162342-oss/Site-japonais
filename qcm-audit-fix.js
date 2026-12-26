@@ -3888,6 +3888,14 @@ if(typeof saveState==="function")saveState();
       };
       window.__siteResumeGoHomeWrapped=true;
     }
+    if(typeof renderJlptQuestion==="function"&&!window.__siteResumeJlptWrapped){
+      const __oldRenderJlpt=renderJlptQuestion;
+      renderJlptQuestion=function(){
+        __writeResume({mode:"jlpt",jlptIdx:typeof jlptIdx==="number"?jlptIdx:0,jlptFilter:typeof jlptFilter==="string"?jlptFilter:"all"});
+        return __oldRenderJlpt.apply(this,arguments);
+      };
+      window.__siteResumeJlptWrapped=true;
+    }
     const __resume=__readResume();
     if(__resume.mode==="particles"){
       if(Number.isInteger(__resume.particleIndex))pqIdx=Math.max(0,Math.min(PARTICLE_QUIZ.length-1,__resume.particleIndex));
