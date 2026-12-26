@@ -376,7 +376,7 @@ function syncAvatarAtelierControls(){
  if(glasses)glasses.checked=Object.prototype.hasOwnProperty.call(custom,'glasses')?!!custom.glasses:type===2;
  if(beard)beard.checked=Object.prototype.hasOwnProperty.call(custom,'beard')?!!custom.beard:(type===4||type===10);
 }
-function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('slangScreen').hidden=screen!=='slang';document.getElementById('profileBtn').hidden=screen==='onboarding';}
+function showScreen(screen){onboarding.hidden=screen!=='onboarding';homeScreen.hidden=screen!=='home';learningScreen.hidden=screen!=='learning';document.getElementById('slangScreen').hidden=screen!=='slang';document.getElementById('profileBtn').hidden=screen==='onboarding';try{if(screen==='learning'||screen==='home'||screen==='slang')sessionStorage.setItem('site_japonais_last_screen_v1',screen);else sessionStorage.removeItem('site_japonais_last_screen_v1');}catch(e){}}
 function renderHome(){document.getElementById('homePlayerName').textContent=(profile.pseudo||'Élève').trim()||'Élève';document.getElementById('homeProfileAvatar').innerHTML=avatarMarkup(profile.avatar||'jp-01');}
 function enterHome(){renderHome();showScreen('home');}
 buildAvatarGrid('avatarChoices','avatarChoice');buildAvatarGrid('onboardingAvatars','onboardAvatar');buildProfileOptions();setupAvatarAtelier();renderProfile();
@@ -389,7 +389,7 @@ document.querySelector('[data-open-slang]').addEventListener('click',()=>showScr
 document.getElementById('backFromSlang').addEventListener('click',enterHome);
 document.getElementById('backHome').addEventListener('click',enterHome);
 let characterCreated=false;try{characterCreated=localStorage.getItem('japanese_site_character_created_v1')==='1';}catch(e){}
-if(characterCreated){enterHome();}else{onboardingName.value=profile.pseudo==='Élève'?'':profile.pseudo;showScreen('onboarding');}
+if(characterCreated){let lastScreen='home';try{lastScreen=sessionStorage.getItem('site_japonais_last_screen_v1')||'home';}catch(e){}if(lastScreen==='learning'){renderHome();showScreen('learning');}else if(lastScreen==='slang'){renderHome();showScreen('slang');}else{enterHome();}}else{onboardingName.value=profile.pseudo==='Élève'?'':profile.pseudo;showScreen('onboarding');}
 
 setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
