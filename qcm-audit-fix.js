@@ -19,10 +19,17 @@
      resetButton.textContent="↺ Réinitialiser";
      resetButton.title="Effacer uniquement les réponses de la question affichée";
      resetButton.setAttribute("aria-label","Réinitialiser uniquement la question affichée");
-     resetButton.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5;align-items:center;justify-content:center;min-height:38px;margin:8px 0;padding:8px 12px;border:1px solid #8b9ab8;border-radius:9px;background:#26344d;color:#fff;font-weight:700;cursor:pointer";
+     resetButton.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5;align-items:center;justify-content:center;min-height:34px;margin:0;padding:6px 9px;border:1px solid #8b9ab8;border-radius:9px;background:#26344d;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer";
      const jumpBar=document.querySelector("#quiz .q-jump-bar");
      const mainFoot=document.querySelector("#quiz .foot");
-     if(mainFoot)mainFoot.insertAdjacentElement("afterend",resetButton);
+     const status=document.getElementById("status");
+     if(mainFoot&&status){
+      const statusGroup=document.createElement("span");
+      statusGroup.style.cssText="display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap";
+      mainFoot.insertBefore(statusGroup,status);
+      statusGroup.append(status,resetButton);
+      mainFoot.style.flexWrap="wrap";
+     }else if(mainFoot)mainFoot.appendChild(resetButton);
      else if(jumpBar)jumpBar.insertAdjacentElement("afterend",resetButton);
      else questionHead.insertAdjacentElement("afterend",resetButton);
      resetButton.addEventListener("click",()=>{
