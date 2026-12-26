@@ -3863,6 +3863,39 @@ if(typeof saveState==="function")saveState();
       };
       window.__siteResumeN1Wrapped=true;
     }
+    // Mémoriser aussi les sections ouvertes depuis les menus, y compris le QCM principal.
+    if(typeof openExercices==="function"&&!window.__siteResumeOpenExercisesWrapped){
+      const __oldOpenExercices=openExercices;
+      openExercices=function(sub="quiz"){
+        __writeResume({mode:sub==="particles"?"particles":sub==="class"?"class":sub==="jlpt"?"jlpt":"quiz"});
+        return __oldOpenExercices.apply(this,arguments);
+      };
+      window.__siteResumeOpenExercisesWrapped=true;
+    }
+    if(typeof openCours==="function"&&!window.__siteResumeOpenCoursWrapped){
+      const __oldOpenCours=openCours;
+      openCours=function(sub="vocab"){
+        __writeResume({mode:"cours",courseSub:sub});
+        return __oldOpenCours.apply(this,arguments);
+      };
+      window.__siteResumeOpenCoursWrapped=true;
+    }
+    if(typeof goHome==="function"&&!window.__siteResumeGoHomeWrapped){
+      const __oldGoHome=goHome;
+      goHome=function(){
+        try{localStorage.removeItem(__resumeKey);}catch(e){}
+        return __oldGoHome.apply(this,arguments);
+      };
+      window.__siteResumeGoHomeWrapped=true;
+    }
+    if(typeof renderJlptQuestion==="function"&&!window.__siteResumeJlptWrapped){
+      const __oldRenderJlpt=renderJlptQuestion;
+      renderJlptQuestion=function(){
+        __writeResume({mode:"jlpt",jlptIdx:typeof jlptIdx==="number"?jlptIdx:0,jlptFilter:typeof jlptFilter==="string"?jlptFilter:"all"});
+        return __oldRenderJlpt.apply(this,arguments);
+      };
+      window.__siteResumeJlptWrapped=true;
+    }
     const __resume=__readResume();
     if(__resume.mode==="particles"){
       if(Number.isInteger(__resume.particleIndex))pqIdx=Math.max(0,Math.min(PARTICLE_QUIZ.length-1,__resume.particleIndex));
@@ -3872,6 +3905,14 @@ if(typeof saveState==="function")saveState();
       switchClassMode();
     }else if(__resume.mode==="n1"){
       switchN1Mode();
+    }else if(__resume.mode==="jlpt"){
+      if(typeof openExercices==="function")openExercices("jlpt");
+      if(typeof __resume.jlptIdx==="number")jlptIdx=Math.max(0,__resume.jlptIdx);
+      if(typeof renderJlptQuestion==="function")renderJlptQuestion();
+    }else if(__resume.mode==="quiz"){
+      if(typeof openExercices==="function")openExercices("quiz");
+    }else if(__resume.mode==="cours"){
+      if(typeof openCours==="function")openCours(["vocab","n1","particles"].includes(__resume.courseSub)?__resume.courseSub:"vocab");
     }
 
 })(); 
