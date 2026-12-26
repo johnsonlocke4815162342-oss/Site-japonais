@@ -79,7 +79,7 @@ assert.ok(sw.includes("return cached"),
   "Cached learning resources must remain available when offline");
 assert.ok(sw.includes("const response=await fetch(request)") && sw.includes("if(cached)return cached;"),
   "The service worker must use network-first with a cached offline fallback");
-assert.ok(sw.includes("site-japonais-shell-v3"),
+assert.ok(sw.includes("site-japonais-shell-v4"),
   "The PWA cache version must be incremented when the offline core changes");
 assert.ok(index.includes("qcmFixScript.src='./qcm-audit-fix.js'"),
   "The site shell must load the QCM runtime correction script");
