@@ -375,6 +375,30 @@ setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
+  // Corrigé complet des particules : charger les 163 explications au premier affichage.
+  const installParticleAnswerKey=()=>{
+   const btn=d.getElementById('toggleCorrige'),wrap=d.getElementById('corrigeWrap'),body=d.getElementById('corrigeBody');
+   if(!btn||!wrap||!body||btn.__siteCorrigeReady)return;
+   btn.__siteCorrigeReady=true;
+   const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+   const populate=()=>{
+    let questions=[];try{questions=w.eval('PARTICLE_QUIZ');}catch(e){}
+    if(!Array.isArray(questions)||!questions.length){body.innerHTML='<tr><td colspan="5">Le corrigé est momentanément indisponible. Recharge la page et réessaie.</td></tr>';return false;}
+    const table=body.closest('table'),head=table&&table.querySelector('thead tr');
+    if(head)head.innerHTML='<th>N°</th><th>Niveau</th><th>Phrase japonaise et traduction</th><th>Bonne réponse</th><th>Explication</th>';
+    body.innerHTML=questions.map(item=>'<tr style="cursor:pointer" data-qid="'+esc(item.id)+'"><td><b>#'+esc(item.id)+'</b></td><td>Niv. '+esc(item.level)+'</td><td><b>'+esc(item.q)+'</b><div class="small">'+esc(item.romaji||'')+'</div><div class="small">'+esc(item.fr||'')+'</div></td><td><b style="color:var(--good)">'+esc((item.answers||[]).join('、'))+'</b>'+(item.alt?' <div class="small">Autre réponse acceptée : '+esc(item.alt)+'</div>':'')+'</td><td>'+esc(item.explain||'Explication à compléter.')+'</td></tr>').join('');
+    body.querySelectorAll('tr[data-qid]').forEach(row=>row.addEventListener('click',()=>{
+     try{w.pqLevel='all';d.querySelectorAll('.pq-lvl-btn').forEach(b=>b.classList.toggle('active',b.dataset.lvl==='all'));w.pqIdx=questions.findIndex(x=>Number(x.id)===Number(row.dataset.qid));w.renderParticleQuiz();d.getElementById('particlesBlock')?.scrollIntoView({behavior:'smooth'});}catch(e){}
+    }));
+    return true;
+   };
+   btn.onclick=()=>{
+    if(!body.dataset.siteComplete){const ok=populate();if(ok)body.dataset.siteComplete='1';}
+    const opening=wrap.classList.contains('hidden');wrap.classList.toggle('hidden');
+    btn.textContent=(opening?'Masquer':'Afficher')+' le corrigé ('+(body.querySelectorAll('tr[data-qid]').length||163)+')';
+   };
+  };
+  installParticleAnswerKey();
   // Couleur des furigana dans le document de l'iframe (les ruby y sont créés par ce script).
   if(d&&!d.getElementById('siteFuriganaColor')){const furiganaStyle=d.createElement('style');furiganaStyle.id='siteFuriganaColor';furiganaStyle.textContent='ruby.site-furigana rt, ruby rt, rt{color:#ff9800!important;-webkit-text-fill-color:#ff9800!important;font-weight:700!important;}';d.head.appendChild(furiganaStyle);}
   // Furigana personnels : lecture découpée kanji par kanji pour les mots validés.
