@@ -79,7 +79,7 @@ assert.ok(sw.includes("return cached"),
   "Cached learning resources must remain available when offline");
 assert.ok(sw.includes("const response=await fetch(request)") && sw.includes("if(cached)return cached;"),
   "The service worker must use network-first with a cached offline fallback");
-assert.ok(sw.includes("site-japonais-shell-v2"),
+assert.ok(sw.includes("site-japonais-shell-v3"),
   "The PWA cache version must be incremented when the offline core changes");
 assert.ok(index.includes("qcmFixScript.src='./qcm-audit-fix.js'"),
   "The site shell must load the QCM runtime correction script");
@@ -1110,7 +1110,8 @@ assert.ok(index.includes("profile.avatarFavorites=favs"), "Avatar favorites are 
 assert.ok(index.includes("localStorage.setItem(profileStoreKey,JSON.stringify(profile))"),
   "Profile preferences are not persisted locally");
 assert.ok(index.includes("profile.theme=b.dataset.theme"), "Theme selection is not connected to the profile");
-assert.ok(index.includes("profile.furigana=e.target.checked"), "Furigana toggle is not connected to the profile");
+assert.ok(index.includes("profile.furigana=!!enabled") && index.includes("setFuriganaEnabled(e.target.checked)"), "Furigana controls must update and persist the shared profile setting");
+assert.ok(index.includes('id="furiganaQuickToggle"') && index.includes("setFuriganaEnabled(profile.furigana===false)"), "A global Furigana ON/OFF control must be available and wired on every screen");
 assert.ok(index.includes("id='furiganaToggle'") || index.includes('id="furiganaToggle"'),
   "Furigana toggle control is missing");
 assert.ok(index.includes('id="installBtn"'), "PWA install button is missing");
