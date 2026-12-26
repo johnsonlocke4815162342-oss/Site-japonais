@@ -424,9 +424,9 @@ appFrame.addEventListener('load',()=>{
    w.eval("(()=>{const q=data.find(item=>item.word==='喜劇的');if(q)q.fOptions=['comique, burlesque','tragique','sérieux, solennel','réaliste, fidèle'];})()");
    if(typeof w.render==='function')w.render();
   }catch(e){console.error('Correction 喜劇的 impossible',e);}
-  // Garde la définition complète comme réponse valide : l'option française doit inclure meaning, sans remplacer sa formulation.
+  // Garde la définition complète comme réponse valide et l'ajoute aux choix, sans toucher aux réponses ni aux résultats déjà enregistrés.
   try{
-   w.eval("(function(){const targets=new Set(['体調不良','喜劇映画']);data.forEach((q,i)=>{if(targets.has(q.word)&&Array.isArray(q.fOptions)){if(q.meaning&&!q.fOptions.includes(q.meaning))q.fOptions.unshift(q.meaning);if(typeof results!=='undefined'&&Object.prototype.hasOwnProperty.call(results,i)){const p=typeof picks!=='undefined'?(picks[i]||{}):{};results[i]=p.r===q.reading&&p.f===q.meaning;}}});if(typeof saveState==='function')saveState();if(typeof render==='function')render();})()");
+   w.eval("(function(){const targets=new Set(['体調不良','喜劇映画']);data.forEach(q=>{if(targets.has(q.word)&&Array.isArray(q.fOptions)&&q.meaning&&!q.fOptions.includes(q.meaning))q.fOptions.unshift(q.meaning);});if(typeof render==='function')render();})()");
   }catch(e){console.error('Correction de la validation française impossible',e);}
   // Couleur orange des furigana dans l'iframe, y compris sur les thèmes clair et sombre.
   if(d&&!d.getElementById('siteFuriganaColor')){const furiganaStyle=d.createElement('style');furiganaStyle.id='siteFuriganaColor';furiganaStyle.textContent='ruby.site-furigana rt, ruby rt, rt{color:#ff9800!important;-webkit-text-fill-color:#ff9800!important;font-weight:700!important;}html.furigana-off rt{display:none!important;}';d.head.appendChild(furiganaStyle);}
