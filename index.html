@@ -614,5 +614,22 @@ if(appFrame.contentDocument && appFrame.contentDocument.readyState==='complete')
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
+<script>
+(function(){
+  const frame=document.querySelector('#learningScreen iframe');
+  if(!frame)return;
+  function fixKigekiteki(){
+    try{
+      const doc=frame.contentDocument;
+      if(!doc||!doc.body)return;
+      const script=doc.createElement('script');
+      script.textContent="const q=data.find(x=>x.word==='喜劇的');if(q){q.fOptions=['comique, burlesque','tragique','sérieux, solennel','réaliste, fidèle'];render();}";
+      (doc.head||doc.body).appendChild(script);
+    }catch(e){console.error('Kigekiteki answer correction failed',e);}
+  }
+  frame.addEventListener('load',fixKigekiteki);
+  if(frame.contentDocument&&frame.contentDocument.readyState==='complete')fixKigekiteki();
+})();
+</script>
 </body>
 </html>
