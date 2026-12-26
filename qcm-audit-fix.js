@@ -16,12 +16,14 @@
      const resetButton=document.createElement("button");
      resetButton.type="button";
      resetButton.id="resetCurrentQuestion";
-     resetButton.textContent="↺ Réinitialiser cette question";
+     resetButton.textContent="↺ Réinitialiser";
      resetButton.title="Effacer uniquement les réponses de la question affichée";
      resetButton.setAttribute("aria-label","Réinitialiser uniquement la question affichée");
      resetButton.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5;align-items:center;justify-content:center;min-height:38px;margin:8px 0;padding:8px 12px;border:1px solid #8b9ab8;border-radius:9px;background:#26344d;color:#fff;font-weight:700;cursor:pointer";
      const jumpBar=document.querySelector("#quiz .q-jump-bar");
-     if(jumpBar)jumpBar.insertAdjacentElement("afterend",resetButton);
+     const mainFoot=document.querySelector("#quiz .foot");
+     if(mainFoot)mainFoot.insertAdjacentElement("afterend",resetButton);
+     else if(jumpBar)jumpBar.insertAdjacentElement("afterend",resetButton);
      else questionHead.insertAdjacentElement("afterend",resetButton);
      resetButton.addEventListener("click",()=>{
       if(!window.confirm("Recommencer cette question ? Ta réponse et son résultat seront effacés. Ta progression sur les autres questions sera conservée."))return;
@@ -44,7 +46,7 @@
      resetParticle.type="button";
      resetParticle.id="pqResetCurrent";
      resetParticle.className="btn secondary";
-     resetParticle.textContent="↺ Réinitialiser cette question";
+     resetParticle.textContent="↺ Réinitialiser";
      resetParticle.title="Effacer uniquement la réponse et le résultat de la particule affichée";
      particleActions.insertBefore(resetParticle,document.getElementById("pqPrev"));
      const resetCurrentParticle=()=>{
@@ -78,6 +80,11 @@
      if(clearButton)clearButton.onclick=resetCurrentParticle;
     }
 
+    // Placer le bouton de remise à zéro du quiz JLPT sous la question et ses choix.
+    const jlptResetButton=document.getElementById("jlptReset");
+    const jlptFoot=document.querySelector("#jlptExBlock .foot");
+    if(jlptResetButton&&jlptFoot)jlptFoot.insertAdjacentElement("afterend",jlptResetButton);
+
     // Couleur distincte des furigana : fonctionne sur tous les ruby/rt présents dans les blocs.
     if(!document.getElementById("siteFuriganaColor")){
      const style=document.createElement("style");style.id="siteFuriganaColor";
@@ -99,7 +106,7 @@
     const classActions=document.querySelector("#classBlock .actions");
     if(classActions&&!document.getElementById("classResetCurrent")){
      const classReset=document.createElement("button");classReset.type="button";classReset.id="classResetCurrent";
-     classReset.className="btn secondary";classReset.textContent="↺ Recommencer cette question";
+     classReset.className="btn secondary";classReset.textContent="↺ Réinitialiser";
      classActions.insertBefore(classReset,classActions.firstChild);
      classReset.addEventListener("click",()=>{
       if(!window.confirm("Recommencer cette question ? Ta réponse sera effacée, sans toucher aux autres questions."))return;
