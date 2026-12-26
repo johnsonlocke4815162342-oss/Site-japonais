@@ -3827,6 +3827,13 @@ if(typeof saveState==="function")saveState();
     saveState();
     render();
 
+    // Aligner la clé de correction du mini-QCM de classe sur le premier choix français affiché.
+    if(Array.isArray(CLASS_DATA)){
+      CLASS_DATA.forEach(q=>{
+        if(Array.isArray(q.fOptions)&&q.fOptions.length)q.meaning=q.fOptions[0];
+      });
+    }
+
     // Reprendre automatiquement la section et la question affichées après actualisation.
     const __resumeKey="site_japonais_resume_v1";
     const __readResume=()=>{try{return JSON.parse(localStorage.getItem(__resumeKey)||"{}");}catch(e){return {};}};
