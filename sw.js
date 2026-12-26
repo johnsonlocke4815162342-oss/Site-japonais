@@ -1,4 +1,4 @@
-const CACHE='site-japonais-shell-v2';
+const CACHE='site-japonais-shell-v3';
 const CORE_ASSETS=[
  './',
  './manifest.webmanifest',
