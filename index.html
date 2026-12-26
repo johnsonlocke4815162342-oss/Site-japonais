@@ -375,6 +375,11 @@ setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
+  // Correction des choix ambigus pour 喜劇的 : une seule réponse correcte.
+  try{
+   w.eval("(()=>{const q=data.find(item=>item.word==='喜劇的');if(q)q.fOptions=['comique, burlesque','tragique','sérieux, solennel','réaliste, fidèle'];})()");
+   if(typeof w.render==='function')w.render();
+  }catch(e){console.error('Correction 喜劇的 impossible',e);}
   // Couleur orange des furigana dans l'iframe, y compris sur les thèmes clair et sombre.
   if(d&&!d.getElementById('siteFuriganaColor')){const furiganaStyle=d.createElement('style');furiganaStyle.id='siteFuriganaColor';furiganaStyle.textContent='ruby.site-furigana rt, ruby rt, rt{color:#ff9800!important;-webkit-text-fill-color:#ff9800!important;font-weight:700!important;}';d.head.appendChild(furiganaStyle);}
   // Furigana personnels : lecture découpée kanji par kanji pour les mots validés.
