@@ -395,6 +395,10 @@ setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
+  // Correction robuste de 喜劇的 : remplace les choix et invalide tout ancien ordre mémorisé.
+  try{
+   w.eval("(function(){const opts=['comique, burlesque','tragique','sérieux, solennel','réaliste, fidèle'];data.forEach((q,i)=>{if(q.word==='喜劇的'){q.meaning='comique, burlesque';q.fOptions=opts.slice();if(typeof optionOrders!=='undefined')delete optionOrders[i+'_f'];}});if(typeof saveState==='function')saveState();if(typeof render==='function')render();})()");
+  }catch(e){console.error('Correction robuste des choix 喜劇的 impossible',e);}
   // Correction des choix ambigus pour 喜劇的 : une seule réponse correcte.
   try{
    w.eval("(()=>{const q=data.find(item=>item.word==='喜劇的');if(q)q.fOptions=['comique, burlesque','tragique','sérieux, solennel','réaliste, fidèle'];})()");
