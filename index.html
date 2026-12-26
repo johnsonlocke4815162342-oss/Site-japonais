@@ -639,6 +639,37 @@ appFrame.addEventListener('load',()=>{
   addClassResultsToCounters();
 
   // Navigation placée immédiatement après les réponses et avant l'exemple.
+  // Bouton Réinitialiser cohérent dans chaque mode d'exercice.
+  try{
+   const addReset=(host,id,action)=>{
+    if(!host||d.getElementById(id))return;
+    const wrap=d.createElement('div');wrap.className='site-reset-row';
+    const btn=d.createElement('button');btn.type='button';btn.id=id;btn.className='btn secondary';btn.textContent='Réinitialiser';
+    btn.style.cssText='width:100%;min-height:48px;font-size:15px;font-weight:750';
+    let armed=false,timer;
+    btn.addEventListener('click',()=>{
+     if(!armed){armed=true;btn.textContent='Confirmer l’effacement ?';timer=setTimeout(()=>{armed=false;btn.textContent='Réinitialiser';},4000);return;}
+     clearTimeout(timer);armed=false;btn.textContent='Réinitialiser';action();
+    });
+    wrap.appendChild(btn);host.insertAdjacentElement('afterend',wrap);
+   };
+   const quiz=d.getElementById('quiz'),foot=quiz&&quiz.querySelector('.foot');
+   addReset(foot,'siteQuizReset',()=>{if(typeof w.restart==='function')w.restart();else{w.index=0;w.picks={};w.results={};w.optionOrders={};w.reversePicks={};w.reverseResults={};w.localStorage.removeItem(w.STORAGE_KEY);w.render();}});
+   const pqActions=d.getElementById('pqRand')?.parentElement;
+   addReset(pqActions,'siteParticlesReset',()=>{w.pqIdx=0;w.pqUserAns=[];w.pqActiveSlot=0;w.pqLocked=false;w.pqOkCount=0;w.pqTotalCount=0;const score=d.getElementById('pqScore');if(score)score.textContent='Score : 0 / 0';if(typeof w.renderParticleQuiz==='function')w.renderParticleQuiz();});
+   const jlpt=d.getElementById('jlptReset');
+   if(jlpt){
+    jlpt.style.cssText+=';width:100%;min-height:48px;font-size:15px;font-weight:750';
+    let jlptArmed=false,jlptTimer;
+    jlpt.addEventListener('click',event=>{
+     event.preventDefault();event.stopImmediatePropagation();
+     if(!jlptArmed){jlptArmed=true;jlpt.textContent='Confirmer l’effacement ?';jlptTimer=setTimeout(()=>{jlptArmed=false;jlpt.textContent='Réinitialiser';},4000);return;}
+     clearTimeout(jlptTimer);jlptArmed=false;jlpt.textContent='Réinitialiser';
+     if(typeof jlpt.onclick==='function')jlpt.onclick.call(jlpt,event);
+    },true);
+   }
+   const style=d.createElement('style');style.textContent='.site-reset-row{display:flex;width:100%;margin:12px 0 18px}.site-reset-row button{flex:1 1 100%}';d.head.appendChild(style);
+  }catch(resetError){console.error('Installation des boutons Réinitialiser impossible',resetError);}
   const quizFeedback=d.getElementById('feedback');
   const quizFoot=d.querySelector('#quiz .foot');
   if(quizFeedback&&quizFoot&&!d.getElementById('exampleDisplay')){
