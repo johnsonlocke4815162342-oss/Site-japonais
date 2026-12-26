@@ -424,6 +424,10 @@ appFrame.addEventListener('load',()=>{
    w.eval("(()=>{const q=data.find(item=>item.word==='喜劇的');if(q)q.fOptions=['comique, burlesque','tragique','sérieux, solennel','réaliste, fidèle'];})()");
    if(typeof w.render==='function')w.render();
   }catch(e){console.error('Correction 喜劇的 impossible',e);}
+  // Harmonise la réponse française canonique avec le premier choix affiché pour les deux entrées signalées.
+  try{
+   w.eval("(function(){const targets=new Set(['体調不良','喜劇映画']);let changed=0;for(const key of ['data','CLASS_DATA']){try{const rows=eval(key);if(Array.isArray(rows))rows.forEach(q=>{if(targets.has(q.word)&&Array.isArray(q.fOptions)&&q.fOptions[0]){q.meaning=q.fOptions[0];changed++;}});}catch(e){}}if(changed){if(typeof saveState==='function')saveState();if(typeof saveClass==='function')saveClass();if(typeof render==='function')render();if(typeof renderClass==='function')renderClass();}})()");
+  }catch(e){console.error('Correction des réponses françaises impossible',e);}
   // Couleur orange des furigana dans l'iframe, y compris sur les thèmes clair et sombre.
   if(d&&!d.getElementById('siteFuriganaColor')){const furiganaStyle=d.createElement('style');furiganaStyle.id='siteFuriganaColor';furiganaStyle.textContent='ruby.site-furigana rt, ruby rt, rt{color:#ff9800!important;-webkit-text-fill-color:#ff9800!important;font-weight:700!important;}html.furigana-off rt{display:none!important;}';d.head.appendChild(furiganaStyle);}
   // Furigana personnels : lecture découpée kanji par kanji pour les mots validés.
