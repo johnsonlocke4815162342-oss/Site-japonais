@@ -12,37 +12,42 @@
     window.__siteJapaneseAuditFixV5=true;
     // Ajouter le bouton dès le début : une erreur dans un autre correctif ne doit pas le masquer.
     const questionHead=document.getElementById("quizHead");
-    if(questionHead&&!document.getElementById("resetCurrentQuestion")){
-     const resetButton=document.createElement("button");
-     resetButton.type="button";
-     resetButton.id="resetCurrentQuestion";
-     resetButton.textContent="↺ Réinitialiser";
-     resetButton.title="Effacer uniquement les réponses de la question affichée";
-     resetButton.setAttribute("aria-label","Réinitialiser uniquement la question affichée");
-     resetButton.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5;align-items:center;justify-content:center;min-height:34px;margin:0;padding:6px 9px;border:1px solid #8b9ab8;border-radius:9px;background:#26344d;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer";
-     const jumpBar=document.querySelector("#quiz .q-jump-bar");
+    if(questionHead){
+     let resetButton=document.getElementById("resetCurrentQuestion");
+     if(!resetButton){
+      resetButton=document.createElement("button");
+      resetButton.type="button";
+      resetButton.id="resetCurrentQuestion";
+      resetButton.textContent="↺ Réinitialiser";
+      resetButton.title="Effacer uniquement les réponses de la question affichée";
+      resetButton.setAttribute("aria-label","Réinitialiser uniquement la question affichée");
+     }
+     resetButton.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5;align-items:center;justify-content:center;min-height:38px;margin:0;padding:7px 10px;border:1px solid #8b9ab8;border-radius:9px;background:#26344d;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer";
      const mainFoot=document.querySelector("#quiz .foot");
      const status=document.getElementById("status");
      if(mainFoot&&status){
-      const statusGroup=document.createElement("span");
-      statusGroup.style.cssText="display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap";
-      mainFoot.insertBefore(statusGroup,status);
-      statusGroup.append(status,resetButton);
+      mainFoot.insertBefore(resetButton,status.nextSibling);
+      mainFoot.style.display="flex";
       mainFoot.style.flexWrap="wrap";
-     }else if(mainFoot)mainFoot.appendChild(resetButton);
-     else if(jumpBar)jumpBar.insertAdjacentElement("afterend",resetButton);
-     else questionHead.insertAdjacentElement("afterend",resetButton);
-     resetButton.addEventListener("click",()=>{
-      if(!window.confirm("Recommencer cette question ? Ta réponse et son résultat seront effacés. Ta progression sur les autres questions sera conservée."))return;
-      const current=Number(index);
-      Reflect.deleteProperty(picks,current); Reflect.deleteProperty(results,current);
-      Reflect.deleteProperty(reversePicks,current); Reflect.deleteProperty(reverseResults,current);
-      Reflect.deleteProperty(optionOrders,current+"_r"); Reflect.deleteProperty(optionOrders,current+"_f");
-      Reflect.deleteProperty(reverseOrders,current);
-      saveState(); render();
-      if(typeof syncDropdownLabels==="function")syncDropdownLabels();
-      if(typeof updateStats==="function")updateStats();
-     });
+      mainFoot.style.alignItems="center";
+      mainFoot.style.justifyContent="space-between";
+      mainFoot.style.gap="8px";
+     }else if(mainFoot&&!mainFoot.contains(resetButton))mainFoot.appendChild(resetButton);
+     else if(!mainFoot&&!questionHead.contains(resetButton))questionHead.insertAdjacentElement("afterend",resetButton);
+     if(!resetButton.dataset.resetHandlerBound){
+      resetButton.dataset.resetHandlerBound="true";
+      resetButton.addEventListener("click",()=>{
+       if(!window.confirm("Recommencer cette question ? Ta réponse et son résultat seront effacés. Ta progression sur les autres questions sera conservée."))return;
+       const current=Number(index);
+       Reflect.deleteProperty(picks,current); Reflect.deleteProperty(results,current);
+       Reflect.deleteProperty(reversePicks,current); Reflect.deleteProperty(reverseResults,current);
+       Reflect.deleteProperty(optionOrders,current+"_r"); Reflect.deleteProperty(optionOrders,current+"_f");
+       Reflect.deleteProperty(reverseOrders,current);
+       saveState(); render();
+       if(typeof syncDropdownLabels==="function")syncDropdownLabels();
+       if(typeof updateStats==="function")updateStats();
+      });
+     }
     }
 
 
