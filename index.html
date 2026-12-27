@@ -1161,6 +1161,35 @@ async function viRunAutoQueue(){
  viAutoBusy=false;
 }
 
+function installVietnameseQuizDropdown(fd){
+ if(!fd||fd.__viDropdownInstalled)return;
+ fd.__viDropdownInstalled=true;
+ const translateOptions=()=>{
+  if((profile.language||'fr')!=='vi')return;
+  const sel=fd.getElementById('qDropdown');if(!sel)return;
+  for(const opt of sel.options){
+   const raw=opt.textContent||'';
+   const match=raw.match(/^(#\\d+\\s*(?:[✓✗•])?\\s*—\\s*)([^()]+?)(?:\\s*\\((.*)\\))?$/);
+   if(!match)continue;
+   const translated=window.siteTranslateVietnameseText(match[3]||'');
+   if(match[3]&&translated!==match[3])opt.textContent=match[1]+match[2]+' ('+translated+')';
+  }
+ };
+ const originalBuild=fd.defaultView.buildDropdown;
+ if(typeof originalBuild==='function'&&!originalBuild.__viWrapped){
+  const wrapped=function(){const result=originalBuild.apply(this,arguments);translateOptions();return result;};
+  wrapped.__viWrapped=true;fd.defaultView.buildDropdown=wrapped;
+ }
+ const originalSync=fd.defaultView.syncDropdownLabels;
+ if(typeof originalSync==='function'&&!originalSync.__viWrapped){
+  const wrapped=function(){const result=originalSync.apply(this,arguments);translateOptions();return result;};
+  wrapped.__viWrapped=true;fd.defaultView.syncDropdownLabels=wrapped;
+ }
+ const sel=fd.getElementById('qDropdown');
+ if(sel&&!sel.__viObserver){const observer=new MutationObserver(translateOptions);observer.observe(sel,{childList:true,subtree:true,characterData:true});sel.__viObserver=observer;}
+ translateOptions();
+}
+
 let shellLangObserver,frameLangObserver;
 let viLastAppliedLanguage=profile.language||'fr';
 function applyInterfaceLanguage(){
@@ -1179,7 +1208,7 @@ function applyInterfaceLanguage(){
   shellLangObserver=new MutationObserver(()=>{translateUiTree(document);viQueueAutoTranslation(document);});
   shellLangObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
  }
- try{const fd=appFrame.contentDocument;if(fd){translateUiTree(fd);viQueueAutoTranslation(fd);if(lang!=='fr'){frameLangObserver=new MutationObserver(()=>{translateUiTree(fd);viQueueAutoTranslation(fd);});frameLangObserver.observe(fd.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});}}}catch(e){}
+ try{const fd=appFrame.contentDocument;if(fd){translateUiTree(fd);viQueueAutoTranslation(fd);installVietnameseQuizDropdown(fd);if(lang!=='fr'){frameLangObserver=new MutationObserver(()=>{translateUiTree(fd);viQueueAutoTranslation(fd);installVietnameseQuizDropdown(fd);});frameLangObserver.observe(fd.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});}}}catch(e){}
  const b=document.getElementById('languageBtn');if(b)b.textContent='🌐 '+(lang==='fr'?'FR':lang.toUpperCase());
 }
 document.getElementById('languageSelect').addEventListener('change',()=>setTimeout(applyInterfaceLanguage,0));
