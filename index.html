@@ -834,6 +834,7 @@ function translateUiTree(root){
 const viAutoCacheKey='japanese_site_vi_auto_cache_v1';
 const viAutoUsageKey='japanese_site_vi_auto_usage_v1';
 const viAutoNodeState=new WeakMap();
+const viAutoPendingTexts=new Set();
 let viAutoQueue=[],viAutoBusy=false,viAutoPaused=false;
 let viAutoCache={};
 try{viAutoCache=JSON.parse(localStorage.getItem(viAutoCacheKey)||'{}')||{};}catch(e){viAutoCache={};}
@@ -875,7 +876,7 @@ function viQueueAutoTranslation(root){
   if(state&&trim===state.translated)continue;
   if(state)viAutoNodeState.delete(n);
   if(viAutoCache[trim]){const translated=viAutoCache[trim];viAutoNodeState.set(n,{original:trim,translated});n.nodeValue=raw.replace(trim,translated);continue;}
-  if(!viAutoQueue.some(item=>item.node===n))viAutoQueue.push({node:n,original:trim});
+  if(!viAutoPendingTexts.has(trim)){viAutoPendingTexts.add(trim);viAutoQueue.push({node:n,original:trim});}
  }
  viRunAutoQueue();
 }
@@ -884,9 +885,12 @@ async function viRunAutoQueue(){
  viAutoBusy=true;
  while(viAutoQueue.length&&(profile.language||'fr')==='vi'){
   const item=viAutoQueue.shift(),n=item.node;
-  if(!n.isConnected||n.nodeValue.trim()!==item.original)continue;
+  if(!n.isConnected||n.nodeValue.trim()!==item.original){viAutoPendingTexts.delete(item.original);continue;}
+  if(viAutoCache[item.original]){
+   const translated=viAutoCache[item.original];viAutoNodeState.set(n,{original:item.original,translated});n.nodeValue=n.nodeValue.replace(item.original,translated);viAutoPendingTexts.delete(item.original);continue;
+  }
   const usage=viAutoUsage();
-  if(usage.chars+item.original.length>4800){viAutoPaused=true;break;}
+  if(usage.chars+item.original.length>4800){viAutoPendingTexts.delete(item.original);viAutoPaused=true;break;}
   try{
    const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(item.original)+'&langpair=fr%7Cvi';
    const response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit'});
@@ -905,8 +909,10 @@ async function viRunAutoQueue(){
   }catch(e){
    viAutoPaused=true;
    console.warn('Vietnamese auto-translation paused:',e);
+   viAutoPendingTexts.delete(item.original);
    break;
   }
+  viAutoPendingTexts.delete(item.original);
   await new Promise(resolve=>setTimeout(resolve,350));
  }
  viAutoBusy=false;
