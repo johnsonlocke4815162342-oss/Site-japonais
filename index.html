@@ -858,7 +858,7 @@ async function viRunAutoQueue(){
    if(Number(payload.responseStatus)!==200||!payload.responseData?.translatedText)throw new Error(payload.responseDetails||'Translation unavailable');
    const box=document.createElement('textarea');box.innerHTML=payload.responseData.translatedText;
    const translated=box.value.trim();
-   if(!translated||translated===item.original)continue;
+   if(!translated||translated===item.original){viAutoPendingTexts.delete(item.original);await new Promise(resolve=>setTimeout(resolve,350));continue;}
    viAutoCache[item.original]=translated;viSaveAutoCache();
    usage.chars+=item.original.length;try{localStorage.setItem(viAutoUsageKey,JSON.stringify(usage));}catch(e){}
    if(n.isConnected&&n.nodeValue.trim()===item.original&&(profile.language||'fr')==='vi'){
@@ -878,8 +878,12 @@ async function viRunAutoQueue(){
 }
 
 let shellLangObserver,frameLangObserver;
+let viLastAppliedLanguage=profile.language||'fr';
 function applyInterfaceLanguage(){
- const lang=profile.language||'fr';document.documentElement.lang=lang.split('-')[0];
+ const lang=profile.language||'fr';
+ if(lang==='vi'&&viLastAppliedLanguage!=='vi')viAutoPaused=false;
+ viLastAppliedLanguage=lang;
+ document.documentElement.lang=lang.split('-')[0];
  shellLangObserver?.disconnect();frameLangObserver?.disconnect();
  if(lang!=='vi')viRestoreOriginals(document);
  if(lang!=='fr'){
