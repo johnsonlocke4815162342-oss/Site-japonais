@@ -660,9 +660,33 @@ appFrame.addEventListener('load',()=>{
     wrap.appendChild(btn);host.insertAdjacentElement('afterend',wrap);
    };
    const quiz=d.getElementById('quiz'),foot=quiz&&quiz.querySelector('.foot');
-   addReset(foot,'siteQuizReset',()=>{if(typeof w.restart==='function')w.restart();else{w.index=0;w.picks={};w.results={};w.optionOrders={};w.reversePicks={};w.reverseResults={};w.localStorage.removeItem(w.STORAGE_KEY);w.render();}});
+   if(!d.getElementById('siteQuestionResetHelpers')){
+    const helperScript=d.createElement('script');helperScript.id='siteQuestionResetHelpers';
+    helperScript.textContent=`
+     window.resetCurrentQuestion=function(){
+      if(reverseMode){delete reversePicks[index];delete reverseResults[index];delete reverseOrders[index];}
+      else{delete picks[index];delete results[index];delete optionOrders[index];}
+      saveState();$('quiz').classList.remove('hidden');$('finish').classList.add('hidden');render();
+      if(typeof updateGlobalStats==='function')updateGlobalStats();
+     };
+     window.resetCurrentParticleQuestion=function(){
+      const list=getFilteredPQ(),item=list[pqIdx];if(!item)return;
+      if(pqLocked){const userStr=pqUserAns.join('、'),ok=userStr===item.answers.join('、')||(item.alt&&userStr===item.alt);pqTotalCount=Math.max(0,pqTotalCount-1);if(ok)pqOkCount=Math.max(0,pqOkCount-1);}
+      pqLocked=false;pqUserAns=new Array(item.answers.length).fill('');pqActiveSlot=0;
+      $('pqScore').textContent='Score : '+pqOkCount+' / '+pqTotalCount;renderParticleQuiz();
+      if(typeof updateGlobalStats==='function')updateGlobalStats();
+     };
+     window.resetCurrentJlptQuestion=function(){
+      const list=getFilteredJlpt(),q=list[jlptIdx];if(!q)return;
+      delete jlptAns[q.gid];localStorage.setItem('jlpt_ans_v5',JSON.stringify(jlptAns));
+      renderJlptQuestion();updateGlobalStats();
+     };
+    `;
+    (d.head||d.documentElement).appendChild(helperScript);
+   }
+   addReset(foot,'siteQuizReset',()=>{if(typeof w.resetCurrentQuestion==='function')w.resetCurrentQuestion();});
    const pqActions=d.getElementById('pqRand')?.parentElement;
-   addReset(pqActions,'siteParticlesReset',()=>{w.pqIdx=0;w.pqUserAns=[];w.pqActiveSlot=0;w.pqLocked=false;w.pqOkCount=0;w.pqTotalCount=0;const score=d.getElementById('pqScore');if(score)score.textContent='Score : 0 / 0';if(typeof w.renderParticleQuiz==='function')w.renderParticleQuiz();});
+   addReset(pqActions,'siteParticlesReset',()=>{if(typeof w.resetCurrentParticleQuestion==='function')w.resetCurrentParticleQuestion();});
    const jlpt=d.getElementById('jlptReset');
    if(jlpt){
     jlpt.style.cssText+=';width:100%;min-height:48px;font-size:15px;font-weight:750';
@@ -671,7 +695,7 @@ appFrame.addEventListener('load',()=>{
      event.preventDefault();event.stopImmediatePropagation();
      if(!jlptArmed){jlptArmed=true;jlpt.textContent='Confirmer l’effacement ?';jlptTimer=setTimeout(()=>{jlptArmed=false;jlpt.textContent='Réinitialiser';},4000);return;}
      clearTimeout(jlptTimer);jlptArmed=false;jlpt.textContent='Réinitialiser';
-     if(typeof jlpt.onclick==='function')jlpt.onclick.call(jlpt,event);
+     if(typeof w.resetCurrentJlptQuestion==='function')w.resetCurrentJlptQuestion();
     },true);
    }
    const style=d.createElement('style');style.textContent='.site-reset-row{display:flex;width:100%;margin:12px 0 18px}.site-reset-row button{flex:1 1 100%}';d.head.appendChild(style);
