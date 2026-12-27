@@ -358,6 +358,11 @@ const viContentWords={
   "être ordinaire": "bình thường",
   "téléphone portable": "điện thoại di động",
   "rose": "hoa hồng",
+  "affection": "tình cảm",
+  "affection, amour": "tình cảm",
+  "haine": "sự căm ghét",
+  "jalousie": "ghen tị",
+  "indifférence": "sự thờ ơ",
   "érable": "cây phong",
   "cerisier": "cây anh đào",
   "cerisier, fleur de cerisier": "cây anh đào, hoa anh đào",
@@ -1317,6 +1322,10 @@ appFrame.addEventListener('load',()=>{
   try{
    w.eval("(function(){const targets=new Set(['体調不良','喜劇映画']);data.forEach((q,i)=>{if(!targets.has(q.word)||!Array.isArray(q.fOptions)||!q.meaning)return;const distractors=q.fOptions.filter(option=>option!==q.meaning);q.fOptions=[q.meaning,...distractors].slice(0,4);if(typeof optionOrders!=='undefined')delete optionOrders[i+'_f'];});if(typeof saveState==='function')saveState();if(typeof render==='function')render();})()");
   }catch(e){console.error('Correction de la validation française impossible',e);}
+  // Audit ciblé des choix de la rubrique : une réponse nette pour 愛情 et trois distracteurs distincts.
+  try{
+   w.eval("(function(){const q=data.find(item=>item.word==='愛情');if(!q)return;q.meaning='affection';q.fOptions=['affection','haine','jalousie','indifférence'];if(typeof optionOrders!=='undefined'){const i=data.indexOf(q);delete optionOrders[i+'_f'];}if(typeof saveState==='function')saveState();if(typeof render==='function')render();})()");
+  }catch(e){console.error('Correction des choix 愛情 impossible',e);}
   // Couleur orange des furigana dans l'iframe, y compris sur les thèmes clair et sombre.
   if(d&&!d.getElementById('siteFuriganaColor')){const furiganaStyle=d.createElement('style');furiganaStyle.id='siteFuriganaColor';furiganaStyle.textContent='ruby.site-furigana rt, ruby rt, rt{color:#ff9800!important;-webkit-text-fill-color:#ff9800!important;font-weight:700!important;}html.furigana-off rt{display:none!important;}';d.head.appendChild(furiganaStyle);}
   // Furigana personnels : lecture découpée kanji par kanji pour les mots validés.
