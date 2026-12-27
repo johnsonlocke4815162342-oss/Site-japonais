@@ -696,10 +696,12 @@ function translateUiTree(root){
   if(lang==='vi' && Object.prototype.hasOwnProperty.call(viContentWords,value))return viContentWords[value];
   if(lang==='fr'){for(const [source,translated] of Object.entries(viContentWords)){if(value===translated)return source;}}
   // Traduction des fragments français présents dans les libellés dynamiques (compteurs, retours et contenus générés).
-  const pairs=Object.entries(viContentWords).map(([source,translated])=>lang==='fr'?[translated,source]:[source,translated]).sort((a,b)=>b[0].length-a[0].length);
-  let replaced=value;
-  for(const [source,translated] of pairs){if(source && replaced.includes(source))replaced=replaced.split(source).join(translated);}
-  if(replaced!==value)return replaced;
+  if(lang==='vi'||lang==='fr'){
+   const pairs=Object.entries(viContentWords).map(([source,translated])=>lang==='fr'?[translated,source]:[source,translated]).sort((a,b)=>b[0].length-a[0].length);
+   let replaced=value;
+   for(const [source,translated] of pairs){if(source && replaced.includes(source))replaced=replaced.split(source).join(translated);}
+   if(replaced!==value)return replaced;
+  }
 
   for(const [source,variants] of Object.entries(uiWords)){
    if(value===source||variants.includes(value))return lang==='fr'?source:(variants[ix]||source);
