@@ -1007,6 +1007,8 @@ const viContentWords={
 
 };
 
+window.siteTranslateVietnameseText = value => (profile.language||'fr')==='vi' ? (Object.prototype.hasOwnProperty.call(viContentWords,String(value)) ? viContentWords[String(value)] : String(value)) : String(value);
+
 function translateUiTree(root){
  if(!root)return;
  const lang=profile.language||'fr',ix=uiLangOrder.indexOf(lang);
