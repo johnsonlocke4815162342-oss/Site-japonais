@@ -178,10 +178,10 @@ iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#10
  <header class="homeTop"><div class="homeBrand">日本語 <small>ESPACE D’APPRENTISSAGE</small></div><button id="homeProfileBtn" type="button"><span id="homeProfileAvatar">🦊</span><span>Ma fiche joueur</span></button></header>
  <h1 class="homeWelcome">こんにちは, <span id="homePlayerName">Élève</span> !</h1><p class="homeSubtitle">Prêt à progresser en japonais ? Choisis ton espace de travail.</p>
  <div class="homeGrid">
-  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🎯</span><strong>Exercices</strong><small>Teste tes connaissances avec les QCM.</small></button>
-  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">📚</span><strong>Apprentissage</strong><small>Retrouve tes cours et notions.</small></button>
-  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🔁</span><strong>Révisions</strong><small>Revois les notions déjà étudiées.</small></button>
-  <button class="homeMenu" type="button" data-open-app><span class="menuEmoji">🈶</span><strong>Kanji</strong><small>Entraîne-toi à reconnaître les kanji.</small></button>
+  <button class="homeMenu" type="button" data-open-app="exercices"><span class="menuEmoji">🎯</span><strong>Exercices</strong><small>Teste tes connaissances avec les QCM.</small></button>
+  <button class="homeMenu" type="button" data-open-app="cours"><span class="menuEmoji">📚</span><strong>Apprentissage</strong><small>Retrouve tes cours et notions.</small></button>
+  <button class="homeMenu" type="button" data-open-app="revisions"><span class="menuEmoji">🔁</span><strong>Révisions</strong><small>Revois les notions déjà étudiées.</small></button>
+  <button class="homeMenu" type="button" data-open-app="kanji"><span class="menuEmoji">🈶</span><strong>Kanji</strong><small>Entraîne-toi à reconnaître les kanji.</small></button>
   <button class="homeMenu" type="button" data-open-slang><span class="menuEmoji">💬</span><strong>Slang / スラング</strong><small>Argot et expressions familières japonaises.</small></button>
  </div><p class="homeFooter">続けて頑張ろう · Continue tes efforts !</p>
  </div></section>
@@ -391,8 +391,14 @@ function openLearningDestination(destination){
   try{
    const w=appFrame.contentWindow;
    if(!w)return;
-   if(destination==='cours'&&typeof w.openCours==='function')w.openCours('vocab');
-   else if(typeof w.openExercices==='function')w.openExercices('quiz');
+   if(destination==='cours'&&typeof w.openCours==='function'){
+    w.openCours('vocab');
+   }else if(destination==='kanji'&&typeof w.openExercices==='function'){
+    // Accès direct à l'onglet « QCM Kanji & Particules ».
+    w.openExercices('quiz');
+   }else if(typeof w.openExercices==='function'){
+    w.openExercices('quiz');
+   }
   }catch(error){console.error('Navigation vers la section demandée impossible',error);}
  };
  try{
@@ -401,9 +407,7 @@ function openLearningDestination(destination){
  }catch(error){appFrame.addEventListener('load',openDestination,{once:true});}
 }
 document.querySelectorAll('[data-open-app]').forEach(button=>button.addEventListener('click',()=>{
- const label=(button.querySelector('strong')?.textContent||'').trim().toLocaleLowerCase('fr');
- const destination=label==='apprentissage'?'cours':'exercices';
- openLearningDestination(destination);
+ openLearningDestination(button.dataset.openApp||'exercices');
 }));
 document.querySelector('[data-open-slang]').addEventListener('click',()=>showScreen('slang'));
 document.getElementById('backFromSlang').addEventListener('click',enterHome);
