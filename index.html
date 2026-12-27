@@ -963,7 +963,7 @@ const viContentWords={
 function translateUiTree(root){
  if(!root)return;
  const lang=profile.language||'fr',ix=uiLangOrder.indexOf(lang);
- const definitionHeadingLabels={'en':'② DEFINITION — ENGLISH','es':'② DEFINICIÓN — ESPAÑOL','ne':'② अर्थ — नेपाली','my':'② အဓိပ္ပါယ် — မြန်မာ','vi':'② NGHĨA — TIẾNG VIỆT','ko':'② 뜻 — 한국어','zh-hk':'② 詞義 — 繁體中文（香港）','zh-tw':'② 詞義 — 繁體中文（台灣）','zh':'② 释义 — 简体中文','kk':'② МАҒЫНАСЫ — ҚАЗАҚША','ru':'② ЗНАЧЕНИЕ — РУССКИЙ','de':'② BEDEUTUNG — DEUTSCH'};
+ const definitionHeadingLabels={'en':'② DEFINITION — ENGLISH','es':'② DEFINICIÓN — ESPAÑOL','ne':'② अर्थ — नेपाली','my':'② အဓိပ္ပါယ် — မြန်မာ','vi':'② ĐỊNH NGHĨA — TIẾNG VIỆT','ko':'② 뜻 — 한국어','zh-hk':'② 詞義 — 繁體中文（香港）','zh-tw':'② 詞義 — 繁體中文（台灣）','zh':'② 释义 — 简体中文','kk':'② МАҒЫНАСЫ — ҚАЗАҚША','ru':'② ЗНАЧЕНИЕ — РУССКИЙ','de':'② BEDEUTUNG — DEUTSCH'};
  const translateValue=value=>{
   if(value==='② DÉFINITION — FRANÇAIS'||Object.values(definitionHeadingLabels).includes(value))return lang==='fr'?'② DÉFINITION — FRANÇAIS':(definitionHeadingLabels[lang]||value);
   if(lang==='vi' && Object.prototype.hasOwnProperty.call(viContentWords,value))return viContentWords[value];
