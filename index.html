@@ -1012,6 +1012,9 @@ function viRestoreOriginals(root){
 }
 function viIsProtectedNode(n,trim){
  const p=n.parentElement;if(!p)return true;
+ // Ne consommer le quota que pour le contenu actuellement affiché.
+ // Les sections masquées seront traitées lorsqu'elles seront ouvertes.
+ if(p.closest('[hidden],.hidden,[aria-hidden="true"]'))return true;
  if(p.closest('script,style,textarea,input,[data-no-translate],.jp,.romaji,[class*="romaji"],[data-romaji],.kanji,.reading,.p-glyph,.n1-term,.vc-word'))return true;
  if(/^[\s\u3040-\u30ff\u3400-\u9fff、。，．！？「」『』（）【】〜・ー]+$/.test(trim))return true;
  if(p.classList.contains('small')&&p.previousElementSibling?.classList.contains('jp'))return true;
@@ -1118,9 +1121,9 @@ function applyInterfaceLanguage(){
   translateUiTree(document);
   viQueueAutoTranslation(document);
   shellLangObserver=new MutationObserver(()=>{translateUiTree(document);viQueueAutoTranslation(document);});
-  shellLangObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+  shellLangObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
  }
- try{const fd=appFrame.contentDocument;if(fd){translateUiTree(fd);viQueueAutoTranslation(fd);if(lang!=='fr'){frameLangObserver=new MutationObserver(()=>{translateUiTree(fd);viQueueAutoTranslation(fd);});frameLangObserver.observe(fd.body,{childList:true,subtree:true,characterData:true});}}}catch(e){}
+ try{const fd=appFrame.contentDocument;if(fd){translateUiTree(fd);viQueueAutoTranslation(fd);if(lang!=='fr'){frameLangObserver=new MutationObserver(()=>{translateUiTree(fd);viQueueAutoTranslation(fd);});frameLangObserver.observe(fd.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});}}}catch(e){}
  const b=document.getElementById('languageBtn');if(b)b.textContent='🌐 '+(lang==='fr'?'FR':lang.toUpperCase());
 }
 document.getElementById('languageSelect').addEventListener('change',()=>setTimeout(applyInterfaceLanguage,0));
