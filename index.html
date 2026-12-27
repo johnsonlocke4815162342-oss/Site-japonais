@@ -684,7 +684,6 @@ appFrame.addEventListener('load',()=>{
     `;
     (d.head||d.documentElement).appendChild(helperScript);
    }
-   const quiz=d.getElementById('quiz'),foot=quiz&&quiz.querySelector('.foot');
    addReset(foot,'siteQuizReset',()=>{if(typeof w.resetCurrentQuestion==='function')w.resetCurrentQuestion();});
    const pqActions=d.getElementById('pqRand')?.parentElement;
    addReset(pqActions,'siteParticlesReset',()=>{if(typeof w.resetCurrentParticleQuestion==='function')w.resetCurrentParticleQuestion();});
