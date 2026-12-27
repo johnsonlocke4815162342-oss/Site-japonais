@@ -296,6 +296,55 @@ const openProfile=()=>{refreshProfileStats();renderProfile();profileOverlay.clas
 document.getElementById('profileBtn').addEventListener('click',openProfile);
 document.getElementById('languageBtn').addEventListener('click',()=>{openProfile();setTimeout(()=>document.getElementById('languageSettings').scrollIntoView({behavior:'smooth',block:'center'}),60);});
 document.getElementById('languageSelect').addEventListener('change',e=>{profile.language=e.target.value;saveProfile();});
+
+const uiLangOrder=['en','es','ne','my','vi','ko','zh-hk','zh-tw','zh','kk','ru','de'];
+const uiWords={
+'Exercices':['Exercises','Ejercicios','अभ्यास','လေ့ကျင့်ခန်းများ','Bài tập','연습','練習','練習','练习','Жаттығулар','Упражнения','Übungen'],
+'Apprentissage':['Learning','Aprendizaje','अध्ययन','သင်ယူခြင်း','Học tập','학습','學習','學習','学习','Оқу','Обучение','Lernen'],
+'Révisions':['Review','Repaso','पुनरावृत्ति','ပြန်လည်လေ့လာခြင်း','Ôn tập','복습','複習','複習','复习','Қайталау','Повторение','Wiederholung'],
+'Ma fiche joueur':['My player card','Mi ficha de jugador','मेरो खेलाडी कार्ड','ကျွန်ုပ်၏ ကစားသမားကတ်','Thẻ người chơi của tôi','내 플레이어 카드','我的玩家卡','我的玩家卡','我的玩家卡','Ойыншы картам','Моя карточка игрока','Meine Spielerkarte'],
+'Prêt à progresser en japonais ? Choisis ton espace de travail.':['Ready to improve your Japanese? Choose your workspace.','¿Listo para mejorar tu japonés? Elige tu espacio de trabajo.','जापानी सुधार्न तयार हुनुहुन्छ? आफ्नो अध्ययन क्षेत्र छान्नुहोस्।','ဂျပန်စာ တိုးတက်ဖို့ အသင့်ဖြစ်ပြီလား။ လေ့လာမည့်နေရာကို ရွေးပါ။','Sẵn sàng tiến bộ tiếng Nhật chưa? Hãy chọn khu vực học tập.','일본어 실력을 키울 준비가 되었나요? 학습 공간을 선택하세요.','準備好提升日語能力了嗎？選擇你的學習空間。','準備好提升日語能力了嗎？選擇你的學習空間。','准备好提升日语能力了吗？选择你的学习空间。','Жапон тіліңді жақсартуға дайынсың ба? Оқу бөлімін таңда.','Готовы улучшить японский? Выберите раздел.','Bereit, dein Japanisch zu verbessern? Wähle deinen Lernbereich.'],
+'Mon profil':['My profile','Mi perfil','मेरो प्रोफाइल','ကျွန်ုပ်၏ ကိုယ်ရေးအချက်အလက်','Hồ sơ của tôi','내 프로필','我的個人資料','我的個人資料','我的个人资料','Менің профилім','Мой профиль','Mein Profil'],
+'Bonnes réponses':['Correct answers','Respuestas correctas','सही उत्तरहरू','အဖြေမှန်များ','Câu trả lời đúng','정답','答對次數','答對次數','答对次数','Дұрыс жауаптар','Правильные ответы','Richtige Antworten'],
+'Réussite':['Success rate','Aciertos','सफलता दर','အောင်မြင်မှုနှုန်း','Tỷ lệ đúng','정답률','正確率','正確率','正确率','Дұрыстық пайызы','Процент успеха','Erfolgsquote'],
+'Mon pseudo':['My username','Mi nombre de usuario','मेरो प्रयोगकर्ता नाम','ကျွန်ုပ်၏ အသုံးပြုသူအမည်','Tên người dùng','내 닉네임','我的暱稱','我的暱稱','我的昵称','Менің лақап атым','Мой псевдоним','Mein Benutzername'],
+'Choisir mon avatar':['Choose my avatar','Elegir mi avatar','मेरो अवतार छान्नुहोस्','ကျွန်ုပ်၏ ကိုယ်ပွားကို ရွေးပါ','Chọn hình đại diện','아바타 선택','選擇我的頭像','選擇我的頭像','选择我的头像','Аватарымды таңдау','Выбрать аватар','Meinen Avatar wählen'],
+'Forme du cadre':['Frame shape','Forma del marco','फ्रेमको आकार','ဘောင်ပုံစံ','Hình dạng khung','프레임 모양','頭像框形狀','頭像框形狀','头像框形状','Жақтау пішіні','Форма рамки','Rahmenform'],
+'Couleur du cadre':['Frame color','Color del marco','फ्रेमको रङ','ဘောင်အရောင်','Màu khung','프레임 색상','頭像框顏色','頭像框顏色','头像框颜色','Жақтау түсі','Цвет рамки','Rahmenfarbe'],
+'Motif de la bannière':['Banner pattern','Diseño del banner','ब्यानरको ढाँचा','ဘန်နာပုံစံ','Họa tiết biểu ngữ','배너 패턴','橫幅圖案','橫幅圖案','横幅图案','Баннер өрнегі','Узор баннера','Bannermuster'],
+'Couleur de la bannière':['Banner color','Color del banner','ब्यानरको रङ','ဘန်နာအရောင်','Màu biểu ngữ','배너 색상','橫幅顏色','橫幅顏色','横幅颜色','Баннер түсі','Цвет баннера','Bannerfarbe'],
+'Langue de l’interface':['Interface language','Idioma de la interfaz','इन्टरफेस भाषा','အင်တာဖေ့စ်ဘာသာစကား','Ngôn ngữ giao diện','인터페이스 언어','介面語言','介面語言','界面语言','Интерфейс тілі','Язык интерфейса','Oberflächensprache'],
+'Affichage du japonais':['Japanese display','Visualización del japonés','जापानी प्रदर्शन','ဂျပန်စာ ပြသမှု','Hiển thị tiếng Nhật','일본어 표시','日文顯示','日文顯示','日文显示','Жапон тілін көрсету','Отображение японского','Japanisch anzeigen'],
+'Couleur de profil':['Profile color','Color del perfil','प्रोफाइलको रङ','ပရိုဖိုင်အရောင်','Màu hồ sơ','프로필 색상','個人資料顏色','個人資料顏色','个人资料颜色','Профиль түсі','Цвет профиля','Profilfarbe'],
+'← Accueil':['← Home','← Inicio','← गृहपृष्ठ','← မူလစာမျက်နှာ','← Trang chủ','← 홈','← 首頁','← 首頁','← 首页','← Басты бет','← Главная','← Startseite']
+};
+function translateUiTree(root){
+ const lang=profile.language||'fr';if(!root||lang==='fr')return;
+ const ix=uiLangOrder.indexOf(lang);if(ix<0)return;
+ const doc=root.ownerDocument||root,walker=doc.createTreeWalker(root.body||root,NodeFilter.SHOW_TEXT);let n;
+ while((n=walker.nextNode())){
+  if(n.parentElement?.closest('script,style,textarea,input,select,option,[data-no-translate]'))continue;
+  const raw=n.nodeValue,trim=raw.trim(),arr=uiWords[trim];if(arr&&arr[ix])n.nodeValue=raw.replace(trim,arr[ix]);
+ }
+ const attrs=['placeholder','aria-label','title'];
+ root.querySelectorAll?.('input,button,[aria-label],[title]').forEach(el=>attrs.forEach(a=>{const v=el.getAttribute(a),arr=uiWords[v];if(arr&&arr[ix])el.setAttribute(a,arr[ix]);}));
+}
+let shellLangObserver,frameLangObserver;
+function applyInterfaceLanguage(){
+ const lang=profile.language||'fr';document.documentElement.lang=lang.split('-')[0];
+ shellLangObserver?.disconnect();frameLangObserver?.disconnect();
+ if(lang!=='fr'){
+  translateUiTree(document);
+  shellLangObserver=new MutationObserver(()=>translateUiTree(document));
+  shellLangObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ try{const fd=appFrame.contentDocument;if(fd){translateUiTree(fd);if(lang!=='fr'){frameLangObserver=new MutationObserver(()=>translateUiTree(fd));frameLangObserver.observe(fd.body,{childList:true,subtree:true,characterData:true});}}}catch(e){}
+ const b=document.getElementById('languageBtn');if(b)b.textContent='🌐 '+(lang==='fr'?'FR':lang.toUpperCase());
+}
+document.getElementById('languageSelect').addEventListener('change',()=>setTimeout(applyInterfaceLanguage,0));
+appFrame.addEventListener('load',()=>setTimeout(applyInterfaceLanguage,100));
+setTimeout(applyInterfaceLanguage,0);
+
 document.getElementById('profileClose').addEventListener('click',()=>profileOverlay.classList.remove('open'));
 profileOverlay.addEventListener('click',e=>{if(e.target===profileOverlay)profileOverlay.classList.remove('open');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')profileOverlay.classList.remove('open');});
