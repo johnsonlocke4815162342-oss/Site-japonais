@@ -968,9 +968,10 @@ function translateUiTree(root){
   if(value==='② DÉFINITION — FRANÇAIS'||Object.values(definitionHeadingLabels).includes(value))return lang==='fr'?'② DÉFINITION — FRANÇAIS':(definitionHeadingLabels[lang]||value);
   if(lang==='vi' && Object.prototype.hasOwnProperty.call(viContentWords,value))return viContentWords[value];
   if(lang!=='vi'){for(const [source,translated] of Object.entries(viContentWords)){if(value===translated)return source;}}
-  // Traduction des fragments français présents dans les libellés dynamiques (compteurs, retours et contenus générés).
-  if(lang==='vi'||lang==='fr'){
-   const pairs=Object.entries(viContentWords).map(([source,translated])=>lang==='fr'?[translated,source]:[source,translated]).sort((a,b)=>b[0].length-a[0].length);
+  // Normaliser les fragments déjà traduits en vietnamien avant toute autre langue.
+  // Cela évite d'envoyer du vietnamien à MyMemory avec le français comme langue source.
+  {
+   const pairs=Object.entries(viContentWords).map(([source,translated])=>lang==='vi'?[source,translated]:[translated,source]).sort((a,b)=>b[0].length-a[0].length);
    let replaced=value;
    for(const [source,translated] of pairs){if(source && replaced.includes(source))replaced=replaced.split(source).join(translated);}
    if(replaced!==value)return replaced;
@@ -991,7 +992,7 @@ function translateUiTree(root){
  root.querySelectorAll?.('input,button,[aria-label],[title]').forEach(el=>attrs.forEach(a=>{const v=el.getAttribute(a);if(v){const next=translateValue(v);if(next!==v)el.setAttribute(a,next);}}));
 }
 
-const viAutoCacheKey='japanese_site_auto_cache_v3';
+const viAutoCacheKey='japanese_site_auto_cache_v4';
 const viAutoUsageKey='japanese_site_auto_usage_v2';
 const viAutoNodeState=new WeakMap();
 const viAutoPendingTexts=new Set();
