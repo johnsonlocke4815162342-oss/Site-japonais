@@ -1056,7 +1056,10 @@ function viIsProtectedNode(n,trim){
  // Ne consommer le quota que pour le contenu actuellement affiché.
  // Les sections masquées seront traitées lorsqu'elles seront ouvertes.
  if(p.closest('[hidden],.hidden,[aria-hidden="true"]'))return true;
- if(p.closest('script,style,textarea,input,[data-no-translate],.jp,.romaji,[class*="romaji"],[data-romaji],.reading,.p-glyph,.n1-term,.vc-word'))return true;
+ if(p.closest('script,style,textarea,input,[data-no-translate],.romaji,[class*="romaji"],[data-romaji]'))return true;
+ // Ne pas bloquer un conteneur entier parce qu'il contient du japonais :
+ // viPrepareAutoText protège les kanji/kana dans le texte mixte et traduit le français autour.
+ // Les lectures purement japonaises sont déjà filtrées par le test Unicode ci-dessous.
  if(/^[\s\u3040-\u30ff\u3400-\u9fff、。，．！？「」『』（）【】〜・ー]+$/.test(trim))return true;
  if(p.classList.contains('small')&&p.previousElementSibling?.classList.contains('jp'))return true;
  if(/^[\s\d.,:;!?()[\]{}%+\-–—→←★☆✓✗]+$/.test(trim))return true;
