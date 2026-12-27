@@ -794,6 +794,7 @@ const viAutoCacheKey='japanese_site_vi_auto_cache_v1';
 const viAutoUsageKey='japanese_site_vi_auto_usage_v1';
 const viAutoNodeState=new WeakMap();
 const viAutoPendingTexts=new Set();
+const viAutoQueuedNodes=new WeakSet();
 let viAutoQueue=[],viAutoBusy=false,viAutoPaused=false;
 let viAutoCache={};
 try{viAutoCache=JSON.parse(localStorage.getItem(viAutoCacheKey)||'{}')||{};}catch(e){viAutoCache={};}
@@ -851,7 +852,7 @@ function viQueueAutoTranslation(root){
   if(state&&trim===state.translated)continue;
   if(state)viAutoNodeState.delete(n);
   if(viAutoCache[trim]){const translated=viAutoCache[trim];viAutoNodeState.set(n,{original:trim,translated});n.nodeValue=raw.replace(trim,translated);continue;}
-  viAutoPendingTexts.add(trim);viAutoQueue.push({node:n,original:trim});
+  if(!viAutoQueuedNodes.has(n)){viAutoQueuedNodes.add(n);viAutoPendingTexts.add(trim);viAutoQueue.push({node:n,original:trim});}
  }
  viRunAutoQueue();
 }
@@ -860,12 +861,12 @@ async function viRunAutoQueue(){
  viAutoBusy=true;
  while(viAutoQueue.length&&(profile.language||'fr')==='vi'){
   const item=viAutoQueue.shift(),n=item.node;
-  if(!n.isConnected||n.nodeValue.trim()!==item.original){viAutoPendingTexts.delete(item.original);continue;}
+  if(!n.isConnected||n.nodeValue.trim()!==item.original){viAutoQueuedNodes.delete(n);viAutoPendingTexts.delete(item.original);continue;}
   if(viAutoCache[item.original]){
-   const translated=viAutoCache[item.original];viAutoNodeState.set(n,{original:item.original,translated});n.nodeValue=n.nodeValue.replace(item.original,translated);viAutoPendingTexts.delete(item.original);continue;
+   const translated=viAutoCache[item.original];viAutoNodeState.set(n,{original:item.original,translated});n.nodeValue=n.nodeValue.replace(item.original,translated);viAutoQueuedNodes.delete(n);viAutoPendingTexts.delete(item.original);continue;
   }
   const usage=viAutoUsage();
-  if(usage.chars+item.original.length>4800){viAutoPendingTexts.delete(item.original);viAutoPaused=true;break;}
+  if(usage.chars+item.original.length>4800){viAutoQueuedNodes.delete(n);viAutoPendingTexts.delete(item.original);viAutoPaused=true;break;}
   try{
    const prepared=viPrepareAutoText(item.original);
    const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(prepared.request)+'&langpair=fr%7Cvi';
@@ -876,19 +877,22 @@ async function viRunAutoQueue(){
    const box=document.createElement('textarea');box.innerHTML=payload.responseData.translatedText;
    const rawTranslated=box.value.trim();
    const translated=viRestoreJapaneseTokens(rawTranslated,prepared.japanese);
-   if(!translated||translated===item.original){viAutoPendingTexts.delete(item.original);await new Promise(resolve=>setTimeout(resolve,350));continue;}
+   if(!translated||translated===item.original){viAutoQueuedNodes.delete(n);viAutoPendingTexts.delete(item.original);await new Promise(resolve=>setTimeout(resolve,350));continue;}
    viAutoCache[item.original]=translated;viSaveAutoCache();
    usage.chars+=item.original.length;try{localStorage.setItem(viAutoUsageKey,JSON.stringify(usage));}catch(e){}
    if(n.isConnected&&n.nodeValue.trim()===item.original&&(profile.language||'fr')==='vi'){
     viAutoNodeState.set(n,{original:item.original,translated});
     n.nodeValue=n.nodeValue.replace(item.original,translated);
    }
+   viAutoQueuedNodes.delete(n);
   }catch(e){
    viAutoPaused=true;
    console.warn('Vietnamese auto-translation paused:',e);
+   viAutoQueuedNodes.delete(n);
    viAutoPendingTexts.delete(item.original);
    break;
   }
+  viAutoQueuedNodes.delete(n);
   viAutoPendingTexts.delete(item.original);
   await new Promise(resolve=>setTimeout(resolve,350));
  }
