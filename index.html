@@ -1117,8 +1117,6 @@ async function viRunAutoQueue(){
   if(viAutoCache[item.cacheKey]){
    const translated=viAutoCache[item.cacheKey];viAutoNodeState.set(n,{original:item.original,translated});n.nodeValue=n.nodeValue.replace(item.original,translated);viAutoQueuedNodes.delete(n);viAutoPendingTexts.delete(item.cacheKey);continue;
   }
-  const usage=viAutoUsage();
-  if(usage.chars+item.original.length>4800){viAutoQueuedNodes.delete(n);viAutoPendingTexts.delete(item.cacheKey);viAutoPaused=true;break;}
   try{
    const prepared=viPrepareAutoText(item.original);
    const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(prepared.request)+'&langpair=fr%7C'+encodeURIComponent(viTargetCodes[lang]);
@@ -1131,18 +1129,23 @@ async function viRunAutoQueue(){
    const translated=viRestoreJapaneseTokens(rawTranslated,prepared.japanese);
    if(!translated||translated===item.original){viAutoQueuedNodes.delete(n);viAutoPendingTexts.delete(item.cacheKey);await new Promise(resolve=>setTimeout(resolve,350));continue;}
    viAutoCache[item.cacheKey]=translated;viSaveAutoCache();
-   usage.chars+=item.original.length;try{localStorage.setItem(viAutoUsageKey,JSON.stringify(usage));}catch(e){}
    if(n.isConnected&&n.nodeValue.trim()===item.original&&(profile.language||'fr')===lang){
     viAutoNodeState.set(n,{original:item.original,translated});
     n.nodeValue=n.nodeValue.replace(item.original,translated);
    }
    viAutoQueuedNodes.delete(n);
   }catch(e){
-   viAutoPaused=true;
-   console.warn('Automatic translation paused:',e);
-   viAutoQueuedNodes.delete(n);
-   viAutoPendingTexts.delete(item.cacheKey);
-   break;
+   // Une réponse indisponible ne doit pas bloquer toutes les autres réponses du quiz.
+   item.attempts=(item.attempts||0)+1;
+   console.warn('Automatic translation failed for one text:',e);
+   if(item.attempts<3&&n.isConnected&&(profile.language||'fr')===lang){
+    viAutoQueue.push(item);
+    await new Promise(resolve=>setTimeout(resolve,1200*item.attempts));
+   }else{
+    viAutoQueuedNodes.delete(n);
+    viAutoPendingTexts.delete(item.cacheKey);
+   }
+   continue;
   }
   viAutoQueuedNodes.delete(n);
   viAutoPendingTexts.delete(item.cacheKey);
