@@ -1163,11 +1163,11 @@ function applyInterfaceLanguage(){
  shellLangObserver?.disconnect();frameLangObserver?.disconnect();
  if(lang!=='fr'){
   translateUiTree(document);
-  if(lang!=='my')viQueueAutoTranslation(document);
-  shellLangObserver=new MutationObserver(()=>{translateUiTree(document);if(lang!=='my')viQueueAutoTranslation(document);});
+  viQueueAutoTranslation(document);
+  shellLangObserver=new MutationObserver(()=>{translateUiTree(document);viQueueAutoTranslation(document);});
   shellLangObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
  }
- try{const fd=appFrame.contentDocument;if(fd){translateUiTree(fd);if(lang!=='my')viQueueAutoTranslation(fd);if(lang!=='fr'){frameLangObserver=new MutationObserver(()=>{translateUiTree(fd);if(lang!=='my')viQueueAutoTranslation(fd);});frameLangObserver.observe(fd.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});}}}catch(e){}
+ try{const fd=appFrame.contentDocument;if(fd){translateUiTree(fd);viQueueAutoTranslation(fd);if(lang!=='fr'){frameLangObserver=new MutationObserver(()=>{translateUiTree(fd);viQueueAutoTranslation(fd);});frameLangObserver.observe(fd.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});}}}catch(e){}
  const b=document.getElementById('languageBtn');if(b)b.textContent='🌐 '+(lang==='fr'?'FR':lang.toUpperCase());
 }
 document.getElementById('languageSelect').addEventListener('change',()=>setTimeout(applyInterfaceLanguage,0));
