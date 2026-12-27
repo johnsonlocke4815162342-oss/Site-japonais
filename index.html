@@ -809,11 +809,27 @@ function viRestoreOriginals(root){
 }
 function viIsProtectedNode(n,trim){
  const p=n.parentElement;if(!p)return true;
- if(/[\u3040-\u30ff\u3400-\u9fff]/.test(trim))return true;
- if(p.closest('script,style,textarea,input,select,option,[data-no-translate],.jp,.romaji,[class*="romaji"],[data-romaji],.kanji,.reading,.p-glyph,.n1-term,.vc-word'))return true;
+ if(p.closest('script,style,textarea,input,[data-no-translate],.jp,.romaji,[class*="romaji"],[data-romaji],.kanji,.reading,.p-glyph,.n1-term,.vc-word'))return true;
+ // Keep Japanese-only text untouched, but allow French explanations containing Japanese grammar or kanji.
+ if(/^[\s\u3040-\u30ff\u3400-\u9fff、。，．！？「」『』（）【】〜・ー]+$/.test(trim))return true;
  if(p.classList.contains('small')&&p.previousElementSibling?.classList.contains('jp'))return true;
- if(/^[\s\d.,:;!?()\[\]{}%+\-–—→←★☆✓✗]+$/.test(trim))return true;
+ if(/^[\s\d.,:;!?()[\]{}%+\-–—→←★☆✓✗]+$/.test(trim))return true;
  return false;
+}
+function viPrepareAutoText(original){
+ const japanese=[];
+ const request=original.replace(/[\u3040-\u30ff\u3400-\u9fff]+/g,part=>{
+  const token='ZXQJP'+japanese.length+'TOKENQXZ';japanese.push({token,part});return token;
+ });
+ return {request,japanese};
+}
+function viRestoreJapaneseTokens(translated,japanese){
+ let result=translated;
+ for(const item of japanese){
+  if(!result.toLowerCase().includes(item.token.toLowerCase()))return null;
+  result=result.replace(new RegExp(item.token,'gi'),item.part);
+ }
+ return result;
 }
 function viAutoUsage(){
  let d={day:new Date().toISOString().slice(0,10),chars:0};
@@ -835,7 +851,7 @@ function viQueueAutoTranslation(root){
   if(state&&trim===state.translated)continue;
   if(state)viAutoNodeState.delete(n);
   if(viAutoCache[trim]){const translated=viAutoCache[trim];viAutoNodeState.set(n,{original:trim,translated});n.nodeValue=raw.replace(trim,translated);continue;}
-  if(!viAutoPendingTexts.has(trim)){viAutoPendingTexts.add(trim);viAutoQueue.push({node:n,original:trim});}
+  viAutoPendingTexts.add(trim);viAutoQueue.push({node:n,original:trim});
  }
  viRunAutoQueue();
 }
@@ -851,13 +867,15 @@ async function viRunAutoQueue(){
   const usage=viAutoUsage();
   if(usage.chars+item.original.length>4800){viAutoPendingTexts.delete(item.original);viAutoPaused=true;break;}
   try{
-   const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(item.original)+'&langpair=fr%7Cvi';
+   const prepared=viPrepareAutoText(item.original);
+   const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(prepared.request)+'&langpair=fr%7Cvi';
    const response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit'});
    if(!response.ok)throw new Error('HTTP '+response.status);
    const payload=await response.json();
    if(Number(payload.responseStatus)!==200||!payload.responseData?.translatedText)throw new Error(payload.responseDetails||'Translation unavailable');
    const box=document.createElement('textarea');box.innerHTML=payload.responseData.translatedText;
-   const translated=box.value.trim();
+   const rawTranslated=box.value.trim();
+   const translated=viRestoreJapaneseTokens(rawTranslated,prepared.japanese);
    if(!translated||translated===item.original){viAutoPendingTexts.delete(item.original);await new Promise(resolve=>setTimeout(resolve,350));continue;}
    viAutoCache[item.original]=translated;viSaveAutoCache();
    usage.chars+=item.original.length;try{localStorage.setItem(viAutoUsageKey,JSON.stringify(usage));}catch(e){}
