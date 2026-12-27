@@ -3826,6 +3826,24 @@ if(typeof saveState==="function")saveState();
     if(__siteJapaneseResetCount)console.info("Site japonais : "+__siteJapaneseResetCount+" ancienne(s) réponse(s) réinitialisée(s) après correction.");
     saveState();
     render();
+    // Retraduire les options du menu après chaque reconstruction de ses libellés.
+    // Le numéro, l'état de progression et les éléments japonais restent inchangés.
+    if(typeof syncDropdownLabels==="function"&&!window.__siteViDropdownWrapped){
+      const __oldSyncDropdownLabels=syncDropdownLabels;
+      syncDropdownLabels=function(){
+        const result=__oldSyncDropdownLabels.apply(this,arguments);
+        try{
+          const parentWindow=window.parent;
+          const translate=parentWindow&&parentWindow.viQueueAutoTranslation;
+          if(parentWindow&&parentWindow.document.documentElement.lang==="vi"&&typeof translate==="function"){
+            translate(document.getElementById("qDropdown"));
+          }
+        }catch(e){}
+        return result;
+      };
+      window.__siteViDropdownWrapped=true;
+      syncDropdownLabels();
+    }
 
     // Aligner la clé de correction du mini-QCM de classe sur le premier choix français affiché.
     if(Array.isArray(CLASS_DATA)){
