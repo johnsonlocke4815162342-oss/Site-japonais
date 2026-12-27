@@ -710,7 +710,7 @@ function translateUiTree(root){
  };
  const doc=root.ownerDocument||root,walker=doc.createTreeWalker(root.body||root,NodeFilter.SHOW_TEXT);let n;
  while((n=walker.nextNode())){
-  if(n.parentElement?.closest('script,style,textarea,input,select,option,[data-no-translate]'))continue;
+  if(n.parentElement?.closest('script,style,textarea,input,[data-no-translate]'))continue;
   const raw=n.nodeValue,trim=raw.trim();if(!trim)continue;
   const next=translateValue(trim);if(next!==trim)n.nodeValue=raw.replace(trim,next);
  }
