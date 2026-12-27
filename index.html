@@ -336,6 +336,16 @@ const viContentWords={
   "Recommencer": "Làm lại",
   "① LECTURE — HIRAGANA": "① CÁCH ĐỌC — HIRAGANA",
   "② DÉFINITION — FRANÇAIS": "② NGHĨA — TIẾNG VIỆT",
+"② SENS — FRANÇAIS": "② NGHĨA — TIẾNG VIỆT",
+"② SENS — FRANÇAIS ·": "② NGHĨA — TIẾNG VIỆT ·",
+"② DÉFINITION — FRANÇAIS ·": "② NGHĨA — TIẾNG VIỆT ·",
+"Définition française": "Định nghĩa tiếng Việt",
+"Définition — français": "Định nghĩa — tiếng Việt",
+"Sens en français": "Nghĩa tiếng Việt",
+"Réponse en français": "Đáp án bằng tiếng Pháp",
+"Réponses en français": "Các đáp án bằng tiếng Pháp",
+"Traduction française": "Bản dịch tiếng Việt",
+"FRANÇAIS": "TIẾNG VIỆT",
   "Passer": "Bỏ qua",
   "← Précédente": "← Câu trước",
   "Suivante →": "Câu tiếp theo →",
@@ -1042,8 +1052,16 @@ function viQueueAutoTranslation(root){
   if(state&&trim===state.translated)continue;
   if(state)viAutoNodeState.delete(n);
   if(viAutoCache[trim]){const translated=viAutoCache[trim];viAutoNodeState.set(n,{original:trim,translated});n.nodeValue=raw.replace(trim,translated);continue;}
-  if(!viAutoQueuedNodes.has(n)){viAutoQueuedNodes.add(n);viAutoPendingTexts.add(trim);viAutoQueue.push({node:n,original:trim});}
+  if(!viAutoQueuedNodes.has(n)){
+   viAutoQueuedNodes.add(n);viAutoPendingTexts.add(trim);
+   // Priorité aux réponses de vocabulaire : leurs choix sont des définitions françaises
+   // et doivent être traduits avant les longs textes secondaires de la page.
+   const parent=n.parentElement;
+   const answerPriority=parent?.closest('#meanings,.meanings,.f-options,.classMeanings,.class-meanings,.choice,.n1-fr,[data-answer-option]')?2:0;
+   viAutoQueue.push({node:n,original:trim,priority:answerPriority});
+  }
  }
+ viAutoQueue.sort((a,b)=>(b.priority||0)-(a.priority||0));
  viRunAutoQueue();
 }
 async function viRunAutoQueue(){
