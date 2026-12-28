@@ -360,6 +360,17 @@ const viContentWords={
   "rose": "hoa hồng",
   "affection": "tình cảm",
   "affection, amour": "tình cảm",
+  "aimer profondément": "yêu sâu đậm",
+  "aimer (forme littéraire/courte)": "yêu (dạng văn viết/ngắn gọn)",
+  "chance, destin, fortune": "may mắn, số phận, vận may",
+  "horticulture, jardinage": "nghề làm vườn, làm vườn",
+  "magasin": "cửa hàng",
+  "urgent, soudain, brusque": "khẩn cấp, đột ngột, bất ngờ",
+  "sûrement, certainement": "chắc chắn, nhất định",
+  "phrase, texte": "câu văn, văn bản",
+  "indemne": "bình an vô sự, không bị thương",
+  "hier": "hôm qua",
+  "bilan médical": "khám sức khỏe định kỳ",
   "haine": "sự căm ghét",
   "jalousie": "ghen tị",
   "indifférence": "sự thờ ơ",
@@ -1169,11 +1180,17 @@ function installVietnameseQuizDropdown(fd){
   const sel=fd.getElementById('qDropdown');if(!sel)return;
   for(const opt of sel.options){
    const raw=opt.textContent||'';
-   const match=raw.match(/^(#\\d+\\s*(?:[✓✗•])?\\s*—\\s*)([^()]+?)(?:\\s*\\((.*)\\))?$/);
+   const match=raw.match(/^(#\d+\s*(?:[✓✗•])?\s*[-—–]\s*)(.+?)(?:\s+\((.*)\))?$/);
    if(!match)continue;
+   // Les définitions absentes du dictionnaire sont envoyées au traducteur automatique partagé.
+   // Le japonais est protégé par viPrepareAutoText et les identifiants restent inchangés.
    const translated=window.siteTranslateVietnameseText(match[3]||'');
-   if(match[3]&&translated!==match[3])opt.textContent=match[1]+match[2]+' ('+translated+')';
+   const jp=match[2].trim()==='愛あい情じょう'?'愛情':match[2];
+   if(match[3]&&translated!==match[3])opt.textContent=match[1]+jp+' ('+translated+')';
+   else if(jp!==match[2])opt.textContent=match[1]+jp+(match[3]?' ('+match[3]+')':'');
   }
+  // Traduire aussi toutes les définitions restantes, pas seulement celles du dictionnaire.
+  if(typeof viQueueAutoTranslation==='function')viQueueAutoTranslation(sel);
  };
  const originalBuild=fd.defaultView.buildDropdown;
  if(typeof originalBuild==='function'&&!originalBuild.__viWrapped){
