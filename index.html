@@ -1192,6 +1192,28 @@ function installVietnameseQuizDropdown(fd){
   '運':'chance ; destin ; fortune',
   '文章':'texte ; écrit ; style d’écriture'
  };
+ const viMeaningStatic={
+  '寝足りる':'ngủ đủ giấc',
+  '怒った顔':'gương mặt giận dữ',
+  '喜劇映画':'phim hài',
+  '喜劇的':'mang tính hài hước ; khôi hài',
+  '喜劇':'hài kịch',
+  '体調不良':'tình trạng sức khỏe không tốt ; cảm thấy không khỏe',
+  '意味がある':'có ý nghĩa',
+  '病院を訪れる':'đến thăm bệnh viện',
+  '桜':'hoa anh đào ; cây anh đào',
+  '産業':'ngành công nghiệp',
+  '魔法使い':'pháp sư ; phù thủy',
+  '散る':'rụng (hoa, lá) ; phân tán',
+  '散る落葉':'những chiếc lá rụng',
+  '撮る':'chụp (ảnh) ; quay phim',
+  '治る':'khỏi bệnh ; được sửa chữa',
+  '割と':'khá ; tương đối',
+  '割とどうでもいい':'khá là không quan trọng ; tôi cũng chẳng quan tâm lắm',
+  '休む':'nghỉ ngơi ; nghỉ học/làm ; xin nghỉ',
+  '後輩':'đàn em ; người vào sau',
+  '意地悪い':'xấu tính ; ác ý ; nhỏ nhen'
+ };
  const save=()=>{try{localStorage.setItem(cacheKey,JSON.stringify(cache));}catch(e){}};
  const parse=raw=>raw.match(/^(#\d+\s*(?:[✓✗•])?\s*[-—–]\s*)(.+?)(?:\s+\((.*)\))?$/);
  const apply=(opt,prefix,jp,meaning,translated)=>{
@@ -1231,6 +1253,7 @@ function installVietnameseQuizDropdown(fd){
    const prefix=match[1],jp=match[2].trim(),rawMeaning=(match[3]||'').trim();
    const meaning=viMeaningRepairs[jp]||rawMeaning;
    if(!meaning)continue;
+   if(viMeaningStatic[jp]){apply(opt,prefix,jp,meaning,viMeaningStatic[jp]);continue;}
    const known=window.siteTranslateVietnameseText(meaning);
    if(known!==meaning){apply(opt,prefix,jp,meaning,known);continue;}
    if(cache[meaning]){apply(opt,prefix,jp,meaning,cache[meaning]);continue;}
