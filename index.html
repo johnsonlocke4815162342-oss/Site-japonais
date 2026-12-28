@@ -1180,7 +1180,7 @@ function installVietnameseQuizDropdown(fd){
   const sel=fd.getElementById('qDropdown');if(!sel)return;
   for(const opt of sel.options){
    const raw=opt.textContent||'';
-   const match=raw.match(/^(#\\d+\\s*(?:[✓✗•])?\\s*[-—–]\\s*)(.+?)(?:\\s+\\((.*)\\))?$/);
+   const match=raw.match(/^(#\d+\s*(?:[✓✗•])?\s*[-—–]\s*)(.+?)(?:\s+\((.*)\))?$/);
    if(!match)continue;
    // Les définitions absentes du dictionnaire sont envoyées au traducteur automatique partagé.
    // Le japonais est protégé par viPrepareAutoText et les identifiants restent inchangés.
