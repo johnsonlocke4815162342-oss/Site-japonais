@@ -1182,15 +1182,15 @@ function installVietnameseQuizDropdown(fd){
  let queue=[],busy=false;
  // Définitions japonaises corrigées à la source pour le menu ID.
  const viMeaningRepairs={
-  '守る':'bảo vệ; giữ gìn; tuân thủ (quy tắc)',
-  '少子':'tình trạng ít trẻ em sinh ra; tỷ lệ sinh thấp',
-  '木通':'akebi (một loại dây leo và quả ăn được vào mùa thu)',
-  '喜劇映画':'phim hài',
-  '日本人':'người Nhật Bản',
-  '意味がある':'có ý nghĩa',
-  '割と':'khá; tương đối',
-  '運':'vận may; số phận',
-  '文章':'bài viết; văn bản'
+  '守る':'protéger ; défendre ; respecter ou observer (une règle)',
+  '少子':'faible nombre d’enfants ; baisse de la natalité',
+  '木通':'akébie (plante grimpante et fruit comestible d’automne)',
+  '喜劇映画':'film comique ; comédie',
+  '日本人':'personne japonaise',
+  '意味がある':'avoir du sens ; être significatif',
+  '割と':'plutôt ; relativement',
+  '運':'chance ; destin ; fortune',
+  '文章':'texte ; écrit ; style d’écriture'
  };
  const save=()=>{try{localStorage.setItem(cacheKey,JSON.stringify(cache));}catch(e){}};
  const parse=raw=>raw.match(/^(#\d+\s*(?:[✓✗•])?\s*[-—–]\s*)(.+?)(?:\s+\((.*)\))?$/);
