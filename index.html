@@ -360,6 +360,17 @@ const viContentWords={
   "rose": "hoa hồng",
   "affection": "tình cảm",
   "affection, amour": "tình cảm",
+  "aimer profondément": "yêu sâu đậm",
+  "aimer (forme littéraire/courte)": "yêu (dạng văn viết/ngắn gọn)",
+  "chance, destin, fortune": "may mắn, số phận, vận may",
+  "horticulture, jardinage": "nghề làm vườn, làm vườn",
+  "magasin": "cửa hàng",
+  "urgent, soudain, brusque": "khẩn cấp, đột ngột, bất ngờ",
+  "sûrement, certainement": "chắc chắn, nhất định",
+  "phrase, texte": "câu văn, văn bản",
+  "indemne": "bình an vô sự, không bị thương",
+  "hier": "hôm qua",
+  "bilan médical": "khám sức khỏe định kỳ",
   "haine": "sự căm ghét",
   "jalousie": "ghen tị",
   "indifférence": "sự thờ ơ",
@@ -1169,7 +1180,7 @@ function installVietnameseQuizDropdown(fd){
   const sel=fd.getElementById('qDropdown');if(!sel)return;
   for(const opt of sel.options){
    const raw=opt.textContent||'';
-   const match=raw.match(/^(#\\d+\\s*(?:[✓✗•])?\\s*—\\s*)([^()]+?)(?:\\s*\\((.*)\\))?$/);
+   const match=raw.match(/^(#\\d+\\s*(?:[✓✗•])?\\s*[-—–]\\s*)([^()]+?)(?:\\s*\\((.*)\\))?$/);
    if(!match)continue;
    const translated=window.siteTranslateVietnameseText(match[3]||'');
    if(match[3]&&translated!==match[3])opt.textContent=match[1]+match[2]+' ('+translated+')';
