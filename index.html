@@ -1181,7 +1181,7 @@ function installVietnameseQuizDropdown(fd){
  const pending=new WeakSet();
  let queue=[],busy=false;
  const save=()=>{try{localStorage.setItem(cacheKey,JSON.stringify(cache));}catch(e){}};
- const parse=raw=>raw.match(/^(#\\d+\\s*(?:[✓✗•])?\\s*[-—–]\\s*)(.+?)(?:\\s+\\((.*)\\))?$/);
+ const parse=raw=>raw.match(/^(#\d+\s*(?:[✓✗•])?\s*[-—–]\s*)(.+?)(?:\s+\((.*)\))?$/);
  const apply=(opt,prefix,jp,meaning,translated)=>{
   if(!opt.isConnected||(profile.language||'fr')!=='vi')return;
   const current=parse(opt.textContent||'');
