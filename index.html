@@ -1180,6 +1180,18 @@ function installVietnameseQuizDropdown(fd){
  try{cache=JSON.parse(localStorage.getItem(cacheKey)||'{}')||{};}catch(e){cache={};}
  const pending=new WeakSet();
  let queue=[],busy=false;
+ // Définitions japonaises corrigées à la source pour le menu ID.
+ const viMeaningRepairs={
+  '守る':'bảo vệ; giữ gìn; tuân thủ (quy tắc)',
+  '少子':'tình trạng ít trẻ em sinh ra; tỷ lệ sinh thấp',
+  '木通':'akebi (một loại dây leo và quả ăn được vào mùa thu)',
+  '喜劇映画':'phim hài',
+  '日本人':'người Nhật Bản',
+  '意味がある':'có ý nghĩa',
+  '割と':'khá; tương đối',
+  '運':'vận may; số phận',
+  '文章':'bài viết; văn bản'
+ };
  const save=()=>{try{localStorage.setItem(cacheKey,JSON.stringify(cache));}catch(e){}};
  const parse=raw=>raw.match(/^(#\d+\s*(?:[✓✗•])?\s*[-—–]\s*)(.+?)(?:\s+\((.*)\))?$/);
  const apply=(opt,prefix,jp,meaning,translated)=>{
@@ -1216,7 +1228,8 @@ function installVietnameseQuizDropdown(fd){
   const sel=fd.getElementById('qDropdown');if(!sel)return;
   for(const opt of sel.options){
    const raw=opt.textContent||'',match=parse(raw);if(!match)continue;
-   const prefix=match[1],jp=match[2].trim(),meaning=(match[3]||'').trim();
+   const prefix=match[1],jp=match[2].trim(),rawMeaning=(match[3]||'').trim();
+   const meaning=viMeaningRepairs[jp]||rawMeaning;
    if(!meaning)continue;
    const known=window.siteTranslateVietnameseText(meaning);
    if(known!==meaning){apply(opt,prefix,jp,meaning,known);continue;}
