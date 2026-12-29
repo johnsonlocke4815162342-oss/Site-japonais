@@ -1179,7 +1179,7 @@ function installVietnameseQuizDropdown(fd){
  let cache={};
  try{cache=JSON.parse(localStorage.getItem(cacheKey)||'{}')||{};}catch(e){cache={};}
  const pending=new WeakSet();
- let queue=[],busy=false;
+ let queue=[],busy=false,dropdownFocused=false,deferred=[];
  // Définitions japonaises corrigées à la source pour le menu ID.
  const viMeaningRepairs={
   '守る':'protéger ; défendre ; respecter ou observer (une règle)',
@@ -2349,7 +2349,8 @@ function installVietnameseQuizDropdown(fd){
   if(!opt.isConnected||(profile.language||'fr')!=='vi')return;
   const current=parse(opt.textContent||'');
   if(!current)return;
-  // N'écraser que l'option dont le numéro et le mot japonais correspondent encore.
+  // Ne jamais modifier les options pendant que le menu natif est ouvert.
+  if(dropdownFocused){deferred.push({opt,prefix,jp,meaning,translated});return;}
   if(current[1]!==prefix||current[2]!==jp)return;
   opt.textContent=prefix+jp+(meaning?' ('+(translated||meaning)+')':'');
  };
@@ -2401,6 +2402,15 @@ function installVietnameseQuizDropdown(fd){
   wrapped.__viWrapped=true;fd.defaultView.syncDropdownLabels=wrapped;
  }
  const sel=fd.getElementById('qDropdown');
+ if(sel&&!sel.__viDropdownFocusHandlers){
+  sel.addEventListener('focus',()=>{dropdownFocused=true;});
+  sel.addEventListener('blur',()=>{
+   dropdownFocused=false;
+   const ready=deferred;deferred=[];
+   for(const item of ready)apply(item.opt,item.prefix,item.jp,item.meaning,item.translated);
+  });
+  sel.__viDropdownFocusHandlers=true;
+ }
  if(sel&&!sel.__viObserver){const observer=new MutationObserver(translateOptions);observer.observe(sel,{childList:true,subtree:true,characterData:true});sel.__viObserver=observer;}
  translateOptions();
 }
