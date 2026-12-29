@@ -2350,7 +2350,8 @@ function installVietnameseQuizDropdown(fd){
   const current=parse(opt.textContent||'');
   if(!current)return;
   // Ne jamais modifier les options pendant que le menu natif est ouvert.
-  if(dropdownFocused){deferred.push({opt,prefix,jp,meaning,translated});return;}
+  const activeSelect=fd.activeElement===fd.getElementById('qDropdown');
+  if(dropdownFocused||activeSelect){deferred.push({opt,prefix,jp,meaning,translated});return;}
   if(current[1]!==prefix||current[2]!==jp)return;
   opt.textContent=prefix+jp+(meaning?' ('+(translated||meaning)+')':'');
  };
@@ -2403,7 +2404,11 @@ function installVietnameseQuizDropdown(fd){
  }
  const sel=fd.getElementById('qDropdown');
  if(sel&&!sel.__viDropdownFocusHandlers){
-  sel.addEventListener('focus',()=>{dropdownFocused=true;});
+  const holdDropdown=()=>{dropdownFocused=true;};
+  sel.addEventListener('focus',holdDropdown);
+  sel.addEventListener('pointerdown',holdDropdown,{passive:true});
+  sel.addEventListener('touchstart',holdDropdown,{passive:true});
+  sel.addEventListener('mousedown',holdDropdown);
   sel.addEventListener('blur',()=>{
    dropdownFocused=false;
    const ready=deferred;deferred=[];
