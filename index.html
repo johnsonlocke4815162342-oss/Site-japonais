@@ -2395,7 +2395,16 @@ function installVietnameseQuizDropdown(fd){
  }
  const originalSync=fd.defaultView.syncDropdownLabels;
  if(typeof originalSync==='function'&&!originalSync.__viWrapped){
-  const wrapped=function(){const result=originalSync.apply(this,arguments);translateOptions();return result;};
+  const wrapped=function(){
+   const sel=fd.getElementById('qDropdown');
+   // Le sync original réécrit chaque option et replace la sélection sur l'index courant.
+   // Pendant l'ouverture native, cela fait clignoter la liste et la ramène vers Q39.
+   if(sel&&sel.matches(':focus')){fd.__siteDropdownSyncPending=true;return;}
+   fd.__siteDropdownSyncPending=false;
+   const result=originalSync.apply(this,arguments);
+   translateOptions();
+   return result;
+  };
   wrapped.__viWrapped=true;fd.defaultView.syncDropdownLabels=wrapped;
  }
  const sel=fd.getElementById('qDropdown');
@@ -2409,6 +2418,10 @@ function installVietnameseQuizDropdown(fd){
    dropdownFocused=false;
    const ready=deferred;deferred=[];
    for(const item of ready)if(item.lang===(profile.language||'fr'))apply(item.opt,item.prefix,item.jp,item.meaning,item.translated,item.lang);
+   if(fd.__siteDropdownSyncPending){
+    fd.__siteDropdownSyncPending=false;
+    fd.defaultView.syncDropdownLabels?.();
+   }
   });
   sel.__viDropdownFocusHandlers=true;
  }
