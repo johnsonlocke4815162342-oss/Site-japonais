@@ -2369,6 +2369,10 @@ function installVietnameseQuizDropdown(fd){
  const translateOptions=()=>{
   const lang=profile.language||'fr';
   const sel=fd.getElementById('qDropdown');if(!sel)return;
+  // Ne jamais réécrire les options pendant que le sélecteur natif est ouvert :
+  // Android peut alors figer/fermer la liste ou ignorer le choix tactile.
+  if(dropdownFocused||sel.matches(':focus')){fd.__siteDropdownTranslatePending=true;return;}
+  fd.__siteDropdownTranslatePending=false;
   for(const opt of sel.options){
    const raw=opt.dataset.siteOriginalText||opt.textContent||'';
    const match=parse(raw);if(!match)continue;
@@ -2414,15 +2418,21 @@ function installVietnameseQuizDropdown(fd){
   sel.addEventListener('pointerdown',holdDropdown,{passive:true});
   sel.addEventListener('touchstart',holdDropdown,{passive:true});
   sel.addEventListener('mousedown',holdDropdown);
-  sel.addEventListener('blur',()=>{
+  const resumeDropdownUpdates=()=>{
    dropdownFocused=false;
    const ready=deferred;deferred=[];
    for(const item of ready)if(item.lang===(profile.language||'fr'))apply(item.opt,item.prefix,item.jp,item.meaning,item.translated,item.lang);
    if(fd.__siteDropdownSyncPending){
     fd.__siteDropdownSyncPending=false;
     fd.defaultView.syncDropdownLabels?.();
+   }else if(fd.__siteDropdownTranslatePending){
+    fd.__siteDropdownTranslatePending=false;
+    translateOptions();
    }
-  });
+  };
+  sel.addEventListener('blur',resumeDropdownUpdates);
+  // Certains sélecteurs Android ne déclenchent pas blur de façon fiable après le choix.
+  sel.addEventListener('change',()=>setTimeout(resumeDropdownUpdates,0));
   sel.__viDropdownFocusHandlers=true;
  }
  if(sel&&!sel.__viObserver){const observer=new MutationObserver(translateOptions);observer.observe(sel,{childList:true,subtree:true,characterData:true});sel.__viObserver=observer;}
