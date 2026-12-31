@@ -2397,13 +2397,17 @@ function installVietnameseQuizDropdown(fd){
  if(typeof originalSync==='function'&&!originalSync.__viWrapped){
   const wrapped=function(){
    const sel=fd.getElementById('qDropdown');
-   // Le sync original réécrit chaque option et replace la sélection sur l'index courant.
-   // Pendant l'ouverture native, cela fait clignoter la liste et la ramène vers Q39.
-   if(sel&&(dropdownFocused||sel.matches(':focus'))){fd.__siteDropdownSyncPending=true;return;}
-   fd.__siteDropdownSyncPending=false;
-   const result=originalSync.apply(this,arguments);
+   // Ne jamais appeler le sync d'origine : il réécrit toutes les options à chaque render().
+   // On synchronise seulement l'option sélectionnée et le champ numérique.
+   const counter=fd.getElementById('counter')?.textContent||'';
+   const match=counter.match(/Question\s+(\d+)/i);
+   if(sel&&match){
+    const current=String(Math.max(0,Number(match[1])-1));
+    if(sel.value!==current)sel.value=current;
+    const jump=fd.getElementById('qNumJump');
+    if(jump&&jump.value!==String(Number(match[1])))jump.value=String(Number(match[1]));
+   }
    translateOptions();
-   return result;
   };
   wrapped.__viWrapped=true;fd.defaultView.syncDropdownLabels=wrapped;
  }
