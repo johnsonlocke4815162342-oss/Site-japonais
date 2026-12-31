@@ -2399,7 +2399,7 @@ function installVietnameseQuizDropdown(fd){
    const sel=fd.getElementById('qDropdown');
    // Le sync original réécrit chaque option et replace la sélection sur l'index courant.
    // Pendant l'ouverture native, cela fait clignoter la liste et la ramène vers Q39.
-   if(sel&&sel.matches(':focus')){fd.__siteDropdownSyncPending=true;return;}
+   if(sel&&(dropdownFocused||sel.matches(':focus'))){fd.__siteDropdownSyncPending=true;return;}
    fd.__siteDropdownSyncPending=false;
    const result=originalSync.apply(this,arguments);
    translateOptions();
