@@ -263,7 +263,19 @@ const renderProfile=()=>{
  const heroAvatar=document.getElementById('profileHeroAvatar');heroAvatar.className='frame-'+(profile.frame||'rounded');heroAvatar.style.setProperty('--avatar-frame',profile.frameColor||'#91a5ff');
  const banner=document.getElementById('profileBanner');banner.style.backgroundColor=profile.bannerColor||'#263b5c';banner.style.backgroundImage=({seigaiha:'repeating-radial-gradient(ellipse at 50% 120%,transparent 0 9px,#ffffff35 10px 12px,transparent 13px 21px)',sakura:'radial-gradient(circle at 18% 28%,#ffffff55 0 3px,transparent 4px),radial-gradient(circle at 70% 65%,#ffffff44 0 4px,transparent 5px),radial-gradient(circle at 86% 20%,#ffffff55 0 3px,transparent 4px)',asanoha:'repeating-linear-gradient(60deg,transparent 0 15px,#ffffff30 16px 17px),repeating-linear-gradient(-60deg,transparent 0 15px,#ffffff30 16px 17px)',kumiko:'repeating-linear-gradient(45deg,transparent 0 12px,#ffffff30 13px 14px),repeating-linear-gradient(-45deg,transparent 0 12px,#ffffff30 13px 14px)'})[profile.bannerPattern||'seigaiha'];
  document.getElementById('profileName').textContent=pseudo;
- document.getElementById('pro
+ document.getElementById('profilePseudo').value=profile.pseudo;
+ const languageSelect=document.getElementById('languageSelect');if(languageSelect)languageSelect.value=profile.language||'fr';
+ const furiganaToggle=document.getElementById('furiganaToggle');if(furiganaToggle)furiganaToggle.checked=profile.furigana!==false;
+ applyAccent();
+ document.querySelectorAll('.avatarChoice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===profile.avatar));
+ renderAvatarFavorites();
+ syncAvatarAtelierControls();
+};
+function renderAvatarFavorites(){const host=document.getElementById('avatarFavorites');if(!host)return;host.innerHTML='';const favs=Array.isArray(profile.avatarFavorites)?profile.avatarFavorites:[];if(!favs.length){host.innerHTML='<span class="profileHint">Aucune création favorite pour le moment.</span>';return;}favs.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=avatarMarkup(item.avatar,item.custom||{});b.title='Réutiliser cette création';b.setAttribute('aria-label','Réutiliser la création favorite '+(i+1));b.addEventListener('click',()=>{profile.avatar=item.avatar;profile.avatarCustom={...(item.custom||{})};saveProfile();});host.appendChild(b);});}
+const openProfile=()=>{refreshProfileStats();renderProfile();profileOverlay.classList.add('open');};
+document.getElementById('profileBtn').addEventListener('click',openProfile);
+document.getElementById('languageBtn').addEventListener('click',()=>{openProfile();setTimeout(()=>document.getElementById('languageSettings').scrollIntoView({behavior:'smooth',block:'center'}),60);});
+document.getElementById('languageSelect').addEventListener('change',e=>{profile.language=e.target.value;saveProfile();setTimeout(applyInterfaceLanguage,0);});
 const uiLangOrder=['en','es','ne','my','vi','ko','zh-hk','zh-tw','zh','kk','ru','de'];
 const uiWords={
 'Exercices':['Exercises','Ejercicios','अभ्यास','လေ့ကျင့်ခန်းများ','Bài tập','연습','練習','練習','练习','Жаттығулар','Упражнения','Übungen'],
@@ -2423,19 +2435,6 @@ appFrame.addEventListener('load',()=>setTimeout(applyInterfaceLanguage,100));
 setTimeout(applyInterfaceLanguage,0);
 
 
-filePseudo').value=profile.pseudo;
- const languageSelect=document.getElementById('languageSelect');if(languageSelect)languageSelect.value=profile.language||'fr';
- const furiganaToggle=document.getElementById('furiganaToggle');if(furiganaToggle)furiganaToggle.checked=profile.furigana!==false;
- applyAccent();
- document.querySelectorAll('.avatarChoice').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===profile.avatar));
- renderAvatarFavorites();
- syncAvatarAtelierControls();
-};
-function renderAvatarFavorites(){const host=document.getElementById('avatarFavorites');if(!host)return;host.innerHTML='';const favs=Array.isArray(profile.avatarFavorites)?profile.avatarFavorites:[];if(!favs.length){host.innerHTML='<span class="profileHint">Aucune création favorite pour le moment.</span>';return;}favs.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=avatarMarkup(item.avatar,item.custom||{});b.title='Réutiliser cette création';b.setAttribute('aria-label','Réutiliser la création favorite '+(i+1));b.addEventListener('click',()=>{profile.avatar=item.avatar;profile.avatarCustom={...(item.custom||{})};saveProfile();});host.appendChild(b);});}
-const openProfile=()=>{refreshProfileStats();renderProfile();profileOverlay.classList.add('open');};
-document.getElementById('profileBtn').addEventListener('click',openProfile);
-document.getElementById('languageBtn').addEventListener('click',()=>{openProfile();setTimeout(()=>document.getElementById('languageSettings').scrollIntoView({behavior:'smooth',block:'center'}),60);});
-document.getElementById('languageSelect').addEventListener('change',e=>{profile.language=e.target.value;saveProfile();setTimeout(applyInterfaceLanguage,0);});
 document.getElementById('profileClose').addEventListener('click',()=>profileOverlay.classList.remove('open'));
 profileOverlay.addEventListener('click',e=>{if(e.target===profileOverlay)profileOverlay.classList.remove('open');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')profileOverlay.classList.remove('open');});
