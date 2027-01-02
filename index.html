@@ -2575,6 +2575,28 @@ appFrame.addEventListener('load',()=>{
    const jlpt=d.getElementById('jlptDropdown');
    if(jlpt)Array.from(jlpt.options).forEach((opt,i)=>{opt.textContent=opt.textContent.replace(/^#?\\d+\\.?/, '#'+(i+1));});
   };
+  // Afficher chaque lecture après le mot complet, sans coller les hiragana au kanji.
+  const formatQuestionShortcuts=()=>{
+   let questions=[];try{questions=w.eval('data');}catch(e){}
+   const main=d.getElementById('qDropdown');
+   if(!main||!Array.isArray(questions))return;
+   Array.from(main.options).forEach((opt,i)=>{
+    const item=questions[i];if(!item)return;
+    const mark=(opt.textContent.match(/^#\\d+(\\s*[✓✗•]?)/)||[])[1]||'';
+    const reading=item.reading&&item.reading!==item.word?'（'+item.reading+'）':'';
+    const meaning=String(item.meaning||'').replace(/\\s+/g,' ').slice(0,36);
+    const label='#'+(i+1)+mark+' — '+item.word+reading+(meaning?' ('+meaning+')':'');
+    if(opt.textContent!==label)opt.textContent=label;
+   });
+  };
+  ['buildDropdown','syncDropdownLabels'].forEach(name=>{
+   const original=w[name];
+   if(typeof original==='function'&&!original.__siteReadingWrapped){
+    const wrapped=function(){const result=original.apply(this,arguments);formatQuestionShortcuts();return result;};
+    wrapped.__siteReadingWrapped=true;w[name]=wrapped;
+   }
+  });
+  formatQuestionShortcuts();
   if(typeof w.buildJlptDropdown==='function'&&!w.buildJlptDropdown.__siteHashtagWrapped){
    const originalBuildJlptDropdown=w.buildJlptDropdown;
    const wrappedBuildJlptDropdown=function(){const result=originalBuildJlptDropdown.apply(this,arguments);normalizeQuestionShortcuts();return result;};
