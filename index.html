@@ -2567,6 +2567,20 @@ setInterval(()=>{if(!learningScreen.hidden)refreshProfileStats();},1200);
 appFrame.addEventListener('load',()=>{
  try{
   const w=appFrame.contentWindow,d=appFrame.contentDocument;
+  // Uniformiser tous les raccourcis de questions : #1, #2, #3... sans trou.
+  const normalizeQuestionShortcuts=()=>{
+   const main=d.getElementById('qDropdown');
+   if(main)Array.from(main.options).forEach((opt,i)=>{opt.textContent=opt.textContent.replace(/^#?\\d+/, '#'+(i+1));});
+   const jlpt=d.getElementById('jlptDropdown');
+   if(jlpt)Array.from(jlpt.options).forEach((opt,i)=>{opt.textContent=opt.textContent.replace(/^#?\\d+\\.?/, '#'+(i+1));});
+  };
+  if(typeof w.buildJlptDropdown==='function'&&!w.buildJlptDropdown.__siteHashtagWrapped){
+   const originalBuildJlptDropdown=w.buildJlptDropdown;
+   const wrappedBuildJlptDropdown=function(){const result=originalBuildJlptDropdown.apply(this,arguments);normalizeQuestionShortcuts();return result;};
+   wrappedBuildJlptDropdown.__siteHashtagWrapped=true;
+   w.buildJlptDropdown=wrappedBuildJlptDropdown;
+  }
+  normalizeQuestionShortcuts();
   // Corrigé complet des particules : charger les 163 explications au premier affichage.
   const installParticleAnswerKey=()=>{
    const btn=d.getElementById('toggleCorrige'),wrap=d.getElementById('corrigeWrap'),body=d.getElementById('corrigeBody');
